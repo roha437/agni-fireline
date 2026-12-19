@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AGNI Project
+.venv/
+node_modules/
+frontend/dist/
+.env
+.env.*
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+*.pkl
+*.joblib
+*.log
+.pytest_cache/
+.vscode/
