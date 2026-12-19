@@ -39,12 +39,15 @@ async function verify(){
   await click('Predict saved example');
   await until(()=>document.body.innerText.includes('Example propagation probability'),'Example');
   await click('Live Simulation');
-  await click('ML risk / next');
+  await click('ML probability');
   await until(()=>document.body.innerText.includes('exposed / Synthetic advisory'),'Heatmap');
   await click('Next step');
   await click('Trigger Wind Shift');
-  await click('ML advisory off');
+  document.querySelector('[role=dialog] .layer-picker button:last-child').click();
   await until(()=>document.querySelector('[role=dialog]')?.innerText.split('exposed / Synthetic advisory').length===3,'Shift forecasts');
+  await click('Run both');
+  await until(()=>document.querySelector('.verdict'),'Containment summary');
+  await until(()=>document.querySelector('[role=dialog]')?.innerText.split('Fire contained').length===3,'Empty prediction state');
   return 'PASS';
 }
 verify().catch(String).then(result=>fetch('/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({result})}));

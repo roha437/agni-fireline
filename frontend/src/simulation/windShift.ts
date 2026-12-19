@@ -27,17 +27,20 @@ export function startShift(live:SimulationState, increase=12) {
   adaptive.shift!.adaptive=true;
   adaptive.config.strategy='predictive_optimised';
   adaptive.config.ablationVariant='full_dynamic_replanning';
-  let latency=0;
+  let latency=0, originalLatency=0, adaptiveDispatchMs=0;
   for(const branch of [adaptive,s]){
     const events:SimulationEvent[]=[];
+    const dispatchStart=performance.now();
     planDispatch(branch,events);
+    if(branch===s) originalLatency=performance.now()-dispatchStart;
+    else adaptiveDispatchMs=performance.now()-dispatchStart;
     if(branch===adaptive) latency=performance.now()-start;
     branch.metrics=computeMetrics(branch.cells,branch.agents,s.step,s.elapsedMin,true,null).metrics;
     branch.events=[{id:'wind-'+s.step,step:s.step,timestampMin:s.elapsedMin,category:'alert',severity:'critical',
       message:'Wind Shift · '+w.windFromDeg+'° FROM · '+w.windSpeedKmh+' km/h · '+failed.id+' failed · secondary ignition R'+spot.row+' C'+spot.col,coordinates:spot},...events,...branch.events];
     branch.history=[...branch.history.slice(0,-1),buildSnapshot(branch)];
   }
-  return {original:s,adaptive,before:live.metrics,wind:live.weather,latency,start:s.elapsedMin,seed:s.config.seed};
+  return {original:s,adaptive,before:live.metrics,wind:live.weather,latency,originalLatency,adaptiveDispatchMs,afterWind:{...w},start:s.elapsedMin,seed:s.config.seed};
 }
 export type Pair=ReturnType<typeof startShift>;
 export function advancePair(p:Pair):Pair {

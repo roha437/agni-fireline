@@ -1,6 +1,7 @@
-import {useForecast,ForecastStatus} from '../components/simulation/ForecastLayer';
+import {useForecast,ForecastStatus,LayerPicker,type Layer} from '../components/simulation/ForecastLayer';
+import {updatePredictedArrivalTimes} from '../simulation/engine/simulationEngine';
 import { WindShift } from '../components/simulation/WindShift';
-import { useMemo, useState } from 'react';
+import { useMemo, useState,useEffect } from 'react';
 import {
   Flame,
   Pause,
@@ -79,11 +80,17 @@ export function LiveSimulationPage() {
     if (replayStepIndex === null || !simulation.history[replayStepIndex]) return simulation;
     const snap = simulation.history[replayStepIndex];
     const burnSet = new Set(snap.burningIndices);
+    const intensities=new Map(snap.burningIndices.map((idx,i)=>[idx,snap.burningIntensity?.[i]]));
     const burnedSet = new Set(snap.burnedIndices);
     const supSet = new Set(snap.suppressedIndices);
 
     const cells = simulation.cells.map((c, idx) => ({
       ...c,
+      fireIntensity:intensities.get(idx)??0,
+      temperatureC:snap.weather.missingMeasurements?null:snap.weather.temperatureC,
+      windSpeedKmh:snap.weather.missingMeasurements?null:snap.weather.windSpeedKmh,
+      windFromDeg:snap.weather.missingMeasurements?null:snap.weather.windFromDeg,
+      humidityPct:snap.weather.missingMeasurements?null:snap.weather.humidityPct,
       fireState:
         c.fireState === 'non_burnable'
           ? ('non_burnable' as const)
@@ -96,13 +103,14 @@ export function LiveSimulationPage() {
                 : ('unburned' as const),
     }));
 
+    updatePredictedArrivalTimes(cells,snap.weather);
     const agents = simulation.agents.map((ag) => {
       const sa = snap.agents.find((x) => x.id === ag.id);
       if (!sa) return ag;
       return {
         ...ag,
         position: { row: sa.row, col: sa.col },
-        state: sa.state,
+        state: sa.state, available:sa.state!=='unavailable',route:[],targetPosition:sa.targetRow===null?null:{row:sa.targetRow,col:sa.targetCol!},
         remainingCapacity: sa.remainingCapacity,
         remainingCooldownSteps: sa.remainingCooldownSteps,
       };
@@ -110,6 +118,9 @@ export function LiveSimulationPage() {
 
     return {
       ...simulation,
+      history:simulation.history.slice(0,replayStepIndex+1),
+      shift:simulation.events.some(e=>e.id.startsWith('wind-')&&e.step<=snap.step)?simulation.shift:undefined,
+      isRunning:false,
       cells,
       agents,
       weather: snap.weather,
@@ -119,8 +130,27 @@ export function LiveSimulationPage() {
     };
   }, [simulation, replayStepIndex]);
 
-  const [ml,setMl]=useState(false);
-  const forecast=useForecast(replayStepIndex===null?simulation:null,ml);
+  const [layer,setLayer]=useState<Layer>(mapOverlays.risk?'heuristic':'none');
+  const [wind,setWind]=useState(true);
+  const [grid,setGrid]=useState(settings.showGridByDefault);
+  const [inspect,setInspect]=useState(true);
+  const [present,setPresent]=useState(false);
+  const [guide,setGuide]=useState(false);
+  const [comparing,setComparing]=useState(false);
+  const [unitId,setUnit]=useState('');
+  const unit=displayState.agents.find(u=>u.id===unitId);
+  const ml=layer==='ml';
+  const m=displayState.metrics,w=displayState.weather;
+  useEffect(()=>{
+    const exit=()=>{if(!document.fullscreenElement)setPresent(false)};
+    document.addEventListener('fullscreenchange',exit);
+    return ()=>document.removeEventListener('fullscreenchange',exit);
+  },[]);
+  const presentMode=()=>{
+    if(present){setPresent(false);if(document.fullscreenElement)void document.exitFullscreen()}
+    else {setPresent(true);if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}
+  };
+  const forecast=useForecast(replayStepIndex===null?simulation:null,ml&&!comparing);
   const inspectedCell = selectedCell ? displayState.cells[cellIndex(selectedCell.row, selectedCell.col)] : null;
 
   const handleSave = () => {
@@ -147,11 +177,10 @@ export function LiveSimulationPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <WindShift />
+    <div className={'live-room'+(present?' presenting':'')} >
       {/* Control Bar */}
-      <section className="gb-panel rounded-xl p-3.5 space-y-3" aria-label="Simulation controls">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <section className="live-controls tools" aria-label="Simulation controls">
+        <div className="contents">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -168,7 +197,7 @@ export function LiveSimulationPage() {
               className="gb-btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <SkipForward className="w-3.5 h-3.5" />
-              Next step (+10 min)
+              Next step +10m
             </button>
             <button
               type="button"
@@ -211,7 +240,7 @@ export function LiveSimulationPage() {
               aria-pressed={ignitionMode}
             >
               <Flame className="w-3.5 h-3.5" />
-              {ignitionMode ? 'Exit ignition mode' : 'Add ignition point'}
+              {ignitionMode ? 'Exit ignition' : 'Ignite'}
             </button>
             <button
               type="button"
@@ -220,7 +249,7 @@ export function LiveSimulationPage() {
               className="gb-btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap"
               title="Available before step 1"
             >
-              Clear ignitions
+              Clear fires
             </button>
 
             <select
@@ -238,72 +267,69 @@ export function LiveSimulationPage() {
           </div>
         </div>
 
-        {/* Timeline Scrubber & Replay */}
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#5BAFF9]/15 text-xs">
-          <span className="font-mono text-[#5BAFF9] tabular-nums whitespace-nowrap">
-            {formatSimClock(displayState.elapsedMin)}
-          </span>
-          <span className="text-[#B9DEFF]/70 text-[11px] whitespace-nowrap">
-            {replayStepIndex !== null ? 'Replay view' : 'Live state'}
-          </span>
-          <input
-            type="range"
-            className="gb-slider flex-1 min-w-[160px]"
-            aria-label="Simulation timeline scrubber"
-            min={0}
-            max={Math.max(0, simulation.history.length - 1)}
-            value={replayStepIndex ?? Math.max(0, simulation.history.length - 1)}
-            onChange={(e) => {
-              const v = Number(e.target.value);
-              setReplayStepIndex(v === simulation.history.length - 1 ? null : v);
-            }}
-          />
-          {replayStepIndex !== null && (
-            <button
-              type="button"
-              onClick={() => setReplayStepIndex(null)}
-              className="text-[11px] text-[#5BAFF9] hover:text-[#EAF6FF] whitespace-nowrap"
-            >
-              Return to live
-            </button>
-          )}
-          <div className="flex items-center gap-1.5 pl-2 border-l border-[#5BAFF9]/20">
-            <input
-              type="text"
-              value={saveName}
-              onChange={(e) => setSaveName(e.target.value)}
-              placeholder="Scenario name"
-              aria-label="Scenario name"
-              className="w-36 px-2 py-1 rounded bg-[#071734] border border-[#5BAFF9]/25 text-[11px] text-[#EAF6FF]"
-            />
-            <button
-              type="button"
-              onClick={handleSave}
-              className="gb-btn-secondary px-2.5 py-1 rounded text-[11px] inline-flex items-center gap-1 whitespace-nowrap"
-            >
-              <Save className="w-3 h-3" />
-              Save
-            </button>
-            {saveToast && <span className="text-[11px] text-[#20B486]">{saveToast}</span>}
+        <WindShift onCompare={setComparing}/>
+        <button onClick={()=>setInspect(!inspect)} aria-pressed={inspect}>Inspector</button>
+        <button onClick={presentMode} className="ml-auto">{present?'Exit presentation':'Present'}</button>
+      </section>
+      <div className="telemetry">
+        <strong>{formatSimClock(displayState.elapsedMin)}</strong>
+        <span>Active <b className="text-orange-300">{m.activeFireCells}</b></span>
+        <span>Burned <b>{m.burnedAreaHa} ha</b></span>
+        <span>Affected <b>{m.affectedAreaHa} ha</b></span>
+        <span>Suppressed <b>{m.suppressedCells}</b></span>
+        <span>Adjacent <b>{m.adjacentExposure}</b></span>
+        <span>Spent <b>{m.resourcesConsumed}</b></span>
+        <span>{m.containmentOutcome.replaceAll('_',' ')}</span>
+        <span>{displayState.terrain.isSynthetic?'Synthetic':'Imported'} / Simulation-only</span>
+      </div>
+      <div className={'live-body'+(inspect&&!present?'':' wide')}>
+        <div className="operations">
+          <div className="operation">
+            <h3>Spread advisory</h3>
+            <LayerPicker layer={layer} change={setLayer}/>
+            {ml?(replayStepIndex!==null?'Exit replay for live forecasts':<ForecastStatus value={forecast}/>):<p>{layer==='heuristic'?'Heuristic score / gold 0.42+, orange 0.6+, red 0.78+':'Predictions disabled'}</p>}
+            <p>Eligible neighbours <b>{m.adjacentExposure}</b></p>
+            <p title="Unburned cells above the threshold before proximity boost">Background &ge;0.65 <b>{m.backgroundHigh}</b></p>
+            <p>Heuristic &ge;0.65 <b>{m.highRiskCells}</b></p>
+          </div>
+          <div className="operation">
+            <h3>Wind / {w.windSpeedKmh} km/h</h3>
+            <div className="wind-line"><span style={{transform:'rotate('+windFromToTowards(w.windFromDeg)+'deg)'}}>&uarr;</span>
+            FROM {w.windFromDeg}&deg; &rarr; {windFromToTowards(w.windFromDeg)}&deg;</div>
+            <div className="tools"><button onClick={()=>setWind(!wind)} aria-pressed={wind}>Wind flow</button>
+            <button onClick={()=>setGrid(!grid)} aria-pressed={grid}>Cell grid</button></div>
+            {displayState.history.some(h=>h.elapsedMin<w.lastUpdatedMin) && <p>Weather updated T+{w.lastUpdatedMin}m</p>}
+            <small>Decorative smoke / no dispersion model</small>
+          </div>
+          <div className="operation">
+            <h3>Resources / {displayState.agents.length-m.unavailableUnits} online</h3>
+            {displayState.agents.map(u=><button key={u.id} className="unit-row" aria-pressed={unitId===u.id} onClick={()=>setUnit(unitId===u.id?'':u.id)}>
+              <b>{u.id}</b><span className={u.available?'':'text-amber-300'}>{u.state}</span><span>{u.remainingCapacity}</span></button>)}
+            <p>Physical <b>{m.totalCapacityRemaining}</b></p><p>Deployable <b>{m.deployableCapacity}</b></p>
+            <p>Failed / held <b>{m.failedCapacity} / {m.cooldownCapacity}</b></p>
+          </div>
+          <div className="operation">
+            <h3>Terrain / 75 m contours</h3>
+            Forest green / grass olive / dry ochre / rock grey / water blue
           </div>
         </div>
-      </section>
-
-      <section className="gb-panel rounded-xl p-3 flex flex-wrap items-center gap-3 text-xs">
-        <label><input type="checkbox" checked={ml} onChange={e=>setMl(e.target.checked)}/> ML risk / next 10 min</label>
-        {ml && (replayStepIndex!==null?'Live only - exit replay':<ForecastStatus value={forecast} index={selectedCell?cellIndex(selectedCell.row,selectedCell.col):undefined}/>)}
-      </section>
-      {/* Main Split: 64×64 Canvas + Environment / Scenario Event Editor */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className="xl:col-span-8 h-[540px] lg:h-[610px]">
+        <div className="live-board">
+          {unit && <div className="unit-pop">
+            <button className="float-right" onClick={()=>setUnit('')}>Close</button>
+            <strong>{unit.id} / {unit.name}</strong>
+            <p>R{unit.position.row} C{unit.position.col} / {unit.state}</p>
+            <p>{unit.remainingCapacity} of {unit.maxCapacity} units / cooldown {unit.remainingCooldownSteps}</p>
+            {replayStepIndex===null && <p>{unit.currentTask?.type??'No task'} {unit.targetPosition && 'to R'+unit.targetPosition.row+' C'+unit.targetPosition.col+' / ETA '+unit.estimatedArrivalMin+' min'}</p>}
+          </div>}
           <FireMapCanvas
             state={displayState}
             baseLayer={mapBaseLayer}
             probabilityHeatmap={forecast?.result?.heat}
-            overlays={ml?{...mapOverlays,risk:false,predicted_spread:false,arrival_time:false}:mapOverlays}
-            showGrid={settings.showGridByDefault}
+            overlays={{...mapOverlays,risk:layer==='heuristic',...(ml?{predicted_spread:false,arrival_time:false}:{})}}
+            onAgent={setUnit} wind={wind}
+            showGrid={grid}
             selectedCell={selectedCell}
-            highlightedAgentId={highlightedAgentId}
+            highlightedAgentId={unitId||highlightedAgentId}
             ignitionMode={ignitionMode}
             reducedMotion={settings.reducedMotion}
             onCellClick={(coords) => {
@@ -315,8 +341,9 @@ export function LiveSimulationPage() {
             }}
             onBaseLayerChange={setMapBaseLayer}
             onToggleOverlay={key=>{
-              if(ml && ['risk','predicted_spread','arrival_time'].includes(key)){
-                setMl(false);
+              if(key==='risk'){setLayer(layer==='heuristic'?'none':'heuristic');return}
+              if(ml && ['predicted_spread','arrival_time'].includes(key)){
+                setLayer('none');
                 if(mapOverlays[key]) return;
               }
               toggleMapOverlay(key);
@@ -325,7 +352,7 @@ export function LiveSimulationPage() {
           />
         </div>
 
-        <aside className="xl:col-span-4 gb-panel rounded-xl overflow-hidden flex flex-col max-h-[610px]">
+        {inspect&&!present&&<aside className="gb-panel rounded-xl overflow-hidden flex flex-col">
           <div className="flex border-b border-[#5BAFF9]/20 bg-[#071734]/65 p-1 gap-1">
             <button
               type="button"
@@ -334,7 +361,7 @@ export function LiveSimulationPage() {
                 rightTab === 'environment' ? 'bg-[#1579E6] text-[#EAF6FF]' : 'text-[#B9DEFF]/80 hover:text-[#EAF6FF]'
               }`}
             >
-              Environment Editor
+              Environment
             </button>
             <button
               type="button"
@@ -343,7 +370,7 @@ export function LiveSimulationPage() {
                 rightTab === 'events' ? 'bg-[#1579E6] text-[#EAF6FF]' : 'text-[#B9DEFF]/80 hover:text-[#EAF6FF]'
               }`}
             >
-              Scenario Events (H12)
+              Events (H12)
             </button>
           </div>
 
@@ -354,7 +381,7 @@ export function LiveSimulationPage() {
                   <WindCompass
                     windFromDeg={simulation.weather.windFromDeg}
                     windSpeedLabel={formatWindSpeed(simulation.weather.windSpeedKmh, settings.windUnit)}
-                    size={132}
+                    size={102}
                     interactive
                     onChange={(deg) => updateWeather({ windFromDeg: deg })}
                   />
@@ -472,7 +499,7 @@ export function LiveSimulationPage() {
             ) : (
               <div className="space-y-3">
                 <p className="text-[11.5px] text-[#B9DEFF]/80 leading-snug">
-                  Modular event queue prepared for dynamic disruptions (including the pending Hour 12 bonus challenge). Scheduled events are applied consistently across Strategy Comparison runs.
+                  Queue environmental and resource disruptions here. Use Trigger Wind Shift for the paired challenge. Scheduled events are applied consistently across Strategy Comparison runs.
                 </p>
 
                 <div className="space-y-2 p-3 rounded-lg bg-[#071734]/65 border border-[#5BAFF9]/20">
@@ -560,7 +587,63 @@ export function LiveSimulationPage() {
               </div>
             )}
           </div>
-        </aside>
+        </aside>}
+      </div>
+      <div className="live-foot">
+        <details><summary>Event history ({simulation.events.length})</summary>
+          <div>{simulation.events.map((e,i)=><p key={i}>T+{e.timestampMin} / {e.message}</p>)}</div>
+        </details>
+        <button onClick={()=>setGuide(!guide)} aria-pressed={guide}>Guide</button>
+        {guide&&<button className="guide" onClick={()=>setGuide(false)}>1. Select ML probability with an active model. 2. Next step +10m. 3. Trigger Wind Shift while fire is active. 4. Run both and compare measured outcomes. Click to dismiss.</button>}
+        {/* Timeline Scrubber & Replay */}
+        <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0 border-[#5BAFF9]/15 text-xs">
+          <span className="font-mono text-[#5BAFF9] tabular-nums whitespace-nowrap">
+            {formatSimClock(displayState.elapsedMin)}
+          </span>
+          <span className="text-[#B9DEFF]/70 text-[11px] whitespace-nowrap">
+            {replayStepIndex !== null ? 'Replay / state snapshots' : 'Live state'}
+          </span>
+          <input
+            type="range"
+            className="gb-slider flex-1 min-w-[160px]"
+            aria-label="Simulation timeline scrubber"
+            min={0}
+            max={Math.max(0, simulation.history.length - 1)}
+            value={replayStepIndex ?? Math.max(0, simulation.history.length - 1)}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setReplayStepIndex(v === simulation.history.length - 1 ? null : v);
+            }}
+          />
+          {replayStepIndex !== null && (
+            <button
+              type="button"
+              onClick={() => setReplayStepIndex(null)}
+              className="text-[11px] text-[#5BAFF9] hover:text-[#EAF6FF] whitespace-nowrap"
+            >
+              Return to live
+            </button>
+          )}
+          <div className="flex items-center gap-1.5 pl-2 border-l border-[#5BAFF9]/20">
+            <input
+              type="text"
+              value={saveName}
+              onChange={(e) => setSaveName(e.target.value)}
+              placeholder="Scenario name"
+              aria-label="Scenario name"
+              className="w-36 px-2 py-1 rounded bg-[#071734] border border-[#5BAFF9]/25 text-[11px] text-[#EAF6FF]"
+            />
+            <button
+              type="button"
+              onClick={handleSave}
+              className="gb-btn-secondary px-2.5 py-1 rounded text-[11px] inline-flex items-center gap-1 whitespace-nowrap"
+            >
+              <Save className="w-3 h-3" />
+              Save
+            </button>
+            {saveToast && <span className="text-[11px] text-[#20B486]">{saveToast}</span>}
+          </div>
+        </div>
       </div>
 
       <CellInspectorDrawer

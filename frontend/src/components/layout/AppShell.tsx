@@ -1,3 +1,5 @@
+import {MlStatus} from '../simulation/ForecastLayer';
+import {apiRequest} from '../../services/apiClient';
 import React, { useState } from 'react';
 import {
   Activity,
@@ -83,7 +85,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const setNotificationsOpen = useAgniStore((s) => s.setNotificationsOpen);
   const simulation = useAgniStore((s) => s.simulation);
   const engineMode = useAgniStore((s) => s.engineMode);
-  const backendStatus = useAgniStore((s) => s.backendStatus);
+
   const resetSimulation = useAgniStore((s) => s.resetSimulation);
   const lastError = useAgniStore((s) => s.lastError);
   const clearError = useAgniStore((s) => s.clearError);
@@ -102,17 +104,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const backendStatusText =
-    engineMode === 'demo'
-      ? 'Offline demo'
-      : backendStatus === 'connected'
-        ? 'Connected'
-        : backendStatus === 'connecting'
-          ? 'Connecting'
-          : backendStatus === 'error'
-            ? 'Error'
-            : 'Disconnected';
-
+  const url=useAgniStore(s=>s.settings.backendUrl);
+  const [backendStatusText,setHealth]=useState('Checking');
+  React.useEffect(()=>{
+    const controller=new AbortController();
+    const check=()=>apiRequest<{trainingAvailable:boolean}>(url,'/api/health',{signal:controller.signal,timeoutMs:3500})
+      .then(h=>{if(!controller.signal.aborted)setHealth(h.trainingAvailable?'Connected':'Unavailable')})
+      .catch(()=>{if(!controller.signal.aborted)setHealth('Disconnected')});
+    check();
+    const interval=setInterval(check,15000);
+    return ()=>{controller.abort();clearInterval(interval)};
+  },[url]);
+  const backendStatus=backendStatusText.toLowerCase();
   const sidebarContent = (isMobile = false) => (
     <div className="flex flex-col h-full bg-[#071734] border-r border-[#5BAFF9]/18">
       {/* Brand Header */}
@@ -196,17 +199,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[#B9DEFF]/60">Engine</span>
-              <span className="font-medium text-[#EAF6FF]">{engineMode === 'demo' ? 'Synthetic Demo' : 'FastAPI'}</span>
+              <span className="font-medium text-[#EAF6FF]">{engineMode === 'demo' ? 'Local TypeScript' : 'FastAPI'}</span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[#B9DEFF]/60">Backend</span>
+              <span className="text-[#B9DEFF]/60">ML service</span>
               <span className={`font-medium ${backendStatus === 'connected' ? 'text-[#20B486]' : backendStatus === 'error' ? 'text-[#FF503D]' : 'text-[#F5C451]'}`}>
                 {backendStatusText}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[#B9DEFF]/60">Dataset</span>
-              <span className="text-[#EAF6FF]/85 truncate">Synthetic terrain</span>
+              <span className="text-[#EAF6FF]/85 truncate">{simulation.terrain.isSynthetic?'Synthetic terrain':'Imported terrain'}</span>
             </div>
             <div className="pt-1 border-t border-[#5BAFF9]/12 flex items-center justify-between text-[10px] font-mono text-[#B9DEFF]/50">
               <span>Ooty Hacks 2026</span>
@@ -280,10 +283,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             {/* Engine Mode Metadata */}
             <span className="hidden xl:inline text-[11px] text-[#B9DEFF]/85 whitespace-nowrap">
-              {engineMode === 'demo' ? 'Synthetic demo' : 'Python backend'}
+              {engineMode === 'demo' ? 'Local TypeScript' : 'Python backend'}
               <span className="mx-1.5 text-[#5BAFF9]/40">·</span>
               <span className={backendStatus === 'connected' ? 'text-[#20B486]' : 'text-[#F5C451]'}>
-                {backendStatusText}
+                ML {backendStatusText}
               </span>
             </span>
 
@@ -374,8 +377,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
 
         {/* Active Page Content */}
-        <main className="flex-1 min-w-0 p-4 lg:p-5">
-          {children}
+        <main data-page={activePage} className="flex-1 min-w-0 p-4 lg:p-5">
+          <MlStatus.Provider value={backendStatusText}>{children}</MlStatus.Provider>
         </main>
 
         {/* Quiet research prototype disclaimer footer */}

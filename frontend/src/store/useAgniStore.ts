@@ -381,6 +381,7 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
         }
       }
       updatePredictedArrivalTimes(next.cells, next.weather);
+      next.metrics=computeMetrics(next.cells,next.agents,next.step,next.elapsedMin,next.hasHadFire,next.containmentReachedMin).metrics;
       next.events = prependEvent(next.events, {
         id: `ev-w-${Date.now()}`,
         step: next.step,
@@ -716,6 +717,9 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
         burnedAreaHa: snap.metrics.burnedAreaHa,
         activeFireCells: snap.metrics.activeFireCells,
         resourcesConsumed: snap.metrics.resourcesConsumed,
+        affectedAreaHa:snap.metrics.affectedAreaHa,travelKm:snap.metrics.totalTravelDistanceKm,
+        windFrom:snap.weather.windFromDeg,speedKmh:snap.weather.windSpeedKmh,
+        humidity:snap.weather.humidityPct,tempC:snap.weather.temperatureC,
       })),
       decisionCount: simulation.decisions.length,
       sampleDecisions: simulation.decisions.slice(0, 12),

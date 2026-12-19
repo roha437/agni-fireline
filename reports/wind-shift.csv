@@ -1,0 +1,49 @@
+seed,condition,windFrom,speedKmh,policy,firstReplanMs,extraBurnedHa,additionalAffectedHa,used,km,containment,violations,dispatchMs,active,outcome
+202601,normal,225,24,Original / predictive_optimised,,0,2,11.2,9.1,50,0,6.405500000000018,0,contained
+202601,normal,225,24,Adaptive / two-region allocation,50.32249999999999,0,2,11.2,7.15,50,0,27.3836,0,contained
+202602,normal,225,24,Original / predictive_optimised,,3,10,9.9,12.14,100,0,3.939300000000003,0,contained
+202602,normal,225,24,Adaptive / two-region allocation,27.033300000000054,0,5,11.2,7.05,50,0,8.519900000000007,0,contained
+202603,normal,225,24,Original / predictive_optimised,,1,6,13.2,13.35,100,0,11.618999999999915,0,contained
+202603,normal,225,24,Adaptive / two-region allocation,24.331199999999853,3,3,7.2,8.06,50,0,4.288900000000012,0,contained
+202604,normal,225,24,Original / predictive_optimised,,0,3,11.2,7.11,50,0,3.2920999999998912,0,contained
+202604,normal,225,24,Adaptive / two-region allocation,24.418300000000045,0,3,11.2,7.11,50,0,3.6457000000000335,0,contained
+202605,normal,225,24,Original / predictive_optimised,,0,6,12.4,7.06,50,0,3.7206999999998516,0,contained
+202605,normal,225,24,Adaptive / two-region allocation,27.031999999999698,0,6,12.4,7.06,50,0,4.659599999999955,0,contained
+202606,normal,225,24,Original / predictive_optimised,,1,6,13.9,10.14,70,0,3.6847999999999956,0,contained
+202606,normal,225,24,Adaptive / two-region allocation,24.376999999999953,0,6,14.7,8.38,60,0,4.194300000000112,0,contained
+202607,dry_windy,225,35,Original / predictive_optimised,,6,43,22.7,15.77,,0,4.646099999999933,26,ongoing
+202607,dry_windy,225,35,Adaptive / two-region allocation,26.171800000000076,5,34,24.7,16.74,,0,5.505200000000059,16,ongoing
+202608,dry_windy,225,35,Original / predictive_optimised,,1,19,25.9,11.4,90,0,8.088199999999688,0,contained
+202608,dry_windy,225,35,Adaptive / two-region allocation,27.544600000000173,1,17,23.9,8.93,70,0,4.776600000000144,0,contained
+202609,dry_windy,225,35,Original / predictive_optimised,,0,6,14.7,7.43,50,0,3.9502000000002226,0,contained
+202609,dry_windy,225,35,Adaptive / two-region allocation,24.728300000000218,0,6,16.7,7.95,60,0,4.304200000000037,0,contained
+202610,dry_windy,225,35,Original / predictive_optimised,,1,7,11.5,8.53,50,0,4.2917999999999665,0,contained
+202610,dry_windy,225,35,Adaptive / two-region allocation,26.691299999999956,1,6,11.2,8.79,60,0,4.593900000000303,0,contained
+202611,dry_windy,225,35,Original / predictive_optimised,,1,19,22.2,11.06,90,0,5.87920000000031,0,contained
+202611,dry_windy,225,35,Adaptive / two-region allocation,29.167099999999664,3,16,20.4,11.98,110,0,4.778900000000249,0,contained
+202612,dry_windy,225,35,Original / predictive_optimised,,0,15,18.7,10.28,80,0,3.9314000000003944,0,contained
+202612,dry_windy,225,35,Adaptive / two-region allocation,24.248099999999795,0,15,18.7,10.08,80,0,4.265999999999622,0,contained
+202613,multi_ignition,225,24,Original / predictive_optimised,,8,11,12,11.01,80,0,4.199799999999414,0,contained
+202613,multi_ignition,225,24,Adaptive / two-region allocation,27.362600000000384,6,7,10,7.36,60,0,4.653400000000147,0,contained
+202614,multi_ignition,225,24,Original / predictive_optimised,,11,13,15.6,11.91,90,0,4.892799999999625,0,contained
+202614,multi_ignition,225,24,Adaptive / two-region allocation,30.241399999999885,8,12,11.9,8.83,70,0,5.023199999999633,0,contained
+202615,multi_ignition,225,24,Original / predictive_optimised,,15,25,17.9,15.59,120,0,12.165899999999965,0,contained
+202615,multi_ignition,225,24,Adaptive / two-region allocation,59.76180000000022,9,20,29.2,12.52,,0,12.164899999999761,3,ongoing
+202616,multi_ignition,225,24,Original / predictive_optimised,,5,14,20.2,17.6,120,0,14.972700000000259,0,contained
+202616,multi_ignition,225,24,Adaptive / two-region allocation,39.41640000000007,2,9,22.1,7.8,70,0,14.620200000000295,0,contained
+202617,multi_ignition,225,24,Original / predictive_optimised,,13,30,29.8,14.1,,0,4.504699999999502,10,ongoing
+202617,multi_ignition,225,24,Adaptive / two-region allocation,26.338599999999133,7,16,26.9,15.19,,0,5.558000000000902,2,ongoing
+202618,multi_ignition,225,24,Original / predictive_optimised,,15,23,20.6,15.36,,0,4.664099999999962,6,ongoing
+202618,multi_ignition,225,24,Adaptive / two-region allocation,23.722600000000966,7,12,19.6,11.25,110,0,4.3211000000010245,0,contained
+202619,variable_wind,0,10,Original / predictive_optimised,,1,13,17.5,17.99,100,0,3.18880000000172,0,contained
+202619,variable_wind,0,10,Adaptive / two-region allocation,23.8137999999999,0,6,10,9.43,50,0,3.6495000000013533,0,contained
+202620,variable_wind,60,15,Original / predictive_optimised,,3,4,4.7,12.29,60,0,3.496099999998478,0,contained
+202620,variable_wind,60,15,Adaptive / two-region allocation,23.098500000000058,0,3,11.2,7.09,50,0,3.5498999999999796,0,contained
+202621,variable_wind,120,20,Original / predictive_optimised,,3,21,14,18.67,,0,3.59020000000055,9,ongoing
+202621,variable_wind,120,20,Adaptive / two-region allocation,24.460399999999936,0,5,11.2,7.26,50,0,4.036700000000565,0,contained
+202622,variable_wind,180,25,Original / predictive_optimised,,8,17,21,18.24,,0,4.339399999998932,1,ongoing
+202622,variable_wind,180,25,Adaptive / two-region allocation,22.882700000000114,0,2,11.2,7.07,50,0,3.9236000000000786,0,contained
+202623,variable_wind,240,30,Original / predictive_optimised,,1,4,7.2,8.72,50,0,3.7242000000005646,0,contained
+202623,variable_wind,240,30,Adaptive / two-region allocation,24.259400000000824,1,4,7.2,8.72,50,0,4.82629999999881,0,contained
+202624,variable_wind,300,35,Original / predictive_optimised,,0,1,9.2,9.47,50,0,1.8685000000004948,0,contained
+202624,variable_wind,300,35,Adaptive / two-region allocation,11.341899999999441,0,1,9.2,9.47,50,0,2.3832000000002154,0,contained

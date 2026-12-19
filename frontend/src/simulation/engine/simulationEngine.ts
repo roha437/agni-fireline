@@ -192,6 +192,17 @@ export function computeMetrics(
     }
   }
 
+  const exposed = new Set<number>();
+  if (activeFireCells) for (const c of cells) {
+    if (c.fireState !== 'burning') continue;
+    for (const {dr,dc} of MOORE_OFFSETS) {
+      if (!isValidCoord(c.row+dr,c.col+dc)) continue;
+      const index=cellIndex(c.row+dr,c.col+dc);
+      const dst=cells[index];
+      if(dst.fireState==='unburned' && dst.remainingFuel>0) exposed.add(index);
+    }
+  }
+  let failedCapacity=0, cooldownCapacity=0;
   let availableUnits = 0;
   let assignedUnits = 0;
   let movingUnits = 0;
@@ -213,6 +224,8 @@ export function computeMetrics(
     else if (ag.state === 'suppressing') suppressingUnits++;
     else if (ag.state === 'cooldown' || ag.state === 'refilling') cooldownUnits++;
 
+    if(!ag.available || ag.state==='unavailable') failedCapacity+=ag.remainingCapacity;
+    else if(['cooldown','returning','refilling'].includes(ag.state)) cooldownCapacity+=ag.remainingCapacity;
     totalCapacityRemaining += Math.max(0, ag.remainingCapacity);
     totalMaxCapacity += ag.maxCapacity;
     resourcesConsumed += ag.resourcesConsumed;
@@ -229,6 +242,7 @@ export function computeMetrics(
     containmentOutcome = 'no_fire';
     nextContainmentMin = null;
   } else if (activeFireCells > 0) {
+    nextContainmentMin = null;
     containmentOutcome = 'ongoing';
   } else if (suppressedCells > 0 && unburnedBurnableCells > 0) {
     containmentOutcome = 'contained';
@@ -273,6 +287,11 @@ export function computeMetrics(
         step === 0 ? 0 : Number(clamp((totalStepsActive / utilisationDenom) * 100, 0, 100).toFixed(1)),
       meanFireIntensity: activeFireCells > 0 ? Number((intensitySum / activeFireCells).toFixed(2)) : 0,
       highRiskCells,
+      adjacentExposure:exposed.size,
+      backgroundHigh:cells.filter(c=>c.fireState==='unburned' && (c.backgroundRisk??0)>=.65).length,
+      failedCapacity:+failedCapacity.toFixed(2),
+      cooldownCapacity:+cooldownCapacity.toFixed(2),
+      deployableCapacity:+Math.max(0,totalCapacityRemaining-failedCapacity-cooldownCapacity).toFixed(2),
       containmentTimeMin: nextContainmentMin,
       containmentOutcome,
       constraintViolations,
@@ -297,6 +316,7 @@ export function buildSnapshot(state: SimulationState): SimulationSnapshot {
     elapsedMin: state.elapsedMin,
     metrics: { ...state.metrics },
     weather: { ...state.weather },
+    burningIntensity:burningIndices.map(i=>state.cells[i].fireIntensity),
     burningIndices,
     burnedIndices,
     suppressedIndices,
@@ -330,6 +350,7 @@ export function createSimulationState(rawConfig?: Partial<SimulationConfig>): Si
   // Recompute initial risk field & cell arrival time estimates
   const weather = { ...config.initialWeather };
   const hasHadFire = ignitedCount > 0;
+  updatePredictedArrivalTimes(cells,weather);
   const { metrics, nextContainmentMin } = computeMetrics(cells, agents, 0, 0, hasHadFire, null);
 
   const initEvent: SimulationEvent = {
@@ -363,8 +384,7 @@ export function createSimulationState(rawConfig?: Partial<SimulationConfig>): Si
     hasHadFire,
   };
 
-  // Pre-seed initial arrival time field
-  updatePredictedArrivalTimes(state.cells, state.weather);
+
   state.history = [buildSnapshot(state)];
   return state;
 }
@@ -476,6 +496,7 @@ export function updatePredictedArrivalTimes(cells: GridCell[], weather: WeatherS
       1,
     );
 
+    c.backgroundRisk = Number(baseRisk.toFixed(3));
     if (c.fireState === 'burning') {
       c.predictedArrivalMin = 0;
       c.ignitionRisk = 1;
@@ -1047,6 +1068,19 @@ function finishStep(state: SimulationState, prevState: SimulationState, newEvent
   // 5. Update predicted risk & arrival times
   updatePredictedArrivalTimes(state.cells, state.weather);
 
+  // Release only completed fire assignments after all agents have acted.
+  if (!state.cells.some(c=>c.fireState==='burning')) {
+    for (const a of state.agents) {
+      if (!a.available || !['assigned','moving','suppressing'].includes(a.state) || a.currentTask?.type==='refill') continue;
+      if(a.state==='suppressing') a.remainingCooldownSteps=Math.max(a.remainingCooldownSteps,a.cooldownSteps);
+      a.state=a.remainingCooldownSteps>0?'cooldown':'available';
+      a.currentTask=null;
+      a.targetPosition=null;
+      a.route=[];
+      a.estimatedArrivalMin=0;
+      a.assignedPriority=0;
+    }
+  }
   // 6. Compute metrics & alerts
   const { metrics, nextContainmentMin } = computeMetrics(
     state.cells,

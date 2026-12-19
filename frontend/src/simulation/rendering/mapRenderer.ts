@@ -23,6 +23,8 @@ export interface RenderOptions {
   zoom: number;
   panX: number;
   panY: number;
+  wind?: boolean;
+  progress?: number;
   pulsePhase: number; // 0..2pi for restrained fire sheen
   reducedMotion: boolean;
 }
@@ -116,14 +118,14 @@ function getBaseCellColor(
 }
 
 /**
- * Generates and caches a 256×256 offscreen terrain image for zero-cost base layer compositing.
+ * Creates the cached raster. Visual detail never alters simulation cells.
  */
 export function buildBaseTerrainCanvas(
   cells: GridCell[],
   terrain: Terrain,
   baseLayer: RenderOptions['baseLayer'],
 ): HTMLCanvasElement {
-  const scale = 4; // 64 * 4 = 256px base raster
+  const scale = baseLayer==='terrain'?16:4;
   const off = document.createElement('canvas');
   off.width = GRID_SIZE * scale;
   off.height = GRID_SIZE * scale;
@@ -159,39 +161,71 @@ export function buildBaseTerrainCanvas(
 
   ctx.putImageData(img, 0, 0);
 
-  // Subtle topographic contour lines
-  if (baseLayer === 'terrain' || baseLayer === 'elevation') {
-    ctx.strokeStyle = 'rgba(234, 246, 255, 0.14)';
-    ctx.lineWidth = 0.7;
-    const contourStep = 75;
-    for (let row = 0; row < GRID_SIZE; row++) {
-      for (let col = 0; col < GRID_SIZE; col++) {
-        const band = Math.floor(cells[cellIndex(row, col)].elevationM / contourStep);
-        if (col + 1 < GRID_SIZE) {
-          const bRight = Math.floor(cells[cellIndex(row, col + 1)].elevationM / contourStep);
-          if (band !== bRight) {
-            ctx.beginPath();
-            ctx.moveTo((col + 1) * scale, row * scale);
-            ctx.lineTo((col + 1) * scale, (row + 1) * scale);
-            ctx.stroke();
-          }
-        }
-        if (row + 1 < GRID_SIZE) {
-          const bDown = Math.floor(cells[cellIndex(row + 1, col)].elevationM / contourStep);
-          if (band !== bDown) {
-            ctx.beginPath();
-            ctx.moveTo(col * scale, (row + 1) * scale);
-            ctx.lineTo((col + 1) * scale, (row + 1) * scale);
-            ctx.stroke();
-          }
+  if(baseLayer==='terrain'){
+    // Local visual hash. No simulation PRNG or modifications to cells.
+    let n=terrain.seed|1;
+    const uniform=()=>{n=Math.imul(1664525,n)+1013904223|0;return (n>>>0)/4294967296};
+    const palette={dense_forest:'#195746',sparse_forest:'#477956',grassland:'#91a860',dry_vegetation:'#bc9e5d',rocky:'#85877f',water:'#257cae'};
+    // Blend adjacent land hues in the background only. Preserve water boundaries.
+    const small=document.createElement('canvas');
+    small.width=small.height=64;
+    const base=small.getContext('2d')!;
+    for(const c of cells){
+      base.fillStyle=palette[c.vegetationType];
+      base.fillRect(c.col,c.row,1,1);
+    }
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(small,0,0,off.width,off.height);
+    for(const c of cells){
+      const x=c.col*scale,y=c.row*scale,k=c.vegetationType;
+      const light=Math.cos((c.aspectDeg-315)*Math.PI/180)*Math.min(1,c.slopeDeg/25);
+      if(k==='water'||k==='rocky'){
+        ctx.fillStyle=palette[k];ctx.fillRect(x,y,scale,scale);
+      }
+      ctx.fillStyle=light>0?'rgba(255,249,174,'+light*.32+')':'rgba(0,21,38,'+(-light*.6)+')';
+      ctx.fillRect(x,y,scale,scale);
+      const forest=k.endsWith('forest');
+      for(let i=0;i<(forest?8+16*c.vegetationDensity:12);i++){
+        const u=x+uniform()*16,v=y+uniform()*16;
+        if(forest){
+          const r=.8+uniform()*2.4;
+          ctx.fillStyle='rgba(0,22,29,.33)';
+          ctx.beginPath();ctx.arc(u+1,v+1,r,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle=uniform()>.5?'rgba(177,211,106,.23)':'rgba(68,149,109,.5)';
+          ctx.beginPath();ctx.arc(u,v,r*.85,0,Math.PI*2);ctx.fill();
+        }else{
+          ctx.fillStyle=i%2?'#ffffff33':'#10283636';
+          ctx.fillRect(u,v,k==='water'?4:k==='rocky'?2:.8,k==='water'?.6:1+uniform()*2);
         }
       }
     }
   }
-
+  // Linear intersections along edges of neighboring sample centres, every 75 m.
+  if(baseLayer==='terrain'||baseLayer==='elevation'){
+    ctx.strokeStyle='rgba(248,250,221,.36)';ctx.lineWidth=scale*.07;
+    ctx.beginPath();
+    for(let r=0;r<63;r++)for(let c=0;c<63;c++){
+      const i=r*64+c;
+      const z=[i,i+1,i+65,i+64].map(j=>cells[j].elevationM);
+      const x=[0,1,1,0],y=[0,0,1,1];
+      for(let h=Math.ceil(Math.min(...z)/75)*75;h<Math.max(...z);h+=75){
+        let start=true;
+        for(let j=0;j<4;j++){
+          const k=(j+1)%4;
+          if((z[j]>h)===(z[k]>h)) continue;
+          const t=(h-z[j])/(z[k]-z[j]);
+          const u=scale*(c+.5+x[j]+t*(x[k]-x[j])),v=scale*(r+.5+y[j]+t*(y[k]-y[j]));
+          if(start)ctx.moveTo(u,v);else ctx.lineTo(u,v);
+          start=!start;
+        }
+      }
+    }
+    ctx.stroke();
+  }
   return off;
 }
 
+const markerPaths:Record<string,Path2D>={};
 /** Distinct accessible vector marker shapes per agent type */
 function drawAgentMarker(
   ctx: CanvasRenderingContext2D,
@@ -200,11 +234,13 @@ function drawAgentMarker(
   y: number,
   cellPx: number,
   highlighted: boolean,
+  zoom: number,
 ): void {
-  const radius = Math.max(5.5, Math.min(11, cellPx * 0.65));
+  const radius = Math.max(8, Math.min(12, cellPx * 0.8));
 
   ctx.save();
   ctx.translate(x, y);
+  ctx.scale(1/Math.sqrt(zoom),1/Math.sqrt(zoom));
 
   if (highlighted) {
     ctx.beginPath();
@@ -229,42 +265,23 @@ function drawAgentMarker(
   ctx.strokeStyle = fill;
   ctx.lineWidth = highlighted ? 2.4 : 2;
 
-  ctx.beginPath();
-  if (agent.type === 'aerial_unit') {
-    // Diamond for aerial unit
-    ctx.moveTo(0, -radius * 1.15);
-    ctx.lineTo(radius * 1.15, 0);
-    ctx.lineTo(0, radius * 1.15);
-    ctx.lineTo(-radius * 1.15, 0);
-    ctx.closePath();
-  } else if (agent.type === 'water_tanker') {
-    // Square for tanker
-    ctx.rect(-radius * 0.85, -radius * 0.85, radius * 1.7, radius * 1.7);
-  } else if (agent.type === 'fire_engine') {
-    // Triangle for fire engine
-    ctx.moveTo(0, -radius * 1.05);
-    ctx.lineTo(radius * 1.05, radius * 0.85);
-    ctx.lineTo(-radius * 1.05, radius * 0.85);
-    ctx.closePath();
-  } else {
-    // Circle for ground crew
-    ctx.arc(0, 0, radius * 0.9, 0, Math.PI * 2);
-  }
-  ctx.fill();
-  ctx.stroke();
-
-  // Inner dot
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.arc(0, 0, Math.max(2, radius * 0.32), 0, Math.PI * 2);
-  ctx.fill();
-
-  // Compact ID label when zoomed in or highlighted
-  if (highlighted || cellPx >= 8) {
+  ctx.beginPath();ctx.arc(0,0,radius,0,2*Math.PI);ctx.fill();ctx.stroke();
+  ctx.save();ctx.scale(radius/10,radius/10);
+  ctx.strokeStyle=agent.available?'#EAF6FF':'#ff785c';ctx.lineWidth=1.7;
+  const icons={
+    aerial_unit:'M0 -8 L2 -2 L7 1 L7 3 L2 2 L1 6 L3 7 H-3 L-1 6 L-2 2 L-7 3 L-7 1 L-2 -2 Z',
+    ground_crew:'M-6 6 Q-6 0 0 0 Q6 0 6 6 M-3 -4 A3 3 0 1 0 3 -4 A3 3 0 1 0 -3 -4',
+    water_tanker:'M0 -7 Q-10 4 0 7 Q10 4 0 -7 Z',
+    fire_engine:'M-7 3 V-4 H2 V3 H-7 M2 -2 H5 L7 1 V3 H2 M-5 5 H-2 M3 5 H6'
+  };
+  ctx.stroke(markerPaths[agent.available?agent.type:'failed'] ??= new Path2D(agent.available?icons[agent.type]:'M-5 -5 L5 5 M-5 5 L5 -5'));
+  ctx.restore();
+  // One selected label avoids collisions when units converge.
+  if (highlighted) {
     ctx.font = '600 9px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    const tag = agent.shortCode;
+    const tag = agent.id;
     const tw = ctx.measureText(tag).width + 6;
     ctx.fillStyle = 'rgba(10, 31, 68, 0.86)';
     ctx.fillRect(-tw / 2, -radius - 13, tw, 11);
@@ -313,6 +330,7 @@ export function screenToGridCell(
   const layout = computeMapLayout(canvasRect.width, canvasRect.height, options.showCoords);
   const cx = layout.originX + layout.boardSize / 2;
   const cy = layout.originY + layout.boardSize / 2;
+  if(Math.abs(clientX-canvasRect.left-cx)>layout.boardSize/2 || Math.abs(clientY-canvasRect.top-cy)>layout.boardSize/2)return null;
   const localX = (clientX - canvasRect.left - cx - options.panX) / options.zoom + layout.boardSize / 2;
   const localY = (clientY - canvasRect.top - cy - options.panY) / options.zoom + layout.boardSize / 2;
 
@@ -351,11 +369,12 @@ export function renderSimulationMap(
   ctx.translate(-boardSize / 2, -boardSize / 2);
 
   // 1. Cached terrain base raster
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = opts.baseLayer==='terrain' && !opts.showGrid;
   ctx.drawImage(baseCanvas, 0, 0, boardSize, boardSize);
   ctx.imageSmoothingEnabled = true;
 
   const cells = state.cells;
+  const wv = windTowardsVector(state.weather.windFromDeg);
   const pulse = opts.reducedMotion ? 0 : Math.sin(opts.pulsePhase) * 0.08;
 
   // 2. Ignition risk overlay
@@ -401,7 +420,10 @@ export function renderSimulationMap(
         if (p < 0) continue;
         const c = cells[i];
         ctx.fillStyle = p>=.15 ? '#EF334F' : p>=.05 ? '#F5C451' : '#5BAFF9';
-        ctx.fillRect(c.col*cellPx,c.row*cellPx,cellPx,cellPx);
+        // Diamond glyphs are forecasts. Solid fire footprints are reserved for observed state.
+        const x=(c.col+.5)*cellPx, y=(c.row+.5)*cellPx, r=cellPx*.48;
+        ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='#102039';ctx.lineWidth=.75/opts.zoom;ctx.stroke();
         continue;
       }
       if (p < 0.05) continue;
@@ -448,7 +470,8 @@ export function renderSimulationMap(
 
     if (c.fireState === 'burned') {
       ctx.fillStyle = ENV_COLORS.burnedTerrain;
-      ctx.fillRect(x, y, cellPx + 0.3, cellPx + 0.3);
+      ctx.fillRect(x,y,cellPx,cellPx);
+      ctx.fillStyle='#a196863f';ctx.fillRect(x+cellPx*.2,y+cellPx*.4,cellPx*.5,cellPx*.18);
     } else if (c.fireState === 'suppressed') {
       ctx.fillStyle = 'rgba(70, 217, 222, 0.72)';
       ctx.fillRect(x, y, cellPx + 0.3, cellPx + 0.3);
@@ -456,11 +479,30 @@ export function renderSimulationMap(
       const isCrit = c.fireIntensity >= 0.78;
       ctx.fillStyle = isCrit ? ENV_COLORS.criticalFire : ENV_COLORS.activeFire;
       ctx.globalAlpha = Math.max(0.76, Math.min(1, 0.88 + pulse));
-      ctx.fillRect(x, y, cellPx + 0.35, cellPx + 0.35);
-      // Warm ember core highlight
-      if (cellPx >= 4.5) {
-        ctx.fillStyle = isCrit ? '#FFE082' : '#FF923F';
-        ctx.fillRect(x + cellPx * 0.22, y + cellPx * 0.22, cellPx * 0.56, cellPx * 0.56);
+      ctx.fillRect(x,y,cellPx,cellPx);
+      const t=opts.reducedMotion?0:opts.pulsePhase;
+      const height=.63+.28*c.fireIntensity+.06*Math.sin(t*4+i);
+      ctx.save();
+      ctx.translate(x,y+cellPx*.96);ctx.scale(cellPx,-cellPx*height);
+      ctx.fillStyle=isCrit?'#ffce46':'#ff9a30';
+      ctx.beginPath();
+      ctx.moveTo(.52,0);
+      ctx.bezierCurveTo(.06,.02,.04,.33,.24,.62);
+      ctx.quadraticCurveTo(.23,.47,.4,.43);
+      ctx.quadraticCurveTo(.57,.74,.42,1);
+      ctx.quadraticCurveTo(.8,.79,.73,.5);
+      ctx.lineTo(.84,.65);
+      ctx.bezierCurveTo(.98,.28,.9,0,.52,0);
+      ctx.fill();
+      ctx.fillStyle=c.ignitedAtMin===state.elapsedMin?'#fff':'#fff7a4';
+      ctx.beginPath();ctx.moveTo(.54,.6);ctx.bezierCurveTo(.56,.4,.16,.13,.5,.02);
+      ctx.bezierCurveTo(.78,.03,.72,.35,.54,.6);ctx.fill();ctx.restore();
+      if(!opts.reducedMotion && !opts.showGrid && state.weather.windSpeedKmh>0){
+        for(let j=0;j<3;j++){
+          const age=(t*.32+i*.37+j/3)%1;
+          ctx.fillStyle='rgba(220,228,227,'+(.35*(1-age))+')';
+          ctx.beginPath();ctx.arc(x+cellPx*(.5+wv.dCol*age*3),y+cellPx*(.5+wv.dRow*age*3),cellPx*(.12+.55*age),0,7);ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
     }
@@ -476,19 +518,19 @@ export function renderSimulationMap(
       if (c.fireState !== 'burning') continue;
       const x = c.col * cellPx;
       const y = c.row * cellPx;
-      if (c.row > 0 && cells[cellIndex(c.row - 1, c.col)].fireState !== 'burning') {
+      if (c.row === 0 || cells[cellIndex(c.row - 1, c.col)].fireState !== 'burning') {
         ctx.moveTo(x, y);
         ctx.lineTo(x + cellPx, y);
       }
-      if (c.row < GRID_SIZE - 1 && cells[cellIndex(c.row + 1, c.col)].fireState !== 'burning') {
+      if (c.row === GRID_SIZE - 1 || cells[cellIndex(c.row + 1, c.col)].fireState !== 'burning') {
         ctx.moveTo(x, y + cellPx);
         ctx.lineTo(x + cellPx, y + cellPx);
       }
-      if (c.col > 0 && cells[cellIndex(c.row, c.col - 1)].fireState !== 'burning') {
+      if (c.col === 0 || cells[cellIndex(c.row, c.col - 1)].fireState !== 'burning') {
         ctx.moveTo(x, y);
         ctx.lineTo(x, y + cellPx);
       }
-      if (c.col < GRID_SIZE - 1 && cells[cellIndex(c.row, c.col + 1)].fireState !== 'burning') {
+      if (c.col === GRID_SIZE - 1 || cells[cellIndex(c.row, c.col + 1)].fireState !== 'burning') {
         ctx.moveTo(x + cellPx, y);
         ctx.lineTo(x + cellPx, y + cellPx);
       }
@@ -512,7 +554,22 @@ export function renderSimulationMap(
   }
 
   // 9. Subtle directional wind field arrows
-  const wv = windTowardsVector(state.weather.windFromDeg);
+  if(state.shift){
+    const {row,col}=state.shift.spot;
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.3/opts.zoom;
+    ctx.beginPath();ctx.arc((col+.5)*cellPx,(row+.5)*cellPx,1.35*cellPx,0,7);ctx.stroke();
+  }
+  if(opts.wind!==false && state.weather.windSpeedKmh>0){
+  if(!opts.reducedMotion){
+    ctx.strokeStyle='#eaf6ff88';ctx.lineWidth=1/opts.zoom;ctx.beginPath();
+    const offset=opts.pulsePhase*state.weather.windSpeedKmh*.045;
+    for(let i=0;i<80;i++){
+      const x=((i*23.97+offset*wv.dCol)%64+64)%64*cellPx;
+      const y=((i*15.61+offset*wv.dRow)%64+64)%64*cellPx;
+      ctx.moveTo(x,y);ctx.lineTo(x+wv.dCol*cellPx,y+wv.dRow*cellPx);
+    }
+    ctx.stroke();
+  }
   const arrowLen = Math.max(8, cellPx * 1.45);
   ctx.strokeStyle = 'rgba(185, 222, 255, 0.34)';
   ctx.fillStyle = 'rgba(185, 222, 255, 0.34)';
@@ -540,6 +597,7 @@ export function renderSimulationMap(
     }
   }
 
+  }
   // 10. Agent A* planned routes
   if (opts.layers.routes !== false) {
     for (const ag of state.agents) {
@@ -566,7 +624,7 @@ export function renderSimulationMap(
         ctx.strokeStyle = isHighlighted ? '#EAF6FF' : ENV_COLORS.agent;
         ctx.lineWidth = 1.2 / opts.zoom;
         ctx.beginPath();
-        ctx.arc(tx, ty, Math.max(3, cellPx * 0.48), 0, Math.PI * 2);
+        ctx.arc(tx, ty, Math.max(3/opts.zoom, cellPx * 0.47), 0, Math.PI * 2);
         ctx.stroke();
       }
     }
@@ -575,13 +633,15 @@ export function renderSimulationMap(
   // 11. Autonomous firefighting agents
   if (opts.layers.agents !== false) {
     for (const ag of state.agents) {
+      const prev=state.history.at(-2)?.agents.find(a=>a.id===ag.id);
+      const t=prev && !opts.reducedMotion?opts.progress??1:1;
       drawAgentMarker(
         ctx,
         ag,
-        (ag.position.col + 0.5) * cellPx,
-        (ag.position.row + 0.5) * cellPx,
+        ((prev?.col??0)*(1-t)+ag.position.col*t+.5)*cellPx,
+        ((prev?.row??0)*(1-t)+ag.position.row*t+.5)*cellPx,
         cellPx,
-        opts.highlightedAgentId === ag.id,
+        opts.highlightedAgentId === ag.id,opts.zoom,
       );
     }
   }
@@ -624,14 +684,16 @@ export function renderSimulationMap(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     for (const c of ticks) {
-      const x = originX + (c + 0.5) * cellPx;
+      const x=cx+opts.panX+(c-31.5)*cellPx*opts.zoom;
+      if(x<originX||x>originX+boardSize)continue;
       ctx.fillText(String(c).padStart(2, '0'), x, originY - 5);
     }
 
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     for (const r of ticks) {
-      const y = originY + (r + 0.5) * cellPx;
+      const y=cy+opts.panY+(r-31.5)*cellPx*opts.zoom;
+      if(y<originY||y>originY+boardSize)continue;
       ctx.fillText(String(r).padStart(2, '0'), originX - 6, y);
     }
 
@@ -639,8 +701,9 @@ export function renderSimulationMap(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     for (const c of ticks) {
-      const x = originX + (c + 0.5) * cellPx;
-      const km = ((c / 63) * 6.4).toFixed(1);
+      const x=cx+opts.panX+(c-31.5)*cellPx*opts.zoom;
+      if(x<originX||x>originX+boardSize)continue;
+      const km = ((c+.5)/10).toFixed(2);
       ctx.fillText(`${km}km`, x, originY + boardSize + 4);
     }
   }

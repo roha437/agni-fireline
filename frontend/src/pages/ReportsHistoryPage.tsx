@@ -1,3 +1,4 @@
+import {ExperimentCharts,HistoryCharts} from '../components/MeasuredCharts';
 import { useState } from 'react';
 import { Download, FileText, Play, Printer, Save, Trash2 } from 'lucide-react';
 import { useAgniStore } from '../store/useAgniStore';
@@ -26,9 +27,9 @@ export function ReportsHistoryPage() {
 
   const handleExportCsv = () => {
     if (!activeReport) return;
-    const lines = ['elapsedMin,burnedAreaHa,activeFireCells,resourcesConsumed'];
+    const lines = ['elapsedMin,burnedAreaHa,activeFireCells,resourcesConsumed,affectedAreaHa,travelKm,windFrom,speedKmh,humidity,tempC,seed,strategy'];
     for (const row of activeReport.timeSeries) {
-      lines.push(`${row.elapsedMin},${row.burnedAreaHa},${row.activeFireCells},${row.resourcesConsumed}`);
+      lines.push([row.elapsedMin,row.burnedAreaHa,row.activeFireCells,row.resourcesConsumed,row.affectedAreaHa,row.travelKm,row.windFrom,row.speedKmh,row.humidity,row.tempC,activeReport.randomSeed,activeReport.strategy].join(','));
     }
     downloadTextFile(lines.join('\n'), `agni-report-${activeReport.id}.csv`, 'text/csv');
   };
@@ -40,6 +41,7 @@ export function ReportsHistoryPage() {
 
   return (
     <div className="space-y-4">
+      <ExperimentCharts/>
       {/* Generate Snapshot Bar */}
       <section className="no-print gb-panel rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -179,7 +181,7 @@ export function ReportsHistoryPage() {
                   ['Elapsed time', formatSimClock(activeReport.metrics.elapsedMin)],
                   ['Containment', activeReport.metrics.containmentOutcome.replace('_', ' ')],
                   ['Travel distance', `${activeReport.metrics.totalTravelDistanceKm} km`],
-                  ['Model version', activeReport.modelVersion ?? 'Unavailable (demo)'],
+                  ['Dispatch model', activeReport.modelVersion ?? 'No ML dispatch / advisory only'],
                 ].map(([k, v]) => (
                   <div key={k} className="p-2.5 rounded-lg bg-[#071734]/60 border border-[#5BAFF9]/15">
                     <div className="text-[10.5px] text-[#B9DEFF]/75">{k}</div>
@@ -207,6 +209,7 @@ export function ReportsHistoryPage() {
                 </div>
               </div>
 
+              <HistoryCharts report={activeReport}/>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2 border-t border-[#5BAFF9]/15 print-break-inside-avoid">
                 <div>
                   <h3 className="font-semibold text-[#5BAFF9] mb-1.5">Assumptions</h3>

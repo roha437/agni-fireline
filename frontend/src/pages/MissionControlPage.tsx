@@ -268,11 +268,12 @@ export function MissionControlPage() {
             </div>
             <div className="space-y-1">
               <div className="flex justify-between text-[11px] text-[#B9DEFF]">
-                <span>Fleet capacity remaining</span>
+                <span>Physical capacity remaining</span>
                 <span className="font-mono tabular-nums text-[#EAF6FF]">
                   {m.totalCapacityRemaining.toFixed(1)} / {m.totalMaxCapacity.toFixed(0)}
                 </span>
               </div>
+              <p className="text-[11px] text-[#B9DEFF]">{m.deployableCapacity} deployable / {m.failedCapacity} failed / {m.cooldownCapacity} held</p>
               <div className="h-1.5 rounded-full bg-[#071734] overflow-hidden">
                 <div
                   className="h-full bg-[#5BAFF9] transition-all duration-200"

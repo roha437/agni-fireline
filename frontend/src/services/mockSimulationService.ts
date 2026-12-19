@@ -66,6 +66,7 @@ export class MockSimulationService implements ISimulationService {
       }
     }
     updatePredictedArrivalTimes(next.cells, next.weather);
+    next.metrics=computeMetrics(next.cells,next.agents,next.step,next.elapsedMin,next.hasHadFire,next.containmentReachedMin).metrics;
     const weatherEvent: SimulationEvent = {
       id: `ev-weather-${Date.now()}`,
       step: next.step,

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { Coordinates, MapLayerKey, SimulationState } from '../../types/domain';
 import {
+  computeMapLayout,
   buildBaseTerrainCanvas,
   renderSimulationMap,
   screenToGridCell,
@@ -18,7 +19,13 @@ import {
 import { ENV_COLORS } from '../../simulation/constants';
 import { formatCoordLabel } from '../../utils/math';
 
+export type Camera={zoom:number;pan:{x:number;y:number}};
 interface FireMapCanvasProps {
+  camera?:Camera;
+  onCamera?:React.Dispatch<React.SetStateAction<Camera>>;
+  onAgent?:(id:string)=>void;
+  wind?:boolean;
+  animate?:boolean;
   state: SimulationState;
   baseLayer?: 'terrain' | 'elevation' | 'slope' | 'vegetation' | 'fuel' | 'moisture';
   overlays?: Partial<Record<MapLayerKey, boolean>>;
@@ -50,7 +57,7 @@ const BASE_LAYER_OPTIONS: Array<{ key: 'terrain' | 'elevation' | 'slope' | 'vege
 
 const OVERLAY_OPTIONS: Array<{ key: MapLayerKey; label: string }> = [
   { key: 'fire', label: 'Active fire' },
-  { key: 'risk', label: 'Ignition risk' },
+  { key: 'risk', label: 'Heuristic risk' },
   { key: 'predicted_spread', label: 'Predicted spread' },
   { key: 'arrival_time', label: 'Arrival time' },
   { key: 'agents', label: 'Agent positions' },
@@ -60,6 +67,7 @@ const OVERLAY_OPTIONS: Array<{ key: MapLayerKey; label: string }> = [
 
 export function FireMapCanvas({
   state,
+  camera,onCamera,onAgent,wind=true,animate,
   baseLayer = 'terrain',
   overlays = { fire: true, agents: true, routes: true, containment: true },
   showGrid = false,
@@ -81,8 +89,16 @@ export function FireMapCanvas({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [size, setSize] = useState({ width: compact ? 360 : 720, height: compact ? 300 : 520 });
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [local,setLocal]=useState({zoom:1,pan:{x:0,y:0}});
+  const {zoom,pan}=camera??local;
+  const change=onCamera??setLocal;
+  const setZoom=(z:number|((old:number)=>number))=>change(v=>({...v,zoom:typeof z==='number'?z:z(v.zoom)}));
+  const setPan=(pan:Camera['pan'])=>change(v=>({...v,pan}));
+  const moved=useRef(-Infinity);
+  const previous=useRef(state.step);
+  const motion=animate??state.isRunning;
+  const [picked,setPicked]=useState('');
+  const unit=state.agents.find(a=>a.id===picked);
   const [hovered, setHovered] = useState<Coordinates | null>(null);
   const [layersOpen, setLayersOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(!compact);
@@ -99,7 +115,7 @@ export function FireMapCanvas({
   // Cache offscreen base terrain raster — rebuild only when seed, baseLayer, or terrain id changes
   const baseCanvas = useMemo(
     () => buildBaseTerrainCanvas(state.cells, state.terrain, baseLayer),
-    [state.terrain.id, baseLayer, state.weather.missingMeasurements], // eslint-disable-line react-hooks/exhaustive-deps
+    [state.terrain.id, baseLayer, state.weather.missingMeasurements,baseLayer==='fuel'?state.step:0,state.config.initialWeather.fuelMoisture], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   // Track canvas stage dimensions cleanly via ResizeObserver
@@ -134,7 +150,7 @@ export function FireMapCanvas({
     pan,
     reducedMotion,
     size,
-    compact,
+    compact,wind,
   });
   latestRef.current = {
     state,
@@ -151,7 +167,7 @@ export function FireMapCanvas({
     pan,
     reducedMotion,
     size,
-    compact,
+    compact,wind,
   };
 
   // Crisp HiDPI render function
@@ -182,24 +198,29 @@ export function FireMapCanvas({
       zoom: cfg.zoom,
       panX: cfg.pan.x,
       panY: cfg.pan.y,
-      pulsePhase,
+      pulsePhase,wind:cfg.wind,progress:Math.min(1,(performance.now()-moved.current)/300),
       reducedMotion: cfg.reducedMotion,
     });
   };
 
   // Render on state/layer/size changes immediately
   useEffect(() => {
-    drawFrame(0);
-  }, [state, baseCanvas, overlays, showGrid, selectedCell, hovered, highlightedAgentId, predictedOverlayIndices, probabilityHeatmap, zoom, pan, size, reducedMotion]); // eslint-disable-line react-hooks/exhaustive-deps
+    if(previous.current!==state.step){
+      moved.current=previous.current+1===state.step?performance.now():-Infinity;
+      previous.current=state.step;
+    }
+    drawFrame(performance.now()*.0021);
+  }, [state, baseCanvas, overlays, showGrid, selectedCell, hovered, highlightedAgentId, predictedOverlayIndices, probabilityHeatmap, zoom, pan, size, reducedMotion,wind]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Restrained low-CPU animation pulse only when active fire or routes are visible & motion enabled
   useEffect(() => {
-    if (reducedMotion || compact) return;
+    if (reducedMotion || (compact && animate===undefined)) return;
     let rafId = 0;
-    let start = performance.now();
+    const start = 0;
     let lastDraw = 0;
     const tick = (now: number) => {
-      if (now - lastDraw >= 95) {
+      if ((!motion || (!state.metrics.activeFireCells && !wind)) && now-moved.current>350){drawFrame(now*.0021);return;}
+      if (now - lastDraw >= 65) {
         // ~10 FPS gentle sheen saves laptop battery & keeps CPU cool
         lastDraw = now;
         const phase = ((now - start) / 1000) * 2.1;
@@ -209,7 +230,7 @@ export function FireMapCanvas({
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [reducedMotion, compact]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [reducedMotion, compact,motion,state.step,animate,wind]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleToggleFullscreen = () => {
     const el = containerRef.current;
@@ -221,13 +242,29 @@ export function FireMapCanvas({
     }
   };
 
+  const focusFire=()=>{
+    const active=state.cells.filter(c=>c.fireState==='burning');
+    if(!active.length)return;
+    const px=computeMapLayout(size.width,size.height,!compact).cellPx;
+    const extent=(key:'row'|'col')=>{
+      const values=active.map(c=>c[key]);
+      const min=Math.min(...values),max=Math.max(...values);
+      return {center:(min+max+1)/2,width:max-min+1};
+    };
+    const x=extent('col'),y=extent('row');
+    const z=Math.max(1,Math.min(4.5,64/(Math.max(x.width,y.width)+8)));
+    const offset=(v:number)=>Math.max(-32*(z-1),Math.min(32*(z-1),(32-v)*z))*px;
+    change({zoom:z,pan:{x:offset(x.center),y:offset(y.center)}});
+  };
+
   const resetView = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
   };
 
-  const scaleKm = (1 / zoom).toFixed(zoom >= 2 ? 2 : 1);
-  const scalePx = Math.round((Math.min(size.width, size.height) - 48) / 6.4);
+  const pixelsPerKm=computeMapLayout(size.width,size.height,!compact).boardSize*zoom/6.4;
+  const scaleKm=pixelsPerKm>190?.25:pixelsPerKm>95?.5:1;
+  const scalePx=scaleKm*pixelsPerKm;
 
   return (
     <div
@@ -258,6 +295,7 @@ export function FireMapCanvas({
               <span className="leading-none">N</span>
             </div>
 
+            <button className="text-xs text-sky-200 disabled:opacity-50" onClick={focusFire} disabled={!state.metrics.activeFireCells} aria-label="Focus fire front">Focus fire</button>
             <div className="flex items-center rounded bg-[#0A1F44] border border-[#5BAFF9]/25 overflow-hidden">
               <button
                 type="button"
@@ -318,6 +356,24 @@ export function FireMapCanvas({
       <div className="relative flex-1 min-h-0">
         <canvas
           ref={canvasRef}
+          tabIndex={0}
+          aria-label="Terrain grid. Arrows move the cursor, Enter selects, plus or minus zooms, Home fits."
+          onKeyDown={e=>{
+            if(e.key==='Home'){resetView();return}
+            if(e.key==='+'||e.key==='-'){setZoom(z=>Math.min(4.5,Math.max(1,z+(e.key==='+'?.3:-.3))));return}
+            const origin=hovered??selectedCell??{row:32,col:32};
+            if(e.key==='Enter'){onCellClick?.(origin);return}
+            if(!e.key.startsWith('Arrow'))return;
+            e.preventDefault();
+            const clamp=(v:number)=>Math.min(63,Math.max(0,v));
+            const row=clamp(origin.row+Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp'));
+            const col=clamp(origin.col+Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'));
+            setHovered({row,col});
+            if(zoom>1){
+              const px=computeMapLayout(size.width,size.height,!compact).cellPx*zoom;
+              setPan({x:(31.5-col)*px,y:(31.5-row)*px});
+            }
+          }}
           className={`w-full h-full block ${ignitionMode ? 'cursor-crosshair' : dragRef.current.active ? 'cursor-grabbing' : 'cursor-crosshair'}`}
           onWheel={(e) => {
             e.preventDefault();
@@ -356,7 +412,7 @@ export function FireMapCanvas({
           onMouseUp={(e) => {
             const wasMoved = dragRef.current.moved;
             dragRef.current.active = false;
-            if (!wasMoved && onCellClick && canvasRef.current) {
+            if (!wasMoved && canvasRef.current) {
               const rect = canvasRef.current.getBoundingClientRect();
               const cell = screenToGridCell(e.clientX, e.clientY, rect, {
                 showCoords: !compact,
@@ -364,7 +420,11 @@ export function FireMapCanvas({
                 panX: pan.x,
                 panY: pan.y,
               });
-              if (cell) onCellClick(cell);
+              if (cell) {
+                const ag=!ignitionMode && overlays.agents!==false && state.agents.find(a=>a.position.row===cell.row && a.position.col===cell.col);
+                if(ag){if(onAgent)onAgent(ag.id);else setPicked(ag.id);onCellClick?.(cell)}
+                else {setPicked('');onCellClick?.(cell)}
+              }
             }
           }}
           onMouseLeave={() => {
@@ -419,6 +479,10 @@ export function FireMapCanvas({
         )}
       </div>
 
+      {unit && <button className="absolute z-20 bottom-10 left-3 bg-[#071734] p-3 rounded text-xs text-left" onClick={()=>setPicked('')}>
+        {unit.id} / {unit.name} / {unit.state} / R{unit.position.row} C{unit.position.col} / {unit.remainingCapacity} units<br/>
+        {unit.currentTask?.type??'No assignment'} {unit.targetPosition && 'R'+unit.targetPosition.row+' C'+unit.targetPosition.col} / ETA {unit.targetPosition?unit.estimatedArrivalMin+' min':'--'} / cooldown {unit.remainingCooldownSteps} / Close
+      </button>}
       {/* Dedicated bottom map footer — coordinate readout, scale bar, and inline legend */}
       <div className="relative z-10 shrink-0 px-2.5 py-1.5 bg-[#081A3B]/95 border-t border-[#5BAFF9]/18 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
         <div className="flex items-center gap-2.5">
@@ -433,7 +497,7 @@ export function FireMapCanvas({
           </div>
           {!compact && (
             <div className="flex items-center gap-1.5 font-mono text-[#B9DEFF]/80">
-              <span className="inline-block h-1.5 border-x border-b border-[#EAF6FF]" style={{ width: Math.max(24, Math.min(84, scalePx)) }} />
+              <span className="inline-block h-1.5 border-x border-b border-[#EAF6FF]" style={{ width: scalePx }} />
               <span>{scaleKm} km</span>
             </div>
           )}

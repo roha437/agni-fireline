@@ -60,6 +60,7 @@ export function CellInspectorDrawer({ cell, propagation, tempUnit, windUnit, onC
           <Row label="Fire intensity" value={`${(cell.fireIntensity * 100).toFixed(0)}%`} />
           <Row label="Burn duration" value={`${cell.burnDurationMin} min`} />
           {propagation!==undefined && <Row label="Model spread (+10 min)" value={propagation===null?'Unavailable':propagation<0?'Ineligible':(100*propagation).toFixed(2)+'%'} />}
+          {cell.fireState==='unburned' && cell.backgroundRisk!=null && <Row label="Background score" value={cell.backgroundRisk.toFixed(3)}/>}
           <Row label="Heuristic ignition risk" value={`${(cell.ignitionRisk * 100).toFixed(1)}%`} />
           <Row
             label="Predicted arrival"

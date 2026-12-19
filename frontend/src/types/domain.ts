@@ -125,6 +125,7 @@ export interface GridCell {
   fireState: FireState;
   fireIntensity: number; // 0..1
   burnDurationMin: number; // cumulative burning minutes
+  backgroundRisk?: number;
   ignitionRisk: number; // 0..1
   predictedArrivalMin: number | null; // virtual minutes from current step, null if unreached/N/A
   accessibility: number; // 0..1 (0 = impassable terrain like water)
@@ -287,6 +288,11 @@ export interface SimulationMetrics {
   cooldownUnits: number;
   unavailableUnits: number;
   totalCapacityRemaining: number;
+  deployableCapacity?: number;
+  failedCapacity?: number;
+  cooldownCapacity?: number;
+  adjacentExposure?: number;
+  backgroundHigh?: number;
   totalMaxCapacity: number;
   resourcesConsumed: number;
   totalTravelDistanceKm: number;
@@ -303,6 +309,7 @@ export interface SimulationSnapshot {
   elapsedMin: number;
   metrics: SimulationMetrics;
   weather: WeatherState;
+  burningIntensity?: number[];
   burningIndices: number[];
   burnedIndices: number[];
   suppressedIndices: number[];
@@ -601,6 +608,12 @@ export interface Report {
     burnedAreaHa: number;
     activeFireCells: number;
     resourcesConsumed: number;
+    affectedAreaHa?: number;
+    travelKm?: number;
+    windFrom?: number;
+    speedKmh?: number;
+    humidity?: number;
+    tempC?: number;
   }>;
   decisionCount: number;
   sampleDecisions: AgentDecision[];
