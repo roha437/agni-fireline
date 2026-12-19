@@ -15,7 +15,7 @@ if not __package__:  # Allow uvicorn agni_api:app from backend/
 from backend.api import data_routes, ml_routes
 from backend.data.schemas import ROOT
 
-app = FastAPI(title="AGNI", version="0.2.0")
+app = FastAPI(title="AGNI", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],

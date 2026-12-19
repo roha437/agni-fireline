@@ -1,9 +1,11 @@
-# Scope
+# Scope and limitations
 
-AGNI is a synthetic research prototype. No official data, measured ignition labels, calibrated spread solver or real-world validation are available. Never use these predictions for emergency response.
+AGNI is a synthetic research prototype. No official data, measured ignition labels, calibrated physical spread solver or real-world validation are available. Never use the predictions for emergency response.
 
-Initial ignition awaits suitable data. This model covers adjacent spread only, without changing weather, spotting, suppression or resource failure. Rows share spatial and temporal dependence. The eight scenario templates are inputs for later integration. Official table imports currently support cleaning only. Reconcile units, identifiers, missingness, coordinate reference system and time alignment with the organiser before training on those data.
+The classifier handles adjacent ten-minute spread only. It has no lightning, spotting, long-range plume, arrival-time, perimeter or final burned-area model. Spatial IoU and forecast-area errors are unavailable. Rules learned from simulator outcomes share biases with the simulator. Neighbor trials use a working independence assumption. The two benchmarks have different prevalence and weather. Repeated test inspection or tuning against those reports would waste the holdout.
 
-Use a single local worker. Jobs are in memory and disappear on restart. Trusted local joblib files and metadata persist under models/runs. Only load artifacts you trust. The registry requires explicit activation for default predictions. Repeated selection using saved test comparisons would compromise the holdout.
+Reversals, gusts and resource failures are represented. Failure scenarios also use a different dispatch policy, so failure effects cannot be isolated. The full paired Wind Shift challenge is tested as an integration case. It is not a dedicated independent validation stratum. The eight CSV scenario templates remain separate from the training exporter. Official imports support quality inspection and preprocessing only.
 
-The existing React demonstration remains unchanged. Its AI Lab ignition defaults need a propagation option and polling integration. Python simulation, optimization and live prediction overlays remain pending. Keep demo mode enabled for the live map and Wind Shift.
+Keep the TypeScript demonstration engine enabled. Python simulation and optimization routes remain pending. Run one localhost API worker. Job state is in memory and disappears on restart. Only trusted local joblib artifacts should be loaded. Cache and report files accumulate with new seeds and source versions. Activation is explicit and shared across clients on the same server. Very fast playback can supersede a request before it finishes. Pause for a stable inspection.
+
+The first implementation supports grouped cross-validation through legacy mode. The calibrated protocol uses four separate scenario holdouts. Calibration sample size and the small number of independent test scenarios limit precision. A threshold tuned for F1 does not specify an acceptable operational false-alarm cost.

@@ -5,13 +5,13 @@ import pandas as pd
 from .schemas import DATA, FIELDS, ROOT
 
 
-def simulate(seed, steps=0):
+def simulate(seed, steps=0, research=False):
     rng = np.random.default_rng(seed)
     weather = dict(temperatureC=int(rng.integers(25, 42)), humidityPct=int(rng.integers(12, 51)),
                    windSpeedKmh=int(rng.integers(5, 55)), windFromDeg=int(rng.integers(360)),
                    fuelMoisture=round(rng.uniform(.09, .32), 3), missingMeasurements=False, lastUpdatedMin=0)
     result = subprocess.run(["node", str(ROOT / "backend/export.cjs")], text=True,
-                            input=json.dumps(dict(seed=seed, weather=weather, steps=steps)),
+                            input=json.dumps(dict(seed=seed, weather=weather, steps=steps, research=research)),
                             capture_output=True, timeout=120)
     if result.returncode:
         raise ValueError(result.stderr[-1200:])

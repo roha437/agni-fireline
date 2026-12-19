@@ -393,8 +393,17 @@ export function renderSimulationMap(
 
   // 4. Optional Monte Carlo probability heatmap
   if (opts.probabilityHeatmap && opts.probabilityHeatmap.length === cells.length) {
+    // ML batches mark ineligible cells with -1. Monte Carlo maps contain only frequencies.
+    const ml = opts.probabilityHeatmap.includes(-1);
     for (let i = 0; i < cells.length; i++) {
       const p = opts.probabilityHeatmap[i];
+      if (ml) {
+        if (p < 0) continue;
+        const c = cells[i];
+        ctx.fillStyle = p>=.15 ? '#EF334F' : p>=.05 ? '#F5C451' : '#5BAFF9';
+        ctx.fillRect(c.col*cellPx,c.row*cellPx,cellPx,cellPx);
+        continue;
+      }
       if (p < 0.05) continue;
       const c = cells[i];
       const [r, g, b] = p > 0.65 ? lerpColor('#FF923F', '#E92F42', (p - 0.65) / 0.35) : lerpColor('#5BAFF9', '#FF923F', p / 0.65);

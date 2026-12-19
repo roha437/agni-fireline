@@ -22,6 +22,7 @@ class Model(Settings):
 
 class Prediction(Settings):
     modelId: str | None = None
+    exposure: bool = False
     rows: list[dict[str,FiniteFloat]] = Field(min_length=1,max_length=4096)
 
 
@@ -119,4 +120,4 @@ def compare():
 
 @router.post("/predict")
 def prediction(body:Prediction):
-    return predict(body.modelId,body.rows)
+    return predict(body.modelId,body.rows,body.exposure)

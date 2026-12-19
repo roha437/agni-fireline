@@ -1,0 +1,6810 @@
+{
+  "id": "b34211421fcf4a81a3163c80d15d456e",
+  "name": "physics",
+  "modelType": "physics",
+  "version": "2-b3421142",
+  "features": [
+    "physics"
+  ],
+  "createdAt": "2026-12-19T21:41:56.283393+00:00",
+  "datasetSource": "Synthetic TypeScript spread simulation (unvalidated)",
+  "isValidated": false,
+  "limitations": "Synthetic simulator agreement only. No real-world validation.",
+  "randomSeed": 202643,
+  "hyperparameters": {},
+  "config": {
+    "modelType": "all",
+    "datasetId": "synthetic",
+    "targetVariable": "propagation",
+    "selectedFeatures": [],
+    "validationMethod": "group_holdout",
+    "cvFolds": 3,
+    "randomSeed": 202643,
+    "classWeights": "balanced",
+    "searchStrategy": "grid",
+    "hyperparameters": {
+      "nEstimators": 60,
+      "maxDepth": 5,
+      "learningRate": 0.08,
+      "regularization": 1,
+      "subsample": 0.9
+    },
+    "scenarios": 100,
+    "experiment": "auto",
+    "compareWeights": true,
+    "thresholdPolicy": "f1",
+    "steps": 12,
+    "augment": false
+  },
+  "groups": {
+    "train": [
+      1181295690,
+      1401474548,
+      1335276326,
+      1923163205,
+      1283678809,
+      1637900190,
+      1998387917,
+      1341540399,
+      1630038983,
+      2053112536,
+      1694082957,
+      1117907374,
+      1793997466,
+      1890762246,
+      1316259339,
+      1766721889,
+      2052757879,
+      1820999173,
+      1485623702,
+      1618987277,
+      1422661180,
+      2056598808,
+      1582714087,
+      1476351417,
+      2075666750,
+      2062018801,
+      2104350925,
+      1146778826,
+      1417770570,
+      1409245263,
+      1198372713,
+      1782715952,
+      1212657097,
+      1408640691,
+      1078491637,
+      1915467125,
+      1180297830,
+      1373015899,
+      1656420156,
+      1282848239,
+      1251996781,
+      1845651064,
+      1075743925,
+      1961729590,
+      1114652065,
+      1307373494,
+      1086028837,
+      1984942529,
+      1490596404,
+      1130216582
+    ],
+    "calibration": [
+      1454653189,
+      1552232076,
+      1919686827,
+      1738681685,
+      1993156875,
+      1927480700,
+      1442433526,
+      1236455318,
+      1389804809,
+      1716993785
+    ],
+    "validation": [
+      1826494698,
+      1999464759,
+      1826847357,
+      1748094525,
+      1317470090,
+      1856153327,
+      1354403049,
+      1324564087,
+      1220617541,
+      1400766853,
+      1623537847,
+      2098361625,
+      1178447167,
+      1992296491,
+      1475282936,
+      2020768776,
+      1740280494,
+      2146077999,
+      1958473914,
+      1659831261
+    ],
+    "test": [
+      1559072284,
+      1695438435,
+      1130064103,
+      1678408448,
+      1990113042,
+      1311300814,
+      1697433472,
+      1760750219,
+      1115448784,
+      1249290559,
+      1687994415,
+      1167156338,
+      2037214409,
+      1362885319,
+      1758069758,
+      1158861835,
+      1523240203,
+      1631619144,
+      1209052536,
+      1247277142
+    ]
+  },
+  "scenarioConfigs": [
+    {
+      "seed": 1181295690,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 35,
+        "windSpeedKmh": 19,
+        "windFromDeg": 206,
+        "fuelMoisture": 0.191,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1353
+      ]
+    },
+    {
+      "seed": 1401474548,
+      "weather": {
+        "temperatureC": 34,
+        "humidityPct": 30,
+        "windSpeedKmh": 16,
+        "windFromDeg": 62,
+        "fuelMoisture": 0.125,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        926,
+        1823,
+        2608,
+        3421
+      ]
+    },
+    {
+      "seed": 1335276326,
+      "weather": {
+        "temperatureC": 37,
+        "humidityPct": 50,
+        "windSpeedKmh": 51,
+        "windFromDeg": 135,
+        "fuelMoisture": 0.227,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1673,
+        3315
+      ]
+    },
+    {
+      "seed": 1923163205,
+      "weather": {
+        "temperatureC": 25,
+        "humidityPct": 30,
+        "windSpeedKmh": 11,
+        "windFromDeg": 71,
+        "fuelMoisture": 0.176,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1207
+      ]
+    },
+    {
+      "seed": 1283678809,
+      "weather": {
+        "temperatureC": 28,
+        "humidityPct": 27,
+        "windSpeedKmh": 11,
+        "windFromDeg": 337,
+        "fuelMoisture": 0.188,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        464,
+        1063,
+        1691,
+        2349,
+        2976
+      ]
+    },
+    {
+      "seed": 1637900190,
+      "weather": {
+        "temperatureC": 33,
+        "humidityPct": 36,
+        "windSpeedKmh": 24,
+        "windFromDeg": 271,
+        "fuelMoisture": 0.169,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1134
+      ]
+    },
+    {
+      "seed": 1998387917,
+      "weather": {
+        "temperatureC": 38,
+        "humidityPct": 37,
+        "windSpeedKmh": 18,
+        "windFromDeg": 56,
+        "fuelMoisture": 0.154,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        609,
+        1709,
+        2839
+      ]
+    },
+    {
+      "seed": 1341540399,
+      "weather": {
+        "temperatureC": 34,
+        "humidityPct": 42,
+        "windSpeedKmh": 12,
+        "windFromDeg": 279,
+        "fuelMoisture": 0.139,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        399,
+        1052,
+        1714,
+        2415,
+        3065
+      ]
+    },
+    {
+      "seed": 1630038983,
+      "weather": {
+        "temperatureC": 29,
+        "humidityPct": 20,
+        "windSpeedKmh": 48,
+        "windFromDeg": 147,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        413,
+        1241,
+        2137,
+        2925
+      ]
+    },
+    {
+      "seed": 2053112536,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 50,
+        "windSpeedKmh": 32,
+        "windFromDeg": 26,
+        "fuelMoisture": 0.161,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1641,
+        3363
+      ]
+    },
+    {
+      "seed": 1694082957,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 43,
+        "windSpeedKmh": 46,
+        "windFromDeg": 230,
+        "fuelMoisture": 0.257,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1305,
+        2392,
+        3598
+      ]
+    },
+    {
+      "seed": 1117907374,
+      "weather": {
+        "temperatureC": 28,
+        "humidityPct": 37,
+        "windSpeedKmh": 20,
+        "windFromDeg": 99,
+        "fuelMoisture": 0.207,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        653,
+        1260,
+        1933,
+        2580,
+        3312
+      ]
+    },
+    {
+      "seed": 1793997466,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 26,
+        "windSpeedKmh": 19,
+        "windFromDeg": 326,
+        "fuelMoisture": 0.092,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1141,
+        2822
+      ]
+    },
+    {
+      "seed": 1890762246,
+      "weather": {
+        "temperatureC": 29,
+        "humidityPct": 25,
+        "windSpeedKmh": 9,
+        "windFromDeg": 88,
+        "fuelMoisture": 0.318,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1645,
+        3309
+      ]
+    },
+    {
+      "seed": 1316259339,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 39,
+        "windSpeedKmh": 18,
+        "windFromDeg": 182,
+        "fuelMoisture": 0.214,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        631,
+        1425,
+        2105,
+        2712,
+        3361
+      ]
+    },
+    {
+      "seed": 1766721889,
+      "weather": {
+        "temperatureC": 38,
+        "humidityPct": 23,
+        "windSpeedKmh": 9,
+        "windFromDeg": 114,
+        "fuelMoisture": 0.286,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        937,
+        1589,
+        2294,
+        2960,
+        3616
+      ]
+    },
+    {
+      "seed": 2052757879,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 27,
+        "windSpeedKmh": 9,
+        "windFromDeg": 240,
+        "fuelMoisture": 0.256,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        972,
+        1617,
+        2290,
+        2923,
+        3663
+      ]
+    },
+    {
+      "seed": 1820999173,
+      "weather": {
+        "temperatureC": 38,
+        "humidityPct": 42,
+        "windSpeedKmh": 9,
+        "windFromDeg": 166,
+        "fuelMoisture": 0.155,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        633,
+        1453,
+        2324,
+        3127
+      ]
+    },
+    {
+      "seed": 1485623702,
+      "weather": {
+        "temperatureC": 37,
+        "humidityPct": 28,
+        "windSpeedKmh": 18,
+        "windFromDeg": 232,
+        "fuelMoisture": 0.172,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        660,
+        1754,
+        2893
+      ]
+    },
+    {
+      "seed": 1618987277,
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 40,
+        "windSpeedKmh": 39,
+        "windFromDeg": 230,
+        "fuelMoisture": 0.145,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        997,
+        2156,
+        3241
+      ]
+    },
+    {
+      "seed": 1422661180,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 44,
+        "windSpeedKmh": 13,
+        "windFromDeg": 31,
+        "fuelMoisture": 0.151,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        2384
+      ]
+    },
+    {
+      "seed": 2056598808,
+      "weather": {
+        "temperatureC": 25,
+        "humidityPct": 36,
+        "windSpeedKmh": 41,
+        "windFromDeg": 282,
+        "fuelMoisture": 0.099,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        601,
+        1425,
+        2265,
+        3037
+      ]
+    },
+    {
+      "seed": 1582714087,
+      "weather": {
+        "temperatureC": 28,
+        "humidityPct": 32,
+        "windSpeedKmh": 52,
+        "windFromDeg": 229,
+        "fuelMoisture": 0.201,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        1303,
+        2418,
+        3488
+      ]
+    },
+    {
+      "seed": 1476351417,
+      "weather": {
+        "temperatureC": 29,
+        "humidityPct": 35,
+        "windSpeedKmh": 29,
+        "windFromDeg": 179,
+        "fuelMoisture": 0.263,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1236,
+        2346,
+        3465
+      ]
+    },
+    {
+      "seed": 2075666750,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 23,
+        "windSpeedKmh": 52,
+        "windFromDeg": 241,
+        "fuelMoisture": 0.275,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        3594
+      ]
+    },
+    {
+      "seed": 2062018801,
+      "weather": {
+        "temperatureC": 33,
+        "humidityPct": 50,
+        "windSpeedKmh": 50,
+        "windFromDeg": 296,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1769,
+        3434
+      ]
+    },
+    {
+      "seed": 2104350925,
+      "weather": {
+        "temperatureC": 35,
+        "humidityPct": 26,
+        "windSpeedKmh": 15,
+        "windFromDeg": 359,
+        "fuelMoisture": 0.201,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        862
+      ]
+    },
+    {
+      "seed": 1146778826,
+      "weather": {
+        "temperatureC": 25,
+        "humidityPct": 24,
+        "windSpeedKmh": 28,
+        "windFromDeg": 177,
+        "fuelMoisture": 0.114,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1306,
+        2904
+      ]
+    },
+    {
+      "seed": 1417770570,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 25,
+        "windSpeedKmh": 23,
+        "windFromDeg": 147,
+        "fuelMoisture": 0.296,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        3093
+      ]
+    },
+    {
+      "seed": 1409245263,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 35,
+        "windSpeedKmh": 24,
+        "windFromDeg": 267,
+        "fuelMoisture": 0.12,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        1037,
+        1905,
+        2729,
+        3550
+      ]
+    },
+    {
+      "seed": 1198372713,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 13,
+        "windSpeedKmh": 49,
+        "windFromDeg": 107,
+        "fuelMoisture": 0.314,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1138,
+        1967,
+        2743,
+        3526
+      ]
+    },
+    {
+      "seed": 1782715952,
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 44,
+        "windSpeedKmh": 42,
+        "windFromDeg": 108,
+        "fuelMoisture": 0.182,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        412,
+        1459,
+        2529
+      ]
+    },
+    {
+      "seed": 1212657097,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 32,
+        "windSpeedKmh": 37,
+        "windFromDeg": 340,
+        "fuelMoisture": 0.195,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1129,
+        2232,
+        3312
+      ]
+    },
+    {
+      "seed": 1408640691,
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 45,
+        "windSpeedKmh": 26,
+        "windFromDeg": 318,
+        "fuelMoisture": 0.201,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        1743,
+        3385
+      ]
+    },
+    {
+      "seed": 1078491637,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 22,
+        "windSpeedKmh": 30,
+        "windFromDeg": 5,
+        "fuelMoisture": 0.291,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        655,
+        1711,
+        2829
+      ]
+    },
+    {
+      "seed": 1915467125,
+      "weather": {
+        "temperatureC": 38,
+        "humidityPct": 13,
+        "windSpeedKmh": 45,
+        "windFromDeg": 271,
+        "fuelMoisture": 0.27,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1177
+      ]
+    },
+    {
+      "seed": 1180297830,
+      "weather": {
+        "temperatureC": 37,
+        "humidityPct": 33,
+        "windSpeedKmh": 20,
+        "windFromDeg": 18,
+        "fuelMoisture": 0.121,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        3472
+      ]
+    },
+    {
+      "seed": 1373015899,
+      "weather": {
+        "temperatureC": 25,
+        "humidityPct": 15,
+        "windSpeedKmh": 29,
+        "windFromDeg": 308,
+        "fuelMoisture": 0.256,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        995,
+        1619,
+        2284,
+        2903,
+        3686
+      ]
+    },
+    {
+      "seed": 1656420156,
+      "weather": {
+        "temperatureC": 39,
+        "humidityPct": 45,
+        "windSpeedKmh": 32,
+        "windFromDeg": 322,
+        "fuelMoisture": 0.231,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        2008,
+        3672
+      ]
+    },
+    {
+      "seed": 1282848239,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 19,
+        "windSpeedKmh": 44,
+        "windFromDeg": 86,
+        "fuelMoisture": 0.272,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        931,
+        1546,
+        2215,
+        2891,
+        3640
+      ]
+    },
+    {
+      "seed": 1251996781,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 25,
+        "windSpeedKmh": 33,
+        "windFromDeg": 73,
+        "fuelMoisture": 0.099,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        553,
+        2120
+      ]
+    },
+    {
+      "seed": 1845651064,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 29,
+        "windSpeedKmh": 23,
+        "windFromDeg": 181,
+        "fuelMoisture": 0.125,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        805,
+        1560,
+        2258,
+        2867,
+        3488
+      ]
+    },
+    {
+      "seed": 1075743925,
+      "weather": {
+        "temperatureC": 39,
+        "humidityPct": 31,
+        "windSpeedKmh": 43,
+        "windFromDeg": 344,
+        "fuelMoisture": 0.234,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1260
+      ]
+    },
+    {
+      "seed": 1961729590,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 20,
+        "windSpeedKmh": 31,
+        "windFromDeg": 292,
+        "fuelMoisture": 0.172,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        3189
+      ]
+    },
+    {
+      "seed": 1114652065,
+      "weather": {
+        "temperatureC": 29,
+        "humidityPct": 34,
+        "windSpeedKmh": 13,
+        "windFromDeg": 165,
+        "fuelMoisture": 0.177,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1684
+      ]
+    },
+    {
+      "seed": 1307373494,
+      "weather": {
+        "temperatureC": 25,
+        "humidityPct": 23,
+        "windSpeedKmh": 8,
+        "windFromDeg": 223,
+        "fuelMoisture": 0.094,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        416,
+        1044,
+        1735,
+        2384,
+        3086
+      ]
+    },
+    {
+      "seed": 1086028837,
+      "weather": {
+        "temperatureC": 29,
+        "humidityPct": 28,
+        "windSpeedKmh": 37,
+        "windFromDeg": 2,
+        "fuelMoisture": 0.142,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1423,
+        2476,
+        3681
+      ]
+    },
+    {
+      "seed": 1984942529,
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 23,
+        "windSpeedKmh": 6,
+        "windFromDeg": 37,
+        "fuelMoisture": 0.274,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        953,
+        1607,
+        2340,
+        2982,
+        3635
+      ]
+    },
+    {
+      "seed": 1490596404,
+      "weather": {
+        "temperatureC": 33,
+        "humidityPct": 22,
+        "windSpeedKmh": 47,
+        "windFromDeg": 123,
+        "fuelMoisture": 0.192,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        496,
+        1138,
+        1845,
+        2506,
+        3160
+      ]
+    },
+    {
+      "seed": 1130216582,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 15,
+        "windSpeedKmh": 14,
+        "windFromDeg": 89,
+        "fuelMoisture": 0.102,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        460,
+        1654,
+        2745
+      ]
+    },
+    {
+      "seed": 1454653189,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 17,
+        "windSpeedKmh": 20,
+        "windFromDeg": 96,
+        "fuelMoisture": 0.165,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1003,
+        1629,
+        2290,
+        2951,
+        3672
+      ]
+    },
+    {
+      "seed": 1552232076,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 24,
+        "windSpeedKmh": 36,
+        "windFromDeg": 220,
+        "fuelMoisture": 0.292,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1233,
+        2863
+      ]
+    },
+    {
+      "seed": 1919686827,
+      "weather": {
+        "temperatureC": 39,
+        "humidityPct": 22,
+        "windSpeedKmh": 53,
+        "windFromDeg": 352,
+        "fuelMoisture": 0.167,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        493,
+        1542,
+        2646
+      ]
+    },
+    {
+      "seed": 1738681685,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 25,
+        "windSpeedKmh": 26,
+        "windFromDeg": 208,
+        "fuelMoisture": 0.219,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        2678
+      ]
+    },
+    {
+      "seed": 1993156875,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 22,
+        "windSpeedKmh": 34,
+        "windFromDeg": 258,
+        "fuelMoisture": 0.195,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        3048
+      ]
+    },
+    {
+      "seed": 1927480700,
+      "weather": {
+        "temperatureC": 37,
+        "humidityPct": 21,
+        "windSpeedKmh": 45,
+        "windFromDeg": 64,
+        "fuelMoisture": 0.235,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        557
+      ]
+    },
+    {
+      "seed": 1442433526,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 32,
+        "windSpeedKmh": 10,
+        "windFromDeg": 154,
+        "fuelMoisture": 0.117,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        407,
+        1937
+      ]
+    },
+    {
+      "seed": 1236455318,
+      "weather": {
+        "temperatureC": 32,
+        "humidityPct": 22,
+        "windSpeedKmh": 41,
+        "windFromDeg": 106,
+        "fuelMoisture": 0.298,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        935,
+        1781,
+        2633,
+        3443
+      ]
+    },
+    {
+      "seed": 1389804809,
+      "weather": {
+        "temperatureC": 38,
+        "humidityPct": 33,
+        "windSpeedKmh": 26,
+        "windFromDeg": 299,
+        "fuelMoisture": 0.148,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        399,
+        1043,
+        1742,
+        2418,
+        3063
+      ]
+    },
+    {
+      "seed": 1716993785,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 21,
+        "windSpeedKmh": 18,
+        "windFromDeg": 126,
+        "fuelMoisture": 0.185,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        2510
+      ]
+    },
+    {
+      "seed": 1826494698,
+      "weather": {
+        "temperatureC": 34,
+        "humidityPct": 22,
+        "windSpeedKmh": 29,
+        "windFromDeg": 54,
+        "fuelMoisture": 0.206,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        882,
+        1634,
+        2467,
+        3448
+      ]
+    },
+    {
+      "seed": 1999464759,
+      "weather": {
+        "temperatureC": 35,
+        "humidityPct": 22,
+        "windSpeedKmh": 7,
+        "windFromDeg": 39,
+        "fuelMoisture": 0.115,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        696,
+        1297,
+        1942,
+        2543,
+        3356
+      ]
+    },
+    {
+      "seed": 1826847357,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 38,
+        "windSpeedKmh": 45,
+        "windFromDeg": 134,
+        "fuelMoisture": 0.17,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1016,
+        2147,
+        3291
+      ]
+    },
+    {
+      "seed": 1748094525,
+      "weather": {
+        "temperatureC": 34,
+        "humidityPct": 15,
+        "windSpeedKmh": 52,
+        "windFromDeg": 115,
+        "fuelMoisture": 0.201,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        562
+      ]
+    },
+    {
+      "seed": 1317470090,
+      "weather": {
+        "temperatureC": 33,
+        "humidityPct": 26,
+        "windSpeedKmh": 6,
+        "windFromDeg": 68,
+        "fuelMoisture": 0.284,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        2231
+      ]
+    },
+    {
+      "seed": 1856153327,
+      "weather": {
+        "temperatureC": 35,
+        "humidityPct": 47,
+        "windSpeedKmh": 18,
+        "windFromDeg": 268,
+        "fuelMoisture": 0.292,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        402,
+        1488,
+        2611
+      ]
+    },
+    {
+      "seed": 1354403049,
+      "weather": {
+        "temperatureC": 36,
+        "humidityPct": 25,
+        "windSpeedKmh": 43,
+        "windFromDeg": 146,
+        "fuelMoisture": 0.115,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        527,
+        1198,
+        1902,
+        2550,
+        3207
+      ]
+    },
+    {
+      "seed": 1324564087,
+      "weather": {
+        "temperatureC": 32,
+        "humidityPct": 32,
+        "windSpeedKmh": 23,
+        "windFromDeg": 130,
+        "fuelMoisture": 0.126,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        1457,
+        2612,
+        3699
+      ]
+    },
+    {
+      "seed": 1220617541,
+      "weather": {
+        "temperatureC": 32,
+        "humidityPct": 45,
+        "windSpeedKmh": 10,
+        "windFromDeg": 227,
+        "fuelMoisture": 0.204,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1224,
+        2843
+      ]
+    },
+    {
+      "seed": 1400766853,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 47,
+        "windSpeedKmh": 13,
+        "windFromDeg": 0,
+        "fuelMoisture": 0.123,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        783,
+        1609,
+        2400,
+        3272
+      ]
+    },
+    {
+      "seed": 1623537847,
+      "weather": {
+        "temperatureC": 28,
+        "humidityPct": 24,
+        "windSpeedKmh": 7,
+        "windFromDeg": 17,
+        "fuelMoisture": 0.255,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        869,
+        1945,
+        3028
+      ]
+    },
+    {
+      "seed": 2098361625,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 47,
+        "windSpeedKmh": 6,
+        "windFromDeg": 205,
+        "fuelMoisture": 0.098,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        3290
+      ]
+    },
+    {
+      "seed": 1178447167,
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 33,
+        "windSpeedKmh": 17,
+        "windFromDeg": 17,
+        "fuelMoisture": 0.312,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        1360,
+        2488,
+        3593
+      ]
+    },
+    {
+      "seed": 1992296491,
+      "weather": {
+        "temperatureC": 35,
+        "humidityPct": 42,
+        "windSpeedKmh": 8,
+        "windFromDeg": 237,
+        "fuelMoisture": 0.169,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        1123,
+        2809
+      ]
+    },
+    {
+      "seed": 1475282936,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 14,
+        "windSpeedKmh": 36,
+        "windFromDeg": 20,
+        "fuelMoisture": 0.255,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        2054,
+        3681
+      ]
+    },
+    {
+      "seed": 2020768776,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 33,
+        "windSpeedKmh": 13,
+        "windFromDeg": 188,
+        "fuelMoisture": 0.315,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1189,
+        2790
+      ]
+    },
+    {
+      "seed": 1740280494,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 34,
+        "windSpeedKmh": 20,
+        "windFromDeg": 55,
+        "fuelMoisture": 0.252,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        994,
+        1697,
+        2383,
+        3025,
+        3678
+      ]
+    },
+    {
+      "seed": 2146077999,
+      "weather": {
+        "temperatureC": 41,
+        "humidityPct": 27,
+        "windSpeedKmh": 49,
+        "windFromDeg": 157,
+        "fuelMoisture": 0.286,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        603,
+        1257,
+        1949,
+        2617,
+        3287
+      ]
+    },
+    {
+      "seed": 1958473914,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 32,
+        "windSpeedKmh": 39,
+        "windFromDeg": 248,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1060,
+        1691,
+        2384,
+        3022,
+        3690
+      ]
+    },
+    {
+      "seed": 1659831261,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 25,
+        "windSpeedKmh": 12,
+        "windFromDeg": 10,
+        "fuelMoisture": 0.313,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        797,
+        2383
+      ]
+    },
+    {
+      "seed": 1559072284,
+      "weather": {
+        "temperatureC": 28,
+        "humidityPct": 21,
+        "windSpeedKmh": 29,
+        "windFromDeg": 199,
+        "fuelMoisture": 0.141,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        525,
+        1165,
+        1865,
+        2516,
+        3177
+      ]
+    },
+    {
+      "seed": 1695438435,
+      "weather": {
+        "temperatureC": 25,
+        "humidityPct": 21,
+        "windSpeedKmh": 38,
+        "windFromDeg": 267,
+        "fuelMoisture": 0.196,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        1553
+      ]
+    },
+    {
+      "seed": 1130064103,
+      "weather": {
+        "temperatureC": 37,
+        "humidityPct": 32,
+        "windSpeedKmh": 32,
+        "windFromDeg": 309,
+        "fuelMoisture": 0.108,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        738,
+        1587,
+        2461,
+        3255
+      ]
+    },
+    {
+      "seed": 1678408448,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 34,
+        "windSpeedKmh": 50,
+        "windFromDeg": 260,
+        "fuelMoisture": 0.18,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1034,
+        1876,
+        2703,
+        3553
+      ]
+    },
+    {
+      "seed": 1990113042,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 42,
+        "windSpeedKmh": 49,
+        "windFromDeg": 115,
+        "fuelMoisture": 0.263,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        662,
+        1653,
+        2720
+      ]
+    },
+    {
+      "seed": 1311300814,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 20,
+        "windSpeedKmh": 25,
+        "windFromDeg": 17,
+        "fuelMoisture": 0.308,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        467,
+        1096,
+        1755,
+        2397,
+        3048
+      ]
+    },
+    {
+      "seed": 1697433472,
+      "weather": {
+        "temperatureC": 29,
+        "humidityPct": 18,
+        "windSpeedKmh": 19,
+        "windFromDeg": 68,
+        "fuelMoisture": 0.245,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        495,
+        1495,
+        2599
+      ]
+    },
+    {
+      "seed": 1760750219,
+      "weather": {
+        "temperatureC": 30,
+        "humidityPct": 20,
+        "windSpeedKmh": 17,
+        "windFromDeg": 124,
+        "fuelMoisture": 0.315,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        633,
+        1251,
+        1932,
+        2569,
+        3336
+      ]
+    },
+    {
+      "seed": 1115448784,
+      "weather": {
+        "temperatureC": 29,
+        "humidityPct": 40,
+        "windSpeedKmh": 38,
+        "windFromDeg": 296,
+        "fuelMoisture": 0.144,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        942,
+        1554,
+        2217,
+        2839,
+        3665
+      ]
+    },
+    {
+      "seed": 1249290559,
+      "weather": {
+        "temperatureC": 33,
+        "humidityPct": 34,
+        "windSpeedKmh": 45,
+        "windFromDeg": 356,
+        "fuelMoisture": 0.139,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        804,
+        1447,
+        2153,
+        2799,
+        3476
+      ]
+    },
+    {
+      "seed": 1687994415,
+      "weather": {
+        "temperatureC": 28,
+        "humidityPct": 44,
+        "windSpeedKmh": 21,
+        "windFromDeg": 76,
+        "fuelMoisture": 0.091,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        3473
+      ]
+    },
+    {
+      "seed": 1167156338,
+      "weather": {
+        "temperatureC": 38,
+        "humidityPct": 19,
+        "windSpeedKmh": 20,
+        "windFromDeg": 218,
+        "fuelMoisture": 0.181,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        735,
+        1505,
+        2328,
+        3228
+      ]
+    },
+    {
+      "seed": 2037214409,
+      "weather": {
+        "temperatureC": 37,
+        "humidityPct": 47,
+        "windSpeedKmh": 17,
+        "windFromDeg": 247,
+        "fuelMoisture": 0.158,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "reversal",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        613,
+        1244,
+        1942,
+        2579,
+        3290
+      ]
+    },
+    {
+      "seed": 1362885319,
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 29,
+        "windSpeedKmh": 41,
+        "windFromDeg": 73,
+        "fuelMoisture": 0.134,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        796,
+        1455,
+        2133,
+        2807,
+        3509
+      ]
+    },
+    {
+      "seed": 1758069758,
+      "weather": {
+        "temperatureC": 28,
+        "humidityPct": 50,
+        "windSpeedKmh": 51,
+        "windFromDeg": 232,
+        "fuelMoisture": 0.177,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        1033,
+        1960,
+        2741,
+        3528
+      ]
+    },
+    {
+      "seed": 1158861835,
+      "weather": {
+        "temperatureC": 39,
+        "humidityPct": 38,
+        "windSpeedKmh": 46,
+        "windFromDeg": 203,
+        "fuelMoisture": 0.225,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        2281
+      ]
+    },
+    {
+      "seed": 1523240203,
+      "weather": {
+        "temperatureC": 25,
+        "humidityPct": 42,
+        "windSpeedKmh": 16,
+        "windFromDeg": 318,
+        "fuelMoisture": 0.12,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "failure",
+      "eventStep": 4,
+      "strategy": "baseline_nearest",
+      "sites": [
+        613,
+        1455,
+        2317,
+        3114
+      ]
+    },
+    {
+      "seed": 1631619144,
+      "weather": {
+        "temperatureC": 26,
+        "humidityPct": 17,
+        "windSpeedKmh": 21,
+        "windFromDeg": 102,
+        "fuelMoisture": 0.116,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        838,
+        1490,
+        2209,
+        2857,
+        3505
+      ]
+    },
+    {
+      "seed": 1209052536,
+      "weather": {
+        "temperatureC": 27,
+        "humidityPct": 33,
+        "windSpeedKmh": 27,
+        "windFromDeg": 13,
+        "fuelMoisture": 0.188,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "steady",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        930,
+        2630
+      ]
+    },
+    {
+      "seed": 1247277142,
+      "weather": {
+        "temperatureC": 39,
+        "humidityPct": 25,
+        "windSpeedKmh": 19,
+        "windFromDeg": 41,
+        "fuelMoisture": 0.192,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "kind": "gust",
+      "eventStep": 4,
+      "strategy": "no_intervention",
+      "sites": [
+        461,
+        1446,
+        2515
+      ]
+    }
+  ],
+  "sourceHash": "a2387c440f71b80421490925f0c2da6fbc28297a7260c967f0608781324cd95d",
+  "validationMethod": "disjoint_scenarios",
+  "trainingPrevalence": 0.06550580431177445,
+  "candidates": [
+    {
+      "name": "physics",
+      "trainingDurationSec": null,
+      "validation": {
+        "accuracy": 0.9314103639107831,
+        "balancedAccuracy": 0.5048426150121066,
+        "precision": 1.0,
+        "recall": 0.009685230024213076,
+        "f1": 0.019184652278177457,
+        "f2": 0.012077294685990338,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 0.9903147699757869,
+        "rocAuc": 0.7709192243090548,
+        "prAuc": 0.24443463079167735,
+        "brierScore": 0.058718965892848446,
+        "brierSkill": 0.089311151747413,
+        "logLoss": 0.21775154411265488,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06704853806441281,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            409,
+            4
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4757,
+          "predicted": 0.04046790694962859,
+          "observed": 0.03783897414336767
+        },
+        {
+          "bin": 1,
+          "count": 906,
+          "predicted": 0.1372559650650949,
+          "observed": 0.15783664459161148
+        },
+        {
+          "bin": 2,
+          "count": 215,
+          "predicted": 0.24002372791792334,
+          "observed": 0.24651162790697675
+        },
+        {
+          "bin": 3,
+          "count": 67,
+          "predicted": 0.34199926881786574,
+          "observed": 0.3880597014925373
+        },
+        {
+          "bin": 4,
+          "count": 14,
+          "predicted": 0.4516007766541167,
+          "observed": 0.5
+        },
+        {
+          "bin": 5,
+          "count": 4,
+          "predicted": 0.5273078458565698,
+          "observed": 1.0
+        }
+      ]
+    },
+    {
+      "name": "agni_fusion",
+      "alpha": 1.0,
+      "branch": "logistic_regression",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.07465960003901273,
+      "validation": {
+        "accuracy": 0.9314103639107831,
+        "balancedAccuracy": 0.5048426150121066,
+        "precision": 1.0,
+        "recall": 0.009685230024213076,
+        "f1": 0.019184652278177457,
+        "f2": 0.012077294685990338,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 0.9903147699757869,
+        "rocAuc": 0.7709192243090548,
+        "prAuc": 0.24443463079167735,
+        "brierScore": 0.058718965892848446,
+        "brierSkill": 0.089311151747413,
+        "logLoss": 0.21775154411265488,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06704853806441281,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            409,
+            4
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4757,
+          "predicted": 0.04046790694962859,
+          "observed": 0.03783897414336767
+        },
+        {
+          "bin": 1,
+          "count": 906,
+          "predicted": 0.1372559650650949,
+          "observed": 0.15783664459161148
+        },
+        {
+          "bin": 2,
+          "count": 215,
+          "predicted": 0.24002372791792334,
+          "observed": 0.24651162790697675
+        },
+        {
+          "bin": 3,
+          "count": 67,
+          "predicted": 0.34199926881786574,
+          "observed": 0.3880597014925373
+        },
+        {
+          "bin": 4,
+          "count": 14,
+          "predicted": 0.4516007766541167,
+          "observed": 0.5
+        },
+        {
+          "bin": 5,
+          "count": 4,
+          "predicted": 0.5273078458565698,
+          "observed": 1.0
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.07465960003901273,
+      "validation": {
+        "accuracy": 0.930571859802113,
+        "balancedAccuracy": 0.4999099099099099,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.00018018018018018018,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.740761948389067,
+        "prAuc": 0.21292999047032507,
+        "brierScore": 0.06006272216939541,
+        "brierSkill": 0.06847046020570824,
+        "logLoss": 0.22588607192720261,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06685513776619818,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5549,
+            1
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4819,
+          "predicted": 0.046503734058871746,
+          "observed": 0.04274745797883378
+        },
+        {
+          "bin": 1,
+          "count": 971,
+          "predicted": 0.1322477755021616,
+          "observed": 0.15242018537590113
+        },
+        {
+          "bin": 2,
+          "count": 129,
+          "predicted": 0.2347981234474727,
+          "observed": 0.27906976744186046
+        },
+        {
+          "bin": 3,
+          "count": 35,
+          "predicted": 0.33939671365574464,
+          "observed": 0.5142857142857142
+        },
+        {
+          "bin": 4,
+          "count": 8,
+          "predicted": 0.43279849433938855,
+          "observed": 0.625
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5128712001478237,
+          "observed": 0.0
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 0.25,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.031641800014767796,
+      "validation": {
+        "accuracy": 0.930571859802113,
+        "balancedAccuracy": 0.4999099099099099,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.00018018018018018018,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7406245228279127,
+        "prAuc": 0.2127533341202802,
+        "brierScore": 0.060072728695703174,
+        "brierSkill": 0.0683152661933536,
+        "logLoss": 0.2259292889170108,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06683188501509689,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5549,
+            1
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4819,
+          "predicted": 0.04650990758570223,
+          "observed": 0.04274745797883378
+        },
+        {
+          "bin": 1,
+          "count": 972,
+          "predicted": 0.13223451110726378,
+          "observed": 0.15329218106995884
+        },
+        {
+          "bin": 2,
+          "count": 129,
+          "predicted": 0.2351933517456556,
+          "observed": 0.2713178294573643
+        },
+        {
+          "bin": 3,
+          "count": 34,
+          "predicted": 0.3395890571621821,
+          "observed": 0.5294117647058824
+        },
+        {
+          "bin": 4,
+          "count": 8,
+          "predicted": 0.4321251796400891,
+          "observed": 0.625
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5123691374388006,
+          "observed": 0.0
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.07465960003901273,
+      "validation": {
+        "accuracy": 0.930571859802113,
+        "balancedAccuracy": 0.4999099099099099,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.00018018018018018018,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.740761948389067,
+        "prAuc": 0.21292999047032507,
+        "brierScore": 0.06009661281850988,
+        "brierSkill": 0.06794484065946305,
+        "logLoss": 0.22594920596700735,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06499582088431413,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5549,
+            1
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4879,
+          "predicted": 0.045655951145048466,
+          "observed": 0.043861447017831526
+        },
+        {
+          "bin": 1,
+          "count": 925,
+          "predicted": 0.13208022690887483,
+          "observed": 0.15783783783783784
+        },
+        {
+          "bin": 2,
+          "count": 117,
+          "predicted": 0.23568534297453775,
+          "observed": 0.26495726495726496
+        },
+        {
+          "bin": 3,
+          "count": 33,
+          "predicted": 0.3372019994341814,
+          "observed": 0.5151515151515151
+        },
+        {
+          "bin": 4,
+          "count": 8,
+          "predicted": 0.42856800999997324,
+          "observed": 0.625
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5090892164158104,
+          "observed": 0.0
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 0.25,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.031641800014767796,
+      "validation": {
+        "accuracy": 0.930571859802113,
+        "balancedAccuracy": 0.4999099099099099,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.00018018018018018018,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7406245228279127,
+        "prAuc": 0.2127533341202802,
+        "brierScore": 0.06010251760181843,
+        "brierSkill": 0.06785326172532002,
+        "logLoss": 0.2259805599433114,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06497811468205632,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5549,
+            1
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4877,
+          "predicted": 0.045601515594878995,
+          "observed": 0.04367438999384868
+        },
+        {
+          "bin": 1,
+          "count": 925,
+          "predicted": 0.1319128966761672,
+          "observed": 0.15783783783783784
+        },
+        {
+          "bin": 2,
+          "count": 119,
+          "predicted": 0.23515074147808177,
+          "observed": 0.2689075630252101
+        },
+        {
+          "bin": 3,
+          "count": 33,
+          "predicted": 0.3370326455868841,
+          "observed": 0.5151515151515151
+        },
+        {
+          "bin": 4,
+          "count": 8,
+          "predicted": 0.42895358148114937,
+          "observed": 0.625
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5098326753141611,
+          "observed": 0.0
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.029560199996922165,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5011205636629366,
+        "precision": 0.5,
+        "recall": 0.002421307506053269,
+        "f1": 0.004819277108433735,
+        "f2": 0.003022974607013301,
+        "falsePositiveRate": 0.00018018018018018018,
+        "falseNegativeRate": 0.9975786924939467,
+        "rocAuc": 0.7394596775952708,
+        "prAuc": 0.21121479104007093,
+        "brierScore": 0.060163534266394,
+        "brierSkill": 0.06690693722621455,
+        "logLoss": 0.22625335166894534,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06600051462147995,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5549,
+            1
+          ],
+          [
+            412,
+            1
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4906,
+          "predicted": 0.04708419224950955,
+          "observed": 0.04565837749694252
+        },
+        {
+          "bin": 1,
+          "count": 897,
+          "predicted": 0.13203281031825967,
+          "observed": 0.14827201783723523
+        },
+        {
+          "bin": 2,
+          "count": 114,
+          "predicted": 0.23790038470178942,
+          "observed": 0.2894736842105263
+        },
+        {
+          "bin": 3,
+          "count": 33,
+          "predicted": 0.33827727851809414,
+          "observed": 0.5151515151515151
+        },
+        {
+          "bin": 4,
+          "count": 11,
+          "predicted": 0.43347382528336875,
+          "observed": 0.45454545454545453
+        },
+        {
+          "bin": 5,
+          "count": 2,
+          "predicted": 0.5402922655469986,
+          "observed": 0.5
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 0.25,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.027587899996433407,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5011205636629366,
+        "precision": 0.5,
+        "recall": 0.002421307506053269,
+        "f1": 0.004819277108433735,
+        "f2": 0.003022974607013301,
+        "falsePositiveRate": 0.00018018018018018018,
+        "falseNegativeRate": 0.9975786924939467,
+        "rocAuc": 0.739407761272168,
+        "prAuc": 0.2111237827875862,
+        "brierScore": 0.06016690048831852,
+        "brierSkill": 0.06685472954985672,
+        "logLoss": 0.22626844274505722,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06599702312947324,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5549,
+            1
+          ],
+          [
+            412,
+            1
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4905,
+          "predicted": 0.047076146853769256,
+          "observed": 0.04566768603465851
+        },
+        {
+          "bin": 1,
+          "count": 897,
+          "predicted": 0.13189669276357227,
+          "observed": 0.14827201783723523
+        },
+        {
+          "bin": 2,
+          "count": 115,
+          "predicted": 0.23750727023212087,
+          "observed": 0.28695652173913044
+        },
+        {
+          "bin": 3,
+          "count": 33,
+          "predicted": 0.33815412089852653,
+          "observed": 0.5151515151515151
+        },
+        {
+          "bin": 4,
+          "count": 11,
+          "predicted": 0.4334019658083008,
+          "observed": 0.45454545454545453
+        },
+        {
+          "bin": 5,
+          "count": 2,
+          "predicted": 0.5402857520749327,
+          "observed": 0.5
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.12551729998085648,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7440616888074515,
+        "prAuc": 0.1844345172140599,
+        "brierScore": 0.06021304829230769,
+        "brierSkill": 0.06613901036398118,
+        "logLoss": 0.22550321364260179,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06902792944969047,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4956,
+          "predicted": 0.04731278736942103,
+          "observed": 0.044794188861985475
+        },
+        {
+          "bin": 1,
+          "count": 639,
+          "predicted": 0.12566844919786097,
+          "observed": 0.14241001564945227
+        },
+        {
+          "bin": 2,
+          "count": 319,
+          "predicted": 0.25233823427864327,
+          "observed": 0.2507836990595611
+        },
+        {
+          "bin": 3,
+          "count": 49,
+          "predicted": 0.3333333333333333,
+          "observed": 0.40816326530612246
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.12551729998085648,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7473367798791526,
+        "prAuc": 0.21234989433819484,
+        "brierScore": 0.0603579013530705,
+        "brierSkill": 0.06389244377231684,
+        "logLoss": 0.225063292029351,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.0675111792115572,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4752,
+          "predicted": 0.04711896544770777,
+          "observed": 0.04208754208754209
+        },
+        {
+          "bin": 1,
+          "count": 1081,
+          "predicted": 0.13742564307981514,
+          "observed": 0.15633672525439407
+        },
+        {
+          "bin": 2,
+          "count": 128,
+          "predicted": 0.23035657173825422,
+          "observed": 0.328125
+        },
+        {
+          "bin": 3,
+          "count": 2,
+          "predicted": 0.3085382396157885,
+          "observed": 1.0
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.12551729998085648,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7473367798791526,
+        "prAuc": 0.21234989433819484,
+        "brierScore": 0.060359422346536004,
+        "brierSkill": 0.06386885425969113,
+        "logLoss": 0.2249386138331452,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06534739553801451,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4795,
+          "predicted": 0.045451902240674795,
+          "observed": 0.04275286757038582
+        },
+        {
+          "bin": 1,
+          "count": 1042,
+          "predicted": 0.1367532022237193,
+          "observed": 0.15834932821497122
+        },
+        {
+          "bin": 2,
+          "count": 124,
+          "predicted": 0.23070650319737537,
+          "observed": 0.33064516129032256
+        },
+        {
+          "bin": 3,
+          "count": 2,
+          "predicted": 0.31010261777744297,
+          "observed": 1.0
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.08318950003013015,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7425822917348341,
+        "prAuc": 0.20552222852439792,
+        "brierScore": 0.06047710392215021,
+        "brierSkill": 0.06204369782297503,
+        "logLoss": 0.22584496061026701,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06572619134411228,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4806,
+          "predicted": 0.0454149423010145,
+          "observed": 0.04307116104868914
+        },
+        {
+          "bin": 1,
+          "count": 1016,
+          "predicted": 0.13685098411442023,
+          "observed": 0.15551181102362205
+        },
+        {
+          "bin": 2,
+          "count": 125,
+          "predicted": 0.23517599761486052,
+          "observed": 0.32
+        },
+        {
+          "bin": 3,
+          "count": 16,
+          "predicted": 0.32646667025983334,
+          "observed": 0.5
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.08318950003013015,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7425822917348341,
+        "prAuc": 0.20552222852439792,
+        "brierScore": 0.060483073510860366,
+        "brierSkill": 0.061951113803751734,
+        "logLoss": 0.22593825522871125,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06719538717095122,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4769,
+          "predicted": 0.0465686056738875,
+          "observed": 0.0427762633675823
+        },
+        {
+          "bin": 1,
+          "count": 1053,
+          "predicted": 0.13686104654586886,
+          "observed": 0.15289648622981955
+        },
+        {
+          "bin": 2,
+          "count": 127,
+          "predicted": 0.23551297206214933,
+          "observed": 0.31496062992125984
+        },
+        {
+          "bin": 3,
+          "count": 14,
+          "predicted": 0.3268274126371228,
+          "observed": 0.5714285714285714
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 0.25,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.027587899996433407,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5078439456405558,
+        "precision": 0.5,
+        "recall": 0.01694915254237288,
+        "f1": 0.03278688524590164,
+        "f2": 0.02100840336134454,
+        "falsePositiveRate": 0.0012612612612612612,
+        "falseNegativeRate": 0.9830508474576272,
+        "rocAuc": 0.7380092925855638,
+        "prAuc": 0.19075175676507564,
+        "brierScore": 0.06066959714436791,
+        "brierSkill": 0.05905826665653102,
+        "logLoss": 0.2859683210634606,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.0665475943036445,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5543,
+            7
+          ],
+          [
+            406,
+            7
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4665,
+          "predicted": 0.043016975719030924,
+          "observed": 0.041157556270096464
+        },
+        {
+          "bin": 1,
+          "count": 1251,
+          "predicted": 0.1383712335715506,
+          "observed": 0.1574740207833733
+        },
+        {
+          "bin": 3,
+          "count": 33,
+          "predicted": 0.3333333333333333,
+          "observed": 0.5151515151515151
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5035310820729083,
+          "observed": 1.0
+        },
+        {
+          "bin": 6,
+          "count": 2,
+          "predicted": 0.6480063129528129,
+          "observed": 0.0
+        },
+        {
+          "bin": 7,
+          "count": 2,
+          "predicted": 0.722949520849693,
+          "observed": 0.5
+        },
+        {
+          "bin": 8,
+          "count": 1,
+          "predicted": 0.8900622338768756,
+          "observed": 1.0
+        },
+        {
+          "bin": 9,
+          "count": 8,
+          "predicted": 0.9888993652235405,
+          "observed": 0.5
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.029560199996922165,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5078439456405558,
+        "precision": 0.5,
+        "recall": 0.01694915254237288,
+        "f1": 0.03278688524590164,
+        "f2": 0.02100840336134454,
+        "falsePositiveRate": 0.0012612612612612612,
+        "falseNegativeRate": 0.9830508474576272,
+        "rocAuc": 0.7377813406626966,
+        "prAuc": 0.18881926944099425,
+        "brierScore": 0.060697260053775605,
+        "brierSkill": 0.05862923486544369,
+        "logLoss": 0.286056268891573,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06653252105639082,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5543,
+            7
+          ],
+          [
+            406,
+            7
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4666,
+          "predicted": 0.04306150076930129,
+          "observed": 0.041148735533647667
+        },
+        {
+          "bin": 1,
+          "count": 1250,
+          "predicted": 0.13817712727732206,
+          "observed": 0.1576
+        },
+        {
+          "bin": 3,
+          "count": 33,
+          "predicted": 0.3333333333333333,
+          "observed": 0.5151515151515151
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5048233931211601,
+          "observed": 1.0
+        },
+        {
+          "bin": 6,
+          "count": 2,
+          "predicted": 0.6558242905762478,
+          "observed": 0.0
+        },
+        {
+          "bin": 7,
+          "count": 2,
+          "predicted": 0.726894587263798,
+          "observed": 0.5
+        },
+        {
+          "bin": 8,
+          "count": 1,
+          "predicted": 0.8928873571260809,
+          "observed": 1.0
+        },
+        {
+          "bin": 9,
+          "count": 8,
+          "predicted": 0.9904878583898418,
+          "observed": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.2878987999865785,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7300392644460441,
+        "prAuc": 0.1974808302709521,
+        "brierScore": 0.06071486542571302,
+        "brierSkill": 0.05835618823308297,
+        "logLoss": 0.22855561584239834,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.07047567709318502,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4731,
+          "predicted": 0.04956900206885473,
+          "observed": 0.04164024519129148
+        },
+        {
+          "bin": 1,
+          "count": 1066,
+          "predicted": 0.13644760613840823,
+          "observed": 0.15572232645403378
+        },
+        {
+          "bin": 2,
+          "count": 157,
+          "predicted": 0.2380342760982786,
+          "observed": 0.2802547770700637
+        },
+        {
+          "bin": 3,
+          "count": 9,
+          "predicted": 0.3234426919930671,
+          "observed": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.08318950003013015,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7403673407063238,
+        "prAuc": 0.16981403053224992,
+        "brierScore": 0.06071800197309826,
+        "brierSkill": 0.05830754264332638,
+        "logLoss": 0.22677475214004517,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06709173321723938,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4970,
+          "predicted": 0.046405091881752014,
+          "observed": 0.04668008048289739
+        },
+        {
+          "bin": 1,
+          "count": 542,
+          "predicted": 0.1351763755083084,
+          "observed": 0.12730627306273062
+        },
+        {
+          "bin": 2,
+          "count": 451,
+          "predicted": 0.21323531866073608,
+          "observed": 0.24833702882483372
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.2968667999957688,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7359705952926293,
+        "prAuc": 0.17789975214612075,
+        "brierScore": 0.0607433379576175,
+        "brierSkill": 0.05791459978048241,
+        "logLoss": 0.24830342549724413,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.0665506980903281,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4943,
+          "predicted": 0.048840020666459184,
+          "observed": 0.045721221930002026
+        },
+        {
+          "bin": 1,
+          "count": 799,
+          "predicted": 0.12286826583788803,
+          "observed": 0.15143929912390489
+        },
+        {
+          "bin": 2,
+          "count": 112,
+          "predicted": 0.21923076923076928,
+          "observed": 0.26785714285714285
+        },
+        {
+          "bin": 3,
+          "count": 109,
+          "predicted": 0.2999999999999999,
+          "observed": 0.3302752293577982
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.07465960003901273,
+      "validation": {
+        "accuracy": 0.9309072614455811,
+        "balancedAccuracy": 0.5090545993935824,
+        "precision": 0.5333333333333333,
+        "recall": 0.01937046004842615,
+        "f1": 0.037383177570093455,
+        "f2": 0.02399520095980804,
+        "falsePositiveRate": 0.0012612612612612612,
+        "falseNegativeRate": 0.9806295399515739,
+        "rocAuc": 0.7263621490740134,
+        "prAuc": 0.1864248679415088,
+        "brierScore": 0.06076445582099851,
+        "brierSkill": 0.05758707693692455,
+        "logLoss": 0.3029830785724535,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06741999814399272,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5543,
+            7
+          ],
+          [
+            405,
+            8
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4669,
+          "predicted": 0.042317792082340565,
+          "observed": 0.04112229599485971
+        },
+        {
+          "bin": 1,
+          "count": 1083,
+          "predicted": 0.13582953372966822,
+          "observed": 0.14312096029547552
+        },
+        {
+          "bin": 2,
+          "count": 194,
+          "predicted": 0.22135950305976362,
+          "observed": 0.28865979381443296
+        },
+        {
+          "bin": 4,
+          "count": 2,
+          "predicted": 0.46547574338003916,
+          "observed": 1.0
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5813917057567617,
+          "observed": 0.0
+        },
+        {
+          "bin": 6,
+          "count": 2,
+          "predicted": 0.6497725946073261,
+          "observed": 1.0
+        },
+        {
+          "bin": 7,
+          "count": 1,
+          "predicted": 0.745740538774627,
+          "observed": 0.0
+        },
+        {
+          "bin": 8,
+          "count": 1,
+          "predicted": 0.8389201568496318,
+          "observed": 0.0
+        },
+        {
+          "bin": 9,
+          "count": 10,
+          "predicted": 1.0,
+          "observed": 0.6
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.22240350005449727,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7298671552908841,
+        "prAuc": 0.17108848296876172,
+        "brierScore": 0.06077617788408297,
+        "brierSkill": 0.057405276185375054,
+        "logLoss": 0.26447722686182845,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06731410834282547,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4380,
+          "predicted": 0.042022909661477176,
+          "observed": 0.038356164383561646
+        },
+        {
+          "bin": 1,
+          "count": 1394,
+          "predicted": 0.12201125088306908,
+          "observed": 0.13629842180774748
+        },
+        {
+          "bin": 2,
+          "count": 189,
+          "predicted": 0.25,
+          "observed": 0.291005291005291
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 0.25,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.031641800014767796,
+      "validation": {
+        "accuracy": 0.9309072614455811,
+        "balancedAccuracy": 0.5090545993935824,
+        "precision": 0.5333333333333333,
+        "recall": 0.01937046004842615,
+        "f1": 0.037383177570093455,
+        "f2": 0.02399520095980804,
+        "falsePositiveRate": 0.0012612612612612612,
+        "falseNegativeRate": 0.9806295399515739,
+        "rocAuc": 0.7254250376284274,
+        "prAuc": 0.18582575801466772,
+        "brierScore": 0.060777080128057194,
+        "brierSkill": 0.05739128303148966,
+        "logLoss": 0.30300387556925507,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06752323235203164,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5543,
+            7
+          ],
+          [
+            405,
+            8
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4673,
+          "predicted": 0.042148398148847195,
+          "observed": 0.04108709608388615
+        },
+        {
+          "bin": 1,
+          "count": 1075,
+          "predicted": 0.1374384121519922,
+          "observed": 0.14325581395348838
+        },
+        {
+          "bin": 2,
+          "count": 198,
+          "predicted": 0.2211217061240198,
+          "observed": 0.2878787878787879
+        },
+        {
+          "bin": 3,
+          "count": 1,
+          "predicted": 0.39647508724298197,
+          "observed": 1.0
+        },
+        {
+          "bin": 4,
+          "count": 1,
+          "predicted": 0.42744611924532677,
+          "observed": 1.0
+        },
+        {
+          "bin": 5,
+          "count": 1,
+          "predicted": 0.5422857656002735,
+          "observed": 0.0
+        },
+        {
+          "bin": 6,
+          "count": 2,
+          "predicted": 0.6154843632915277,
+          "observed": 1.0
+        },
+        {
+          "bin": 7,
+          "count": 1,
+          "predicted": 0.7437666798550738,
+          "observed": 0.0
+        },
+        {
+          "bin": 8,
+          "count": 1,
+          "predicted": 0.8122367111275027,
+          "observed": 0.0
+        },
+        {
+          "bin": 9,
+          "count": 10,
+          "predicted": 1.0,
+          "observed": 0.6
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.1921722000115551,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7192299805859128,
+        "prAuc": 0.17303407850651567,
+        "brierScore": 0.06078098186444984,
+        "brierSkill": 0.05733076991162145,
+        "logLoss": 0.23445809644590684,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06783204751405933,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4659,
+          "predicted": 0.04561274926034458,
+          "observed": 0.04249839021249195
+        },
+        {
+          "bin": 1,
+          "count": 1111,
+          "predicted": 0.12817475087039823,
+          "observed": 0.13861386138613863
+        },
+        {
+          "bin": 2,
+          "count": 147,
+          "predicted": 0.23290625151050734,
+          "observed": 0.2857142857142857
+        },
+        {
+          "bin": 3,
+          "count": 46,
+          "predicted": 0.33333333333333337,
+          "observed": 0.41304347826086957
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.2968667999957688,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7404921143904195,
+        "prAuc": 0.19870857795811056,
+        "brierScore": 0.06079744245990998,
+        "brierSkill": 0.05707547793750023,
+        "logLoss": 0.22727397424169155,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06543444704817103,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4857,
+          "predicted": 0.04791163813794969,
+          "observed": 0.04467778464072473
+        },
+        {
+          "bin": 1,
+          "count": 1038,
+          "predicted": 0.1373159908573036,
+          "observed": 0.16377649325626203
+        },
+        {
+          "bin": 2,
+          "count": 68,
+          "predicted": 0.21977621768148675,
+          "observed": 0.38235294117647056
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.0810592999914661,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7341323648103308,
+        "prAuc": 0.16444384713511362,
+        "brierScore": 0.06090347963665472,
+        "brierSkill": 0.05543091773632369,
+        "logLoss": 0.22879420220851898,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.0641961619257927,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 5023,
+          "predicted": 0.0462912879884243,
+          "observed": 0.04618753732828987
+        },
+        {
+          "bin": 1,
+          "count": 682,
+          "predicted": 0.13470622897148132,
+          "observed": 0.15542521994134897
+        },
+        {
+          "bin": 2,
+          "count": 258,
+          "predicted": 0.2263987511396408,
+          "observed": 0.29069767441860467
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.2878987999865785,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.726942390332221,
+        "prAuc": 0.16842074368202495,
+        "brierScore": 0.060920528393337704,
+        "brierSkill": 0.05516650380546362,
+        "logLoss": 0.24474411975447766,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.07236961232562258,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4721,
+          "predicted": 0.04846762510732159,
+          "observed": 0.04172844736284685
+        },
+        {
+          "bin": 1,
+          "count": 882,
+          "predicted": 0.1215371527635497,
+          "observed": 0.14285714285714285
+        },
+        {
+          "bin": 2,
+          "count": 261,
+          "predicted": 0.21428571428571427,
+          "observed": 0.2222222222222222
+        },
+        {
+          "bin": 4,
+          "count": 99,
+          "predicted": 0.39999999999999997,
+          "observed": 0.32323232323232326
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.0810592999914661,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7412396658159369,
+        "prAuc": 0.20128886722313347,
+        "brierScore": 0.06096718810084313,
+        "brierSkill": 0.054442845364927384,
+        "logLoss": 0.22749845701343543,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06381635710181466,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4802,
+          "predicted": 0.046528832528000344,
+          "observed": 0.043731778425655975
+        },
+        {
+          "bin": 1,
+          "count": 1139,
+          "predicted": 0.13372183991485856,
+          "observed": 0.16769095697980685
+        },
+        {
+          "bin": 2,
+          "count": 22,
+          "predicted": 0.21801399707451052,
+          "observed": 0.5454545454545454
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.2878987999865785,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7300392644460441,
+        "prAuc": 0.1974808302709521,
+        "brierScore": 0.06096943506066699,
+        "brierSkill": 0.054407996637213185,
+        "logLoss": 0.22950835021719607,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.0678599211536737,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4873,
+          "predicted": 0.05135280174715806,
+          "observed": 0.044120664888159244
+        },
+        {
+          "bin": 1,
+          "count": 988,
+          "predicted": 0.13283055814535605,
+          "observed": 0.16700404858299595
+        },
+        {
+          "bin": 2,
+          "count": 102,
+          "predicted": 0.22715603409650287,
+          "observed": 0.3235294117647059
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.22240350005449727,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7364528935715375,
+        "prAuc": 0.19727931987916977,
+        "brierScore": 0.06098765235701584,
+        "brierSkill": 0.05412545949818237,
+        "logLoss": 0.22857626667337558,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06518838741606232,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4913,
+          "predicted": 0.047767135932873156,
+          "observed": 0.04396499084062691
+        },
+        {
+          "bin": 1,
+          "count": 1041,
+          "predicted": 0.14622804735171469,
+          "observed": 0.1834774255523535
+        },
+        {
+          "bin": 2,
+          "count": 9,
+          "predicted": 0.2016686700709881,
+          "observed": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.27293750003445894,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7363686931483542,
+        "prAuc": 0.17579315947280805,
+        "brierScore": 0.06100754529696622,
+        "brierSkill": 0.053816934334356636,
+        "logLoss": 0.2278749622997673,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06567129119981117,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4729,
+          "predicted": 0.04256112385448065,
+          "observed": 0.0444068513427786
+        },
+        {
+          "bin": 1,
+          "count": 1048,
+          "predicted": 0.13566472522675554,
+          "observed": 0.14217557251908397
+        },
+        {
+          "bin": 2,
+          "count": 154,
+          "predicted": 0.23885006089494967,
+          "observed": 0.2857142857142857
+        },
+        {
+          "bin": 3,
+          "count": 26,
+          "predicted": 0.3398413419053322,
+          "observed": 0.3076923076923077
+        },
+        {
+          "bin": 4,
+          "count": 6,
+          "predicted": 0.42182306860572755,
+          "observed": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.1921722000115551,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7267386514844143,
+        "prAuc": 0.19684288497714375,
+        "brierScore": 0.061018336907383876,
+        "brierSkill": 0.05364956423318723,
+        "logLoss": 0.2300763703164955,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06673919711993906,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4961,
+          "predicted": 0.05083058801990987,
+          "observed": 0.044749042531747635
+        },
+        {
+          "bin": 1,
+          "count": 929,
+          "predicted": 0.13945770430051987,
+          "observed": 0.1743810548977395
+        },
+        {
+          "bin": 2,
+          "count": 73,
+          "predicted": 0.22245312279781893,
+          "observed": 0.3972602739726027
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.12636160000693053,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7413007438431167,
+        "prAuc": 0.18997164216504012,
+        "brierScore": 0.061059557389789576,
+        "brierSkill": 0.05301026425445532,
+        "logLoss": 0.22767352068863056,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06400126250934393,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4825,
+          "predicted": 0.04700572438409182,
+          "observed": 0.044974093264248706
+        },
+        {
+          "bin": 1,
+          "count": 1120,
+          "predicted": 0.13479667988896946,
+          "observed": 0.16785714285714284
+        },
+        {
+          "bin": 2,
+          "count": 18,
+          "predicted": 0.2147014841293929,
+          "observed": 0.4444444444444444
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.12636160000693053,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7283648539580744,
+        "prAuc": 0.15551026128420747,
+        "brierScore": 0.061095672519963506,
+        "brierSkill": 0.05245014460993347,
+        "logLoss": 0.22898762213228943,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06472788457512302,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 5037,
+          "predicted": 0.047019650553764364,
+          "observed": 0.047250347429025216
+        },
+        {
+          "bin": 1,
+          "count": 603,
+          "predicted": 0.12563397934408,
+          "observed": 0.15754560530679934
+        },
+        {
+          "bin": 2,
+          "count": 323,
+          "predicted": 0.22717370383178703,
+          "observed": 0.2476780185758514
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.27293750003445894,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7363686931483542,
+        "prAuc": 0.17579315947280805,
+        "brierScore": 0.06114862975721073,
+        "brierSkill": 0.05162881602108682,
+        "logLoss": 0.22858594236480742,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.066444631527737,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4781,
+          "predicted": 0.047899164875590455,
+          "observed": 0.04538799414348463
+        },
+        {
+          "bin": 1,
+          "count": 1077,
+          "predicted": 0.13160117416813924,
+          "observed": 0.14948932219127206
+        },
+        {
+          "bin": 2,
+          "count": 92,
+          "predicted": 0.23128964551746645,
+          "observed": 0.34782608695652173
+        },
+        {
+          "bin": 3,
+          "count": 13,
+          "predicted": 0.3223321971542244,
+          "observed": 0.23076923076923078
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.20302209997316822,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.731423990576533,
+        "prAuc": 0.16716890843418733,
+        "brierScore": 0.06127577060903753,
+        "brierSkill": 0.04965695302664497,
+        "logLoss": 0.22892496469453386,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06583133793095354,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4736,
+          "predicted": 0.04365817040112184,
+          "observed": 0.044130067567567564
+        },
+        {
+          "bin": 1,
+          "count": 1059,
+          "predicted": 0.13568439250908673,
+          "observed": 0.15203021718602455
+        },
+        {
+          "bin": 2,
+          "count": 142,
+          "predicted": 0.2355837611035562,
+          "observed": 0.2535211267605634
+        },
+        {
+          "bin": 3,
+          "count": 25,
+          "predicted": 0.3283096969127655,
+          "observed": 0.28
+        },
+        {
+          "bin": 4,
+          "count": 1,
+          "predicted": 0.4367648959159851,
+          "observed": 0.0
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "sigmoid",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.20302209997316822,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.731423990576533,
+        "prAuc": 0.16716890843418733,
+        "brierScore": 0.06140422447282065,
+        "brierSkill": 0.04766472616291373,
+        "logLoss": 0.22970442100923033,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06666639215052826,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4789,
+          "predicted": 0.04900925351803301,
+          "observed": 0.044685738149926914
+        },
+        {
+          "bin": 1,
+          "count": 1091,
+          "predicted": 0.1313888347983858,
+          "observed": 0.15948670944087992
+        },
+        {
+          "bin": 2,
+          "count": 82,
+          "predicted": 0.23335829358479274,
+          "observed": 0.3048780487804878
+        },
+        {
+          "bin": 3,
+          "count": 1,
+          "predicted": 0.34578245674799435,
+          "observed": 0.0
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "raw",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.1921722000115551,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7267386514844143,
+        "prAuc": 0.19684288497714375,
+        "brierScore": 0.061685355184405884,
+        "brierSkill": 0.043304591408340865,
+        "logLoss": 0.2330604971610682,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06462794080704527,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 5175,
+          "predicted": 0.05506680907858237,
+          "observed": 0.04811594202898551
+        },
+        {
+          "bin": 1,
+          "count": 788,
+          "predicted": 0.12741836808470453,
+          "observed": 0.20812182741116753
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.27293750003445894,
+      "validation": {
+        "accuracy": 0.9262116384370284,
+        "balancedAccuracy": 0.5154965861745523,
+        "precision": 0.2711864406779661,
+        "recall": 0.0387409200968523,
+        "f1": 0.06779661016949153,
+        "f2": 0.046756282875511396,
+        "falsePositiveRate": 0.0077477477477477475,
+        "falseNegativeRate": 0.9612590799031477,
+        "rocAuc": 0.7317950395916497,
+        "prAuc": 0.1582984674790482,
+        "brierScore": 0.06181589249758766,
+        "brierSkill": 0.04128005174576521,
+        "logLoss": 0.23199632248162225,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06869854866999045,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5507,
+            43
+          ],
+          [
+            397,
+            16
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 5213,
+          "predicted": 0.051020973781377627,
+          "observed": 0.05140993669671974
+        },
+        {
+          "bin": 1,
+          "count": 687,
+          "predicted": 0.16415467483046658,
+          "observed": 0.1848617176128093
+        },
+        {
+          "bin": 2,
+          "count": 1,
+          "predicted": 0.24071302151826393,
+          "observed": 1.0
+        },
+        {
+          "bin": 3,
+          "count": 2,
+          "predicted": 0.34052689670240865,
+          "observed": 0.5
+        },
+        {
+          "bin": 4,
+          "count": 1,
+          "predicted": 0.4810809733778377,
+          "observed": 0.0
+        },
+        {
+          "bin": 5,
+          "count": 59,
+          "predicted": 0.5,
+          "observed": 0.2711864406779661
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.11726520000956953,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7222651222651222,
+        "prAuc": 0.15701938065183244,
+        "brierScore": 0.06195464184176078,
+        "brierSkill": 0.03912814940008369,
+        "logLoss": 0.23258780233562054,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06303928448477979,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4969,
+          "predicted": 0.05061075809969809,
+          "observed": 0.049506943046890725
+        },
+        {
+          "bin": 1,
+          "count": 990,
+          "predicted": 0.12485407102382659,
+          "observed": 0.16767676767676767
+        },
+        {
+          "bin": 2,
+          "count": 4,
+          "predicted": 0.20321651793843717,
+          "observed": 0.25
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.11726520000956953,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7205843858386232,
+        "prAuc": 0.15363912271314595,
+        "brierScore": 0.061968529504280334,
+        "brierSkill": 0.03891276176182157,
+        "logLoss": 0.23372356593608856,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06279747933149338,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 5077,
+          "predicted": 0.05073084309697151,
+          "observed": 0.04983257829426827
+        },
+        {
+          "bin": 1,
+          "count": 886,
+          "predicted": 0.1319422721862793,
+          "observed": 0.18058690744920994
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "sigmoid",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.1709829000174068,
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.7166236939118296,
+        "prAuc": 0.15906872239011033,
+        "brierScore": 0.06198691473933462,
+        "brierSkill": 0.03862762001448572,
+        "logLoss": 0.23304693211355168,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.062126226433434774,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4980,
+          "predicted": 0.048853909131150806,
+          "observed": 0.05060240963855422
+        },
+        {
+          "bin": 1,
+          "count": 971,
+          "predicted": 0.12832173639322536,
+          "observed": 0.16065911431513905
+        },
+        {
+          "bin": 2,
+          "count": 12,
+          "predicted": 0.21381789263489515,
+          "observed": 0.4166666666666667
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "isotonic",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.1709829000174068,
+      "validation": {
+        "accuracy": 0.9273855441891665,
+        "balancedAccuracy": 0.5127655258163732,
+        "precision": 0.2826086956521739,
+        "recall": 0.031476997578692496,
+        "f1": 0.05664488017429194,
+        "f2": 0.03828032979976443,
+        "falsePositiveRate": 0.005945945945945946,
+        "falseNegativeRate": 0.9685230024213075,
+        "rocAuc": 0.7148347621228976,
+        "prAuc": 0.14565055609496827,
+        "brierScore": 0.06247776741847994,
+        "brierSkill": 0.031014848668200923,
+        "logLoss": 0.2364090425042508,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06389600067884704,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5517,
+            33
+          ],
+          [
+            400,
+            13
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 5216,
+          "predicted": 0.04915301599456157,
+          "observed": 0.05521472392638037
+        },
+        {
+          "bin": 1,
+          "count": 696,
+          "predicted": 0.1434984098674656,
+          "observed": 0.15948275862068967
+        },
+        {
+          "bin": 2,
+          "count": 2,
+          "predicted": 0.2391349571360665,
+          "observed": 0.0
+        },
+        {
+          "bin": 3,
+          "count": 1,
+          "predicted": 0.34654918910588894,
+          "observed": 0.0
+        },
+        {
+          "bin": 4,
+          "count": 2,
+          "predicted": 0.4650041245988421,
+          "observed": 0.5
+        },
+        {
+          "bin": 5,
+          "count": 46,
+          "predicted": 0.5,
+          "observed": 0.2826086956521739
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "isotonic",
+      "classWeights": "none",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.20302209997316822,
+      "validation": {
+        "accuracy": 0.9290625524065068,
+        "balancedAccuracy": 0.5047019174137818,
+        "precision": 0.25,
+        "recall": 0.012106537530266344,
+        "f1": 0.023094688221709007,
+        "f2": 0.014952153110047847,
+        "falsePositiveRate": 0.002702702702702703,
+        "falseNegativeRate": 0.9878934624697336,
+        "rocAuc": 0.7165165892284536,
+        "prAuc": 0.13686820027069221,
+        "brierScore": 0.0634919957501085,
+        "brierSkill": 0.015284898095136668,
+        "logLoss": 0.2603089213371277,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06783386319875717,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5535,
+            15
+          ],
+          [
+            408,
+            5
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 4625,
+          "predicted": 0.04378118738532066,
+          "observed": 0.04367567567567567
+        },
+        {
+          "bin": 1,
+          "count": 1314,
+          "predicted": 0.1384037584066391,
+          "observed": 0.15601217656012176
+        },
+        {
+          "bin": 2,
+          "count": 2,
+          "predicted": 0.24707183241844177,
+          "observed": 0.0
+        },
+        {
+          "bin": 3,
+          "count": 2,
+          "predicted": 0.3442956209182739,
+          "observed": 0.5
+        },
+        {
+          "bin": 6,
+          "count": 1,
+          "predicted": 0.6705268025398254,
+          "observed": 1.0
+        },
+        {
+          "bin": 8,
+          "count": 4,
+          "predicted": 0.8459435105323792,
+          "observed": 0.25
+        },
+        {
+          "bin": 9,
+          "count": 15,
+          "predicted": 0.9937177300453186,
+          "observed": 0.2
+        }
+      ]
+    },
+    {
+      "name": "prevalence",
+      "validation": {
+        "accuracy": 0.9307395606238471,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.5,
+        "prAuc": 0.06926043937615295,
+        "brierScore": 0.06447752819804187,
+        "brierSkill": 0.0,
+        "logLoss": 0.2518348760311122,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.06550580431177445,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            5550,
+            0
+          ],
+          [
+            413,
+            0
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 5963,
+          "predicted": 0.06550580431177445,
+          "observed": 0.06926043937615295
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.1709829000174068,
+      "validation": {
+        "accuracy": 0.7241321482475264,
+        "balancedAccuracy": 0.6635471064284624,
+        "precision": 0.14227642276422764,
+        "recall": 0.5932203389830508,
+        "f1": 0.22950819672131148,
+        "f2": 0.3630705394190871,
+        "falsePositiveRate": 0.26612612612612613,
+        "falseNegativeRate": 0.4067796610169492,
+        "rocAuc": 0.7166236939118296,
+        "prAuc": 0.15906872239011033,
+        "brierScore": 0.1773566789235227,
+        "brierSkill": -1.7506742873078824,
+        "logLoss": 0.5243827625195572,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.37514176007570205,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            4073,
+            1477
+          ],
+          [
+            168,
+            245
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 512,
+          "predicted": 0.040608009396915334,
+          "observed": 0.009765625
+        },
+        {
+          "bin": 1,
+          "count": 722,
+          "predicted": 0.15393154321052624,
+          "observed": 0.027700831024930747
+        },
+        {
+          "bin": 2,
+          "count": 1067,
+          "predicted": 0.24943331451287426,
+          "observed": 0.02999062792877226
+        },
+        {
+          "bin": 3,
+          "count": 969,
+          "predicted": 0.34895630823922713,
+          "observed": 0.04231166150670795
+        },
+        {
+          "bin": 4,
+          "count": 971,
+          "predicted": 0.4504098465368641,
+          "observed": 0.07209062821833162
+        },
+        {
+          "bin": 5,
+          "count": 819,
+          "predicted": 0.5479848934493893,
+          "observed": 0.1221001221001221
+        },
+        {
+          "bin": 6,
+          "count": 592,
+          "predicted": 0.6476694458037345,
+          "observed": 0.13682432432432431
+        },
+        {
+          "bin": 7,
+          "count": 295,
+          "predicted": 0.7390435165417586,
+          "observed": 0.19661016949152543
+        },
+        {
+          "bin": 8,
+          "count": 16,
+          "predicted": 0.8231683146980286,
+          "observed": 0.375
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.11726520000956953,
+      "validation": {
+        "accuracy": 0.7179272178433674,
+        "balancedAccuracy": 0.6624549004210021,
+        "precision": 0.14010209869540555,
+        "recall": 0.5980629539951574,
+        "f1": 0.2270220588235294,
+        "f2": 0.3616398243045388,
+        "falsePositiveRate": 0.27315315315315314,
+        "falseNegativeRate": 0.4019370460048426,
+        "rocAuc": 0.7222651222651222,
+        "prAuc": 0.15701938065183244,
+        "brierScore": 0.1787676831299804,
+        "brierSkill": -1.7725579457838063,
+        "logLoss": 0.5274447909855187,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.37826530373015377,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            4034,
+            1516
+          ],
+          [
+            166,
+            247
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 511,
+          "predicted": 0.046654408609899174,
+          "observed": 0.007827788649706457
+        },
+        {
+          "bin": 1,
+          "count": 752,
+          "predicted": 0.15328796519006185,
+          "observed": 0.027925531914893616
+        },
+        {
+          "bin": 2,
+          "count": 962,
+          "predicted": 0.247416349139506,
+          "observed": 0.030145530145530147
+        },
+        {
+          "bin": 3,
+          "count": 972,
+          "predicted": 0.3510235511839635,
+          "observed": 0.04218106995884774
+        },
+        {
+          "bin": 4,
+          "count": 1003,
+          "predicted": 0.4480565861833179,
+          "observed": 0.0707876370887338
+        },
+        {
+          "bin": 5,
+          "count": 836,
+          "predicted": 0.5493764699788756,
+          "observed": 0.10167464114832536
+        },
+        {
+          "bin": 6,
+          "count": 614,
+          "predicted": 0.6468721018552004,
+          "observed": 0.15960912052117263
+        },
+        {
+          "bin": 7,
+          "count": 292,
+          "predicted": 0.7338250573367289,
+          "observed": 0.2089041095890411
+        },
+        {
+          "bin": 8,
+          "count": 21,
+          "predicted": 0.8160838938894726,
+          "observed": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "name": "hist_gradient",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.12636160000693053,
+      "validation": {
+        "accuracy": 0.6718094918665102,
+        "balancedAccuracy": 0.6813821085007525,
+        "precision": 0.13516068052930058,
+        "recall": 0.6924939467312349,
+        "f1": 0.2261763542902333,
+        "f2": 0.37951167728237795,
+        "falsePositiveRate": 0.32972972972972975,
+        "falseNegativeRate": 0.3075060532687651,
+        "rocAuc": 0.7413007438431167,
+        "prAuc": 0.18997164216504012,
+        "brierScore": 0.1997731798449708,
+        "brierSkill": -2.0983380633229327,
+        "logLoss": 0.57727748995714,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.4168308275942126,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            3720,
+            1830
+          ],
+          [
+            127,
+            286
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 337,
+          "predicted": 0.04074426897628157,
+          "observed": 0.0
+        },
+        {
+          "bin": 1,
+          "count": 419,
+          "predicted": 0.16010989713128873,
+          "observed": 0.021479713603818614
+        },
+        {
+          "bin": 2,
+          "count": 940,
+          "predicted": 0.25382217973728277,
+          "observed": 0.026595744680851064
+        },
+        {
+          "bin": 3,
+          "count": 1071,
+          "predicted": 0.3474711928338039,
+          "observed": 0.035480859010270774
+        },
+        {
+          "bin": 4,
+          "count": 1080,
+          "predicted": 0.4498576589479705,
+          "observed": 0.05092592592592592
+        },
+        {
+          "bin": 5,
+          "count": 996,
+          "predicted": 0.5481172756677704,
+          "observed": 0.09136546184738956
+        },
+        {
+          "bin": 6,
+          "count": 699,
+          "predicted": 0.6492100369437186,
+          "observed": 0.13447782546494993
+        },
+        {
+          "bin": 7,
+          "count": 414,
+          "predicted": 0.731294242645169,
+          "observed": 0.23671497584541062
+        },
+        {
+          "bin": 8,
+          "count": 7,
+          "predicted": 0.8123074879365825,
+          "observed": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "name": "xgboost",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.0810592999914661,
+      "validation": {
+        "accuracy": 0.664766057353681,
+        "balancedAccuracy": 0.6641515607617303,
+        "precision": 0.12839737582005623,
+        "recall": 0.6634382566585957,
+        "f1": 0.21515508441303494,
+        "f2": 0.3618594823032224,
+        "falsePositiveRate": 0.33513513513513515,
+        "falseNegativeRate": 0.3365617433414044,
+        "rocAuc": 0.7412396658159369,
+        "prAuc": 0.20128886722313347,
+        "brierScore": 0.20021256441502702,
+        "brierSkill": -2.105152601385041,
+        "logLoss": 0.5783419274183157,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.4170198521523563,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            3690,
+            1860
+          ],
+          [
+            139,
+            274
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 363,
+          "predicted": 0.05140099589284458,
+          "observed": 0.0
+        },
+        {
+          "bin": 1,
+          "count": 407,
+          "predicted": 0.15924306036286623,
+          "observed": 0.02702702702702703
+        },
+        {
+          "bin": 2,
+          "count": 926,
+          "predicted": 0.2517134279946014,
+          "observed": 0.024838012958963283
+        },
+        {
+          "bin": 3,
+          "count": 1117,
+          "predicted": 0.3480358349231064,
+          "observed": 0.02864816472694718
+        },
+        {
+          "bin": 4,
+          "count": 1016,
+          "predicted": 0.45084411530630797,
+          "observed": 0.0718503937007874
+        },
+        {
+          "bin": 5,
+          "count": 961,
+          "predicted": 0.5452978508033316,
+          "observed": 0.06971904266389178
+        },
+        {
+          "bin": 6,
+          "count": 741,
+          "predicted": 0.6496121956591021,
+          "observed": 0.1241565452091768
+        },
+        {
+          "bin": 7,
+          "count": 418,
+          "predicted": 0.7333329074690786,
+          "observed": 0.2583732057416268
+        },
+        {
+          "bin": 8,
+          "count": 14,
+          "predicted": 0.813684378351484,
+          "observed": 0.5
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.2968667999957688,
+      "validation": {
+        "accuracy": 0.6694616803622337,
+        "balancedAccuracy": 0.6846031018912375,
+        "precision": 0.13564078578110383,
+        "recall": 0.7021791767554479,
+        "f1": 0.22736181889455115,
+        "f2": 0.38258575197889183,
+        "falsePositiveRate": 0.33297297297297296,
+        "falseNegativeRate": 0.29782082324455206,
+        "rocAuc": 0.7404921143904195,
+        "prAuc": 0.19870857795811056,
+        "brierScore": 0.2036705438328881,
+        "brierSkill": -2.1587833703444206,
+        "logLoss": 0.5928517241967269,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.43555621883191026,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            3702,
+            1848
+          ],
+          [
+            123,
+            290
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 136,
+          "predicted": 0.06465518860408498,
+          "observed": 0.0
+        },
+        {
+          "bin": 1,
+          "count": 129,
+          "predicted": 0.16177201381990855,
+          "observed": 0.0
+        },
+        {
+          "bin": 2,
+          "count": 693,
+          "predicted": 0.2710978811193304,
+          "observed": 0.015873015873015872
+        },
+        {
+          "bin": 3,
+          "count": 1751,
+          "predicted": 0.3473228614354813,
+          "observed": 0.03712164477441462
+        },
+        {
+          "bin": 4,
+          "count": 1116,
+          "predicted": 0.44756916922468354,
+          "observed": 0.042114695340501794
+        },
+        {
+          "bin": 5,
+          "count": 1234,
+          "predicted": 0.5436583134277366,
+          "observed": 0.09319286871961102
+        },
+        {
+          "bin": 6,
+          "count": 734,
+          "predicted": 0.6504457129417746,
+          "observed": 0.16621253405994552
+        },
+        {
+          "bin": 7,
+          "count": 170,
+          "predicted": 0.7278715914629245,
+          "observed": 0.31176470588235294
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 0.25,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.027587899996433407,
+      "validation": {
+        "accuracy": 0.6758343115881268,
+        "balancedAccuracy": 0.6869059616517244,
+        "precision": 0.13775023832221164,
+        "recall": 0.6997578692493946,
+        "f1": 0.23018717642373557,
+        "f2": 0.38533333333333336,
+        "falsePositiveRate": 0.32594594594594595,
+        "falseNegativeRate": 0.30024213075060535,
+        "rocAuc": 0.739407761272168,
+        "prAuc": 0.2111237827875862,
+        "brierScore": 0.2093563964436135,
+        "brierSkill": -2.2469668471250657,
+        "logLoss": 0.6067754405302462,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.4344163878111355,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            3741,
+            1809
+          ],
+          [
+            124,
+            289
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 65,
+          "predicted": 0.07185048950669146,
+          "observed": 0.015384615384615385
+        },
+        {
+          "bin": 1,
+          "count": 496,
+          "predicted": 0.15812069511760468,
+          "observed": 0.012096774193548387
+        },
+        {
+          "bin": 2,
+          "count": 999,
+          "predicted": 0.2539467109752919,
+          "observed": 0.02702702702702703
+        },
+        {
+          "bin": 3,
+          "count": 1147,
+          "predicted": 0.35048172410280165,
+          "observed": 0.03400174367916303
+        },
+        {
+          "bin": 4,
+          "count": 1158,
+          "predicted": 0.4498805871010768,
+          "observed": 0.04404145077720207
+        },
+        {
+          "bin": 5,
+          "count": 924,
+          "predicted": 0.5485730250545818,
+          "observed": 0.08766233766233766
+        },
+        {
+          "bin": 6,
+          "count": 680,
+          "predicted": 0.6469522202082615,
+          "observed": 0.13088235294117648
+        },
+        {
+          "bin": 7,
+          "count": 339,
+          "predicted": 0.7419779124952243,
+          "observed": 0.18584070796460178
+        },
+        {
+          "bin": 8,
+          "count": 132,
+          "predicted": 0.8417743735214167,
+          "observed": 0.3333333333333333
+        },
+        {
+          "bin": 9,
+          "count": 23,
+          "predicted": 0.9224364224129332,
+          "observed": 0.5217391304347826
+        }
+      ]
+    },
+    {
+      "name": "logistic_regression",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 5,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.029560199996922165,
+      "validation": {
+        "accuracy": 0.6754989099446588,
+        "balancedAccuracy": 0.6867257814715442,
+        "precision": 0.1376190476190476,
+        "recall": 0.6997578692493946,
+        "f1": 0.23000397930760047,
+        "f2": 0.3851279317697228,
+        "falsePositiveRate": 0.3263063063063063,
+        "falseNegativeRate": 0.30024213075060535,
+        "rocAuc": 0.7394596775952708,
+        "prAuc": 0.21121479104007093,
+        "brierScore": 0.20938031673956775,
+        "brierSkill": -2.247337833678408,
+        "logLoss": 0.6068286266689443,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.43447616439998993,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            3739,
+            1811
+          ],
+          [
+            124,
+            289
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 0,
+          "count": 65,
+          "predicted": 0.07196700845080393,
+          "observed": 0.015384615384615385
+        },
+        {
+          "bin": 1,
+          "count": 493,
+          "predicted": 0.15801024508264863,
+          "observed": 0.012170385395537525
+        },
+        {
+          "bin": 2,
+          "count": 1001,
+          "predicted": 0.2538662717964396,
+          "observed": 0.026973026973026972
+        },
+        {
+          "bin": 3,
+          "count": 1142,
+          "predicted": 0.35025131973079626,
+          "observed": 0.03415061295971979
+        },
+        {
+          "bin": 4,
+          "count": 1162,
+          "predicted": 0.4496097341794498,
+          "observed": 0.04388984509466437
+        },
+        {
+          "bin": 5,
+          "count": 928,
+          "predicted": 0.54860197811892,
+          "observed": 0.08836206896551724
+        },
+        {
+          "bin": 6,
+          "count": 678,
+          "predicted": 0.6470737146411939,
+          "observed": 0.12979351032448377
+        },
+        {
+          "bin": 7,
+          "count": 339,
+          "predicted": 0.7419306109660002,
+          "observed": 0.18584070796460178
+        },
+        {
+          "bin": 8,
+          "count": 132,
+          "predicted": 0.8416922931041382,
+          "observed": 0.3333333333333333
+        },
+        {
+          "bin": 9,
+          "count": 23,
+          "predicted": 0.9223622433242732,
+          "observed": 0.5217391304347826
+        }
+      ]
+    },
+    {
+      "name": "random_forest",
+      "calibration": "raw",
+      "classWeights": "balanced",
+      "hyperparameters": {
+        "nEstimators": 60,
+        "maxDepth": 3,
+        "learningRate": 0.08,
+        "regularization": 1,
+        "subsample": 0.9
+      },
+      "trainingDurationSec": 0.22240350005449727,
+      "validation": {
+        "accuracy": 0.671138688579574,
+        "balancedAccuracy": 0.6810217481403922,
+        "precision": 0.1349056603773585,
+        "recall": 0.6924939467312349,
+        "f1": 0.2258191867350967,
+        "f2": 0.37910922587486745,
+        "falsePositiveRate": 0.33045045045045046,
+        "falseNegativeRate": 0.3075060532687651,
+        "rocAuc": 0.7364528935715375,
+        "prAuc": 0.19727931987916977,
+        "brierScore": 0.21387889351472134,
+        "brierSkill": -2.3171075177974436,
+        "logLoss": 0.6180410745721903,
+        "prevalence": 0.06926043937615295,
+        "meanPrediction": 0.45503401627946194,
+        "threshold": 0.5,
+        "confusionMatrix": [
+          [
+            3716,
+            1834
+          ],
+          [
+            127,
+            286
+          ]
+        ]
+      },
+      "calibrationCurve": [
+        {
+          "bin": 1,
+          "count": 132,
+          "predicted": 0.18733226681221846,
+          "observed": 0.0
+        },
+        {
+          "bin": 2,
+          "count": 147,
+          "predicted": 0.25691086220183795,
+          "observed": 0.006802721088435374
+        },
+        {
+          "bin": 3,
+          "count": 2187,
+          "predicted": 0.3595030505848297,
+          "observed": 0.03063557384545039
+        },
+        {
+          "bin": 4,
+          "count": 1377,
+          "predicted": 0.45222530199706795,
+          "observed": 0.042846768336964415
+        },
+        {
+          "bin": 5,
+          "count": 1244,
+          "predicted": 0.5368930433220759,
+          "observed": 0.09083601286173633
+        },
+        {
+          "bin": 6,
+          "count": 855,
+          "predicted": 0.6540741820668589,
+          "observed": 0.19064327485380117
+        },
+        {
+          "bin": 7,
+          "count": 21,
+          "predicted": 0.7046809082255537,
+          "observed": 0.47619047619047616
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "name": "physics",
+    "trainingDurationSec": null,
+    "validation": {
+      "accuracy": 0.9314103639107831,
+      "balancedAccuracy": 0.5048426150121066,
+      "precision": 1.0,
+      "recall": 0.009685230024213076,
+      "f1": 0.019184652278177457,
+      "f2": 0.012077294685990338,
+      "falsePositiveRate": 0.0,
+      "falseNegativeRate": 0.9903147699757869,
+      "rocAuc": 0.7709192243090548,
+      "prAuc": 0.24443463079167735,
+      "brierScore": 0.058718965892848446,
+      "brierSkill": 0.089311151747413,
+      "logLoss": 0.21775154411265488,
+      "prevalence": 0.06926043937615295,
+      "meanPrediction": 0.06704853806441281,
+      "threshold": 0.5,
+      "confusionMatrix": [
+        [
+          5550,
+          0
+        ],
+        [
+          409,
+          4
+        ]
+      ]
+    },
+    "calibrationCurve": [
+      {
+        "bin": 0,
+        "count": 4757,
+        "predicted": 0.04046790694962859,
+        "observed": 0.03783897414336767
+      },
+      {
+        "bin": 1,
+        "count": 906,
+        "predicted": 0.1372559650650949,
+        "observed": 0.15783664459161148
+      },
+      {
+        "bin": 2,
+        "count": 215,
+        "predicted": 0.24002372791792334,
+        "observed": 0.24651162790697675
+      },
+      {
+        "bin": 3,
+        "count": 67,
+        "predicted": 0.34199926881786574,
+        "observed": 0.3880597014925373
+      },
+      {
+        "bin": 4,
+        "count": 14,
+        "predicted": 0.4516007766541167,
+        "observed": 0.5
+      },
+      {
+        "bin": 5,
+        "count": 4,
+        "predicted": 0.5273078458565698,
+        "observed": 1.0
+      }
+    ]
+  },
+  "thresholds": {
+    "f1": 0.14480253375066587,
+    "f2": 0.08540358443148233,
+    "precision": 0.2473721948970471
+  },
+  "thresholdMetrics": {
+    "f1": {
+      "accuracy": 0.8814355190340433,
+      "balancedAccuracy": 0.6539242632462972,
+      "precision": 0.26136363636363635,
+      "recall": 0.3898305084745763,
+      "f1": 0.3129251700680272,
+      "f2": 0.3549382716049383,
+      "falsePositiveRate": 0.08198198198198198,
+      "falseNegativeRate": 0.6101694915254238,
+      "rocAuc": 0.7709192243090548,
+      "prAuc": 0.24443463079167735,
+      "brierScore": 0.058718965892848446,
+      "brierSkill": 0.089311151747413,
+      "logLoss": 0.21775154411265488,
+      "prevalence": 0.06926043937615295,
+      "meanPrediction": 0.06704853806441281,
+      "threshold": 0.14480253375066587,
+      "confusionMatrix": [
+        [
+          5095,
+          455
+        ],
+        [
+          252,
+          161
+        ]
+      ]
+    },
+    "f2": {
+      "accuracy": 0.7650511487506289,
+      "balancedAccuracy": 0.7056992343433022,
+      "precision": 0.1737120211360634,
+      "recall": 0.6368038740920097,
+      "f1": 0.27296315516346653,
+      "f2": 0.4153506001263424,
+      "falsePositiveRate": 0.2254054054054054,
+      "falseNegativeRate": 0.36319612590799033,
+      "rocAuc": 0.7709192243090548,
+      "prAuc": 0.24443463079167735,
+      "brierScore": 0.058718965892848446,
+      "brierSkill": 0.089311151747413,
+      "logLoss": 0.21775154411265488,
+      "prevalence": 0.06926043937615295,
+      "meanPrediction": 0.06704853806441281,
+      "threshold": 0.08540358443148233,
+      "confusionMatrix": [
+        [
+          4299,
+          1251
+        ],
+        [
+          150,
+          263
+        ]
+      ]
+    },
+    "precision": {
+      "accuracy": 0.9238638269327519,
+      "balancedAccuracy": 0.5669018170713086,
+      "precision": 0.3772455089820359,
+      "recall": 0.15254237288135594,
+      "f1": 0.21724137931034482,
+      "f2": 0.17317207256734468,
+      "falsePositiveRate": 0.018738738738738738,
+      "falseNegativeRate": 0.847457627118644,
+      "rocAuc": 0.7709192243090548,
+      "prAuc": 0.24443463079167735,
+      "brierScore": 0.058718965892848446,
+      "brierSkill": 0.089311151747413,
+      "logLoss": 0.21775154411265488,
+      "prevalence": 0.06926043937615295,
+      "meanPrediction": 0.06704853806441281,
+      "threshold": 0.2473721948970471,
+      "confusionMatrix": [
+        [
+          5446,
+          104
+        ],
+        [
+          350,
+          63
+        ]
+      ]
+    }
+  },
+  "counts": {
+    "train": {
+      "rows": 18090,
+      "positives": 1185
+    },
+    "calibration": {
+      "rows": 3050,
+      "positives": 199
+    },
+    "validation": {
+      "rows": 5963,
+      "positives": 413
+    },
+    "test": {
+      "rows": 8031,
+      "positives": 505
+    }
+  },
+  "example": {
+    "physics": 0.04764252829221871
+  },
+  "trainingMetrics": {
+    "accuracy": 0.8784964068546158,
+    "balancedAccuracy": 0.5834316114998559,
+    "precision": 0.1816467630421119,
+    "recall": 0.2438818565400844,
+    "f1": 0.20821325648414984,
+    "f2": 0.22824198388880113,
+    "falsePositiveRate": 0.07701863354037267,
+    "falseNegativeRate": 0.7561181434599156,
+    "rocAuc": 0.7215107007763664,
+    "prAuc": 0.15390185186851796,
+    "brierScore": 0.05858630621728892,
+    "brierSkill": 0.042938765744737095,
+    "logLoss": 0.2219357625653696,
+    "prevalence": 0.06550580431177445,
+    "meanPrediction": 0.06408111384013727,
+    "threshold": 0.14480253375066587,
+    "confusionMatrix": [
+      [
+        15603,
+        1302
+      ],
+      [
+        896,
+        289
+      ]
+    ]
+  },
+  "testMetrics": {
+    "modelId": "b34211421fcf4a81a3163c80d15d456e",
+    "datasetSource": "Synthetic TypeScript spread simulation (unvalidated)",
+    "validationMethod": "unseen_scenarios",
+    "classification": {
+      "accuracy": 0.885194869879218,
+      "balancedAccuracy": 0.5988378242554524,
+      "precision": 0.19826338639652677,
+      "recall": 0.2712871287128713,
+      "f1": 0.22909698996655517,
+      "f2": 0.25267428992991514,
+      "falsePositiveRate": 0.07361148020196652,
+      "falseNegativeRate": 0.7287128712871287,
+      "rocAuc": 0.7339106937534041,
+      "prAuc": 0.17726943096107714,
+      "brierScore": 0.05580366656042674,
+      "brierSkill": 0.053118493864331096,
+      "logLoss": 0.2123857114492053,
+      "prevalence": 0.06288133482754327,
+      "meanPrediction": 0.06308962039927483,
+      "threshold": 0.14480253375066587,
+      "confusionMatrix": [
+        [
+          6972,
+          554
+        ],
+        [
+          368,
+          137
+        ]
+      ]
+    },
+    "confusionMatrix": [
+      [
+        6972,
+        554
+      ],
+      [
+        368,
+        137
+      ]
+    ],
+    "calibrationCurve": [
+      {
+        "bin": 0,
+        "count": 6473,
+        "predicted": 0.04134753665876982,
+        "observed": 0.041866213502240075
+      },
+      {
+        "bin": 1,
+        "count": 1309,
+        "predicted": 0.13601824603646562,
+        "observed": 0.12757830404889228
+      },
+      {
+        "bin": 2,
+        "count": 228,
+        "predicted": 0.23510470704945358,
+        "observed": 0.25
+      },
+      {
+        "bin": 3,
+        "count": 16,
+        "predicted": 0.32415630072256485,
+        "observed": 0.375
+      },
+      {
+        "bin": 4,
+        "count": 5,
+        "predicted": 0.43837571075784654,
+        "observed": 0.8
+      }
+    ],
+    "featureImportance": null,
+    "latencyMs": 1.3995771505640892e-05,
+    "trainingDurationSec": null,
+    "spatialTemporal": {
+      "arrivalTimeErrorMin": null,
+      "burnedAreaErrorHa": null,
+      "iou": null,
+      "spatialOverlapPct": null
+    },
+    "unavailable": "Single-step exposures have no forecast perimeter, arrival time or burned area. Native importance unavailable for physics and histogram models.",
+    "perScenario": {
+      "1559072284": {
+        "accuracy": 0.8652575957727873,
+        "balancedAccuracy": 0.611909476661952,
+        "precision": 0.19047619047619047,
+        "recall": 0.32,
+        "f1": 0.23880597014925373,
+        "f2": 0.28169014084507044,
+        "falsePositiveRate": 0.09618104667609619,
+        "falseNegativeRate": 0.68,
+        "rocAuc": 0.736973125884017,
+        "prAuc": 0.2018817599933054,
+        "brierScore": 0.05866040088820908,
+        "brierSkill": 0.049077154965622705,
+        "logLoss": 0.2196444948222002,
+        "prevalence": 0.06605019815059446,
+        "meanPrediction": 0.07195604603528774,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            639,
+            68
+          ],
+          [
+            34,
+            16
+          ]
+        ]
+      },
+      "1695438435": {
+        "accuracy": 0.9333333333333333,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.6964285714285714,
+        "prAuc": 0.14646464646464646,
+        "brierScore": 0.06372174329580745,
+        "brierSkill": -0.02407726648317876,
+        "logLoss": 0.24455642120184354,
+        "prevalence": 0.06666666666666667,
+        "meanPrediction": 0.031920342047638356,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            28,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "1130064103": {
+        "accuracy": 0.9139784946236559,
+        "balancedAccuracy": 0.7517520215633423,
+        "precision": 0.3076923076923077,
+        "recall": 0.5714285714285714,
+        "f1": 0.4,
+        "f2": 0.4878048780487805,
+        "falsePositiveRate": 0.06792452830188679,
+        "falseNegativeRate": 0.42857142857142855,
+        "rocAuc": 0.8867924528301887,
+        "prAuc": 0.3312859315270748,
+        "brierScore": 0.04135687383033759,
+        "brierSkill": 0.13653053733941356,
+        "logLoss": 0.15251728288781863,
+        "prevalence": 0.05017921146953405,
+        "meanPrediction": 0.057473100474306454,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            247,
+            18
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      },
+      "1678408448": {
+        "accuracy": 0.8716094032549728,
+        "balancedAccuracy": 0.585135135135135,
+        "precision": 0.16666666666666666,
+        "recall": 0.2571428571428571,
+        "f1": 0.20224719101123595,
+        "f2": 0.23195876288659795,
+        "falsePositiveRate": 0.08687258687258688,
+        "falseNegativeRate": 0.7428571428571429,
+        "rocAuc": 0.7167677881963597,
+        "prAuc": 0.15536226530438085,
+        "brierScore": 0.056868742350443376,
+        "brierSkill": 0.040841998076244224,
+        "logLoss": 0.22111048733870634,
+        "prevalence": 0.06329113924050633,
+        "meanPrediction": 0.06525320077491573,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            473,
+            45
+          ],
+          [
+            26,
+            9
+          ]
+        ]
+      },
+      "1990113042": {
+        "accuracy": 0.9452554744525548,
+        "balancedAccuracy": 0.6496855345911949,
+        "precision": 0.25,
+        "recall": 0.3333333333333333,
+        "f1": 0.2857142857142857,
+        "f2": 0.3125,
+        "falsePositiveRate": 0.033962264150943396,
+        "falseNegativeRate": 0.6666666666666666,
+        "rocAuc": 0.8262054507337526,
+        "prAuc": 0.18357252775183838,
+        "brierScore": 0.03006661319649378,
+        "brierSkill": 0.08429602593764518,
+        "logLoss": 0.12496649935284806,
+        "prevalence": 0.032846715328467155,
+        "meanPrediction": 0.05018693991647301,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            256,
+            9
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      "1311300814": {
+        "accuracy": 0.9570405727923628,
+        "balancedAccuracy": 0.6246699669966996,
+        "precision": 0.36363636363636365,
+        "recall": 0.26666666666666666,
+        "f1": 0.3076923076923077,
+        "f2": 0.28169014084507044,
+        "falsePositiveRate": 0.017326732673267328,
+        "falseNegativeRate": 0.7333333333333333,
+        "rocAuc": 0.8038778877887789,
+        "prAuc": 0.2852112040244485,
+        "brierScore": 0.032148620042004604,
+        "brierSkill": 0.09185664036761154,
+        "logLoss": 0.13411650669819625,
+        "prevalence": 0.03579952267303103,
+        "meanPrediction": 0.04928756260695332,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            397,
+            7
+          ],
+          [
+            11,
+            4
+          ]
+        ]
+      },
+      "1697433472": {
+        "accuracy": 0.8917089678510999,
+        "balancedAccuracy": 0.5250139353400223,
+        "precision": 0.12121212121212122,
+        "recall": 0.10256410256410256,
+        "f1": 0.1111111111111111,
+        "f2": 0.10582010582010581,
+        "falsePositiveRate": 0.05253623188405797,
+        "falseNegativeRate": 0.8974358974358975,
+        "rocAuc": 0.6605118914901523,
+        "prAuc": 0.11464685882797365,
+        "brierScore": 0.06063970343796257,
+        "brierSkill": 0.016154972931752942,
+        "logLoss": 0.23476836034305176,
+        "prevalence": 0.06598984771573604,
+        "meanPrediction": 0.06123330293131,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            523,
+            29
+          ],
+          [
+            35,
+            4
+          ]
+        ]
+      },
+      "1760750219": {
+        "accuracy": 0.9565217391304348,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.6621093750000001,
+        "prAuc": 0.07600708939615525,
+        "brierScore": 0.041130861728066674,
+        "brierSkill": 0.022395600074593847,
+        "logLoss": 0.17012203554450256,
+        "prevalence": 0.043478260869565216,
+        "meanPrediction": 0.038535213618333036,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            352,
+            0
+          ],
+          [
+            16,
+            0
+          ]
+        ]
+      },
+      "1115448784": {
+        "accuracy": 0.8913443830570903,
+        "balancedAccuracy": 0.5561867266591676,
+        "precision": 0.16666666666666666,
+        "recall": 0.17142857142857143,
+        "f1": 0.16901408450704225,
+        "f2": 0.17045454545454544,
+        "falsePositiveRate": 0.05905511811023622,
+        "falseNegativeRate": 0.8285714285714286,
+        "rocAuc": 0.7298087739032622,
+        "prAuc": 0.1417729399035617,
+        "brierScore": 0.05822834454429457,
+        "brierSkill": 0.03440630920199306,
+        "logLoss": 0.2198179041954039,
+        "prevalence": 0.06445672191528545,
+        "meanPrediction": 0.059934922938060874,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            478,
+            30
+          ],
+          [
+            29,
+            6
+          ]
+        ]
+      },
+      "1249290559": {
+        "accuracy": 0.8990825688073395,
+        "balancedAccuracy": 0.5723127035830619,
+        "precision": 0.19047619047619047,
+        "recall": 0.2,
+        "f1": 0.1951219512195122,
+        "f2": 0.19801980198019803,
+        "falsePositiveRate": 0.05537459283387622,
+        "falseNegativeRate": 0.8,
+        "rocAuc": 0.7944625407166124,
+        "prAuc": 0.17709998771264965,
+        "brierScore": 0.05431373548022744,
+        "brierSkill": 0.05442903861491477,
+        "logLoss": 0.20149251755291475,
+        "prevalence": 0.06116207951070336,
+        "meanPrediction": 0.04734095437242604,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            290,
+            17
+          ],
+          [
+            16,
+            4
+          ]
+        ]
+      },
+      "1687994415": {
+        "accuracy": 0.9574468085106383,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.5361111111111111,
+        "prAuc": 0.06875346875346876,
+        "brierScore": 0.0411061449373816,
+        "brierSkill": 0.0039519720290824845,
+        "logLoss": 0.1821368782376253,
+        "prevalence": 0.0425531914893617,
+        "meanPrediction": 0.030917087155512658,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            90,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "1167156338": {
+        "accuracy": 0.7962085308056872,
+        "balancedAccuracy": 0.6588084795321637,
+        "precision": 0.21875,
+        "recall": 0.49122807017543857,
+        "f1": 0.3027027027027027,
+        "f2": 0.39325842696629215,
+        "falsePositiveRate": 0.1736111111111111,
+        "falseNegativeRate": 0.5087719298245614,
+        "rocAuc": 0.7270041423001949,
+        "prAuc": 0.3069136005478412,
+        "brierScore": 0.07448403595162584,
+        "brierSkill": 0.0976132991105505,
+        "logLoss": 0.2719264339751454,
+        "prevalence": 0.09004739336492891,
+        "meanPrediction": 0.09257804224852342,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            476,
+            100
+          ],
+          [
+            29,
+            28
+          ]
+        ]
+      },
+      "2037214409": {
+        "accuracy": 0.872946330777656,
+        "balancedAccuracy": 0.5690893777249306,
+        "precision": 0.20270270270270271,
+        "recall": 0.20833333333333334,
+        "f1": 0.2054794520547945,
+        "f2": 0.20718232044198895,
+        "falsePositiveRate": 0.07015457788347206,
+        "falseNegativeRate": 0.7916666666666666,
+        "rocAuc": 0.7029082441537853,
+        "prAuc": 0.19125939664489555,
+        "brierScore": 0.0695581195974647,
+        "brierSkill": 0.04479656916656127,
+        "logLoss": 0.25681203825004395,
+        "prevalence": 0.07886089813800658,
+        "meanPrediction": 0.06732391088467557,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            782,
+            59
+          ],
+          [
+            57,
+            15
+          ]
+        ]
+      },
+      "1362885319": {
+        "accuracy": 0.8826666666666667,
+        "balancedAccuracy": 0.5133802816901408,
+        "precision": 0.07142857142857142,
+        "recall": 0.1,
+        "f1": 0.08333333333333333,
+        "f2": 0.09259259259259259,
+        "falsePositiveRate": 0.07323943661971831,
+        "falseNegativeRate": 0.9,
+        "rocAuc": 0.7650704225352113,
+        "prAuc": 0.15193229485309717,
+        "brierScore": 0.0487910860746309,
+        "brierSkill": 0.0364549588607016,
+        "logLoss": 0.18590791851284036,
+        "prevalence": 0.05333333333333334,
+        "meanPrediction": 0.05203869469902029,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            329,
+            26
+          ],
+          [
+            18,
+            2
+          ]
+        ]
+      },
+      "1758069758": {
+        "accuracy": 0.8656126482213439,
+        "balancedAccuracy": 0.5757575757575757,
+        "precision": 0.1568627450980392,
+        "recall": 0.24242424242424243,
+        "f1": 0.19047619047619047,
+        "f2": 0.2185792349726776,
+        "falsePositiveRate": 0.09090909090909091,
+        "falseNegativeRate": 0.7575757575757576,
+        "rocAuc": 0.7501441476071498,
+        "prAuc": 0.2020901919146969,
+        "brierScore": 0.05815948412913957,
+        "brierSkill": 0.04600542246838746,
+        "logLoss": 0.21557603040508175,
+        "prevalence": 0.06521739130434782,
+        "meanPrediction": 0.06261916496146265,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            430,
+            43
+          ],
+          [
+            25,
+            8
+          ]
+        ]
+      },
+      "1158861835": {
+        "accuracy": 0.9411764705882353,
+        "balancedAccuracy": 0.48484848484848486,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.030303030303030304,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.5757575757575757,
+        "prAuc": 0.06666666666666667,
+        "brierScore": 0.029952967630987197,
+        "brierSkill": -0.003466562560646702,
+        "logLoss": 0.13496970668591407,
+        "prevalence": 0.029411764705882353,
+        "meanPrediction": 0.037016130761203254,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            32,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "1523240203": {
+        "accuracy": 0.9910714285714286,
+        "balancedAccuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "falsePositiveRate": 0.0,
+        "falseNegativeRate": 1.0,
+        "rocAuc": 0.9819819819819819,
+        "prAuc": 0.3333333333333333,
+        "brierScore": 0.008827015804312726,
+        "brierSkill": 0.26745755698948737,
+        "logLoss": 0.050178596831416906,
+        "prevalence": 0.008928571428571428,
+        "meanPrediction": 0.027451561803652817,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            111,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "1631619144": {
+        "accuracy": 0.863036303630363,
+        "balancedAccuracy": 0.6500891265597148,
+        "precision": 0.24324324324324326,
+        "recall": 0.4,
+        "f1": 0.3025210084033613,
+        "f2": 0.3543307086614173,
+        "falsePositiveRate": 0.09982174688057041,
+        "falseNegativeRate": 0.6,
+        "rocAuc": 0.7126559714795009,
+        "prAuc": 0.22991181142060418,
+        "brierScore": 0.06434410049100982,
+        "brierSkill": 0.06503575296980768,
+        "logLoss": 0.24110520922434414,
+        "prevalence": 0.07425742574257425,
+        "meanPrediction": 0.07545759225069736,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            505,
+            56
+          ],
+          [
+            27,
+            18
+          ]
+        ]
+      },
+      "1209052536": {
+        "accuracy": 0.8854489164086687,
+        "balancedAccuracy": 0.6064333017975402,
+        "precision": 0.21428571428571427,
+        "recall": 0.2857142857142857,
+        "f1": 0.24489795918367346,
+        "f2": 0.26785714285714285,
+        "falsePositiveRate": 0.0728476821192053,
+        "falseNegativeRate": 0.7142857142857143,
+        "rocAuc": 0.7123935666982024,
+        "prAuc": 0.16463574945763682,
+        "brierScore": 0.05836220115764579,
+        "brierSkill": 0.0399170603557677,
+        "logLoss": 0.22245891899635362,
+        "prevalence": 0.06501547987616099,
+        "meanPrediction": 0.06657952034383313,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            280,
+            22
+          ],
+          [
+            15,
+            6
+          ]
+        ]
+      },
+      "1247277142": {
+        "accuracy": 0.8843537414965986,
+        "balancedAccuracy": 0.6443345323741008,
+        "precision": 0.2,
+        "recall": 0.375,
+        "f1": 0.2608695652173913,
+        "f2": 0.3191489361702128,
+        "falsePositiveRate": 0.08633093525179857,
+        "falseNegativeRate": 0.625,
+        "rocAuc": 0.6607464028776978,
+        "prAuc": 0.17518943697589565,
+        "brierScore": 0.04999498450330488,
+        "brierSkill": 0.030783675875403205,
+        "logLoss": 0.20240897316140555,
+        "prevalence": 0.05442176870748299,
+        "meanPrediction": 0.07002186465272249,
+        "threshold": 0.14480253375066587,
+        "confusionMatrix": [
+          [
+            254,
+            24
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      }
+    },
+    "macroBrier": 0.05003578895356751,
+    "macroBrier95": [
+      0.04312682436963028,
+      0.05625928990693138
+    ]
+  },
+  "experimentSec": 28.4343706999789
+}

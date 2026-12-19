@@ -1,43 +1,44 @@
-# Ten-minute propagation experiment
+# Propagation research protocol
 
-~~~powershell
-.\.venv\Scripts\python.exe -m backend.ml.train
-.\.venv\Scripts\python.exe -m pytest backend/tests -v
-npm.cmd --prefix frontend test
-.\.venv\Scripts\python.exe -m uvicorn backend.agni_api:app --host 127.0.0.1 --port 8000
-~~~
+## Audit of the first experiment
 
-The CLI runs the grid experiment. NumPy samples 15 distinct simulation seeds from master seed 42. Node loads the existing TypeScript engine with esbuild. Each run has its own terrain, static weather, three burnable starting sites and up to 12 no-intervention steps. Temperature ranges from 25 to 41 C, humidity 12 to 50 percent, wind 5 to 54 km/h and base moisture 0.09 to 0.32. Training generates fresh runs in memory independently of the CSV demonstration presets.
+The first experiment used three starting fires per seed, constant weather, no intervention and the TypeScript engine's stochastic ten-minute outcomes. It retained all exposed unburned destinations and sampled no remote negatives. Training contained 242 positives in 3,885 exposures. Train, validation and test seeds were separate. The optional bootstrap duplicated positives only during fitting. The major probability problem was balancing rare positives without correcting the fitted probabilities. Selection used validation Brier but the decision cutoff stayed at 0.5. The first test is now development evidence.
 
-Each row is a currently unburned cell with fuel and at least one burning eight-neighbor. The label is whether it burns next step under the engine's seeded stochastic spread draws. Neither imposed ignitions nor heuristic risk scores are targets. Current intensity and eligibility come from each frame. Terrain and unburned fuel characteristics stay fixed in these runs.
+The original Python extractor relied on static initial cells plus current fire intensity and weather. That approximation did not model changing suppression. The old prediction endpoint relied on callers supplying correctly engineered features. Legacy jobs and the original model remain available for reproduction and exact input predictions. Live exposure batches require the shared version 2 pipeline.
 
-## Predictors
+## New experimental unit
 
-* slope and aspect are terrain degrees. uphill is the maximum destination minus source elevation divided by edge distance.
-* windEast and windSouth are speed times negative sine and cosine respectively of the FROM angle in radians, with south positive. windAlignment is the largest dot product of unit flow and source-to-target directions.
-* temperature and humidity use Celsius and percent. moisture is fuel moisture fraction, dryness its complement and fuel the remaining load times dryness.
-* density is local vegetation fraction and neighborDensity averages surrounding cells excluding the destination.
-* activeCount counts burning neighbors, intensity sums their current intensities and distance is nearest burning center distance in metres.
+An observation is one unburned fueled destination next to at least one of eight currently burning neighbors. Each destination appears once per interval even with multiple sources. Exhausted, suppressed, already burning and distant cells are excluded. The target is the destination entering burning state ten minutes later through ordinary propagation. All positive and negative exposures are retained. Imposed ignitions only initialize the runs. No initial ignition classifier exists.
+
+Both browser and Node import frontend/src/simulation/exposures.ts. It uses the same cloned deterministic preparation as advanceSimulationStep. This handles known scheduled weather, dispatch and agent operations before computing exposure. Unannounced changes require a refresh. Scheduled new ignitions or sensor loss pause the overlay for the crossing interval. Outcomes are collected in backend/export.cjs only after feature extraction. Neither hashes, seeds, coordinates, labels, future draws, future fire masks, heuristic risk nor predicted arrival times are predictors.
+
+Whole simulated worlds share one partition each. Independent terrain seeds reduce spatial leakage but common generator templates remain a source of dependence. Repeated cell observations within a run stay together. New seeds are sampled without replacement from [2^30,2^31), outside the old range. For multiples of ten the split is 50% training, 10% calibration, 20% validation, 20% test. Separate master seeds 202642 and 202643 yielded disjoint sets. Neither test set enters calibration, model fitting, threshold choice or blending.
+
+## Features
+
+- elevation in metres, slope and downslope compass aspect in degrees. uphill is maximum destination minus source elevation divided by separation.
+- windSpeed is km/h. windEast and windSouth multiply speed by negative sine and positive cosine of meteorological FROM bearing. windAlignment is maximum directional cosine toward the destination. downwind sums positive cosine times source intensity.
+- temperature in Celsius, humidity in percent, moisture as fraction, dryness as complement, fuel as remaining load times dryness, density as local vegetation fraction.
+- neighborDensity averages adjacent densities. connectivity is the fraction of neighbors with remaining fuel. moistureGradient subtracts adjacent mean moisture from local moisture.
+- activeCount counts surviving adjacent sources after deterministic suppression. intensity sums their current intensities. newFront counts those ignited at the current clock time. distance is minimum center separation in metres. With no surviving source, distance, alignment and uphill use zero alongside activeCount zero. suppression is destination damping strength.
+- physics comes from the engine edge rule and is excluded from learned inputs. See AGNI_FUSION.md.
 
 ## Selection
 
-The default split holds out floor(N/5) seeds each for validation and test. Group K-fold instead combines the first two partitions for development, fits fold-local transformations and refits on development. Test seeds remain separate. Optional positive bootstrap resampling to parity occurs only inside fit. Balanced weighting uses inverse class frequency or the negative/positive ratio in XGBoost.
+The CLI compares all four statistical families, unweighted and balanced, with two parameter settings each. Grid searches regularization 1 and 0.25 for standardized logistic regression or depth 5 and 3 for trees. Defaults use 60 estimators, learning rate 0.08, XGBoost subsample 0.9 and L2 penalty 1. Random mode substitutes a seeded alternative. HistGradientBoosting disables internal early stopping. Native thread pools are limited to two during fitting. Optional bootstrap resamples only training positives to parity. No bootstrap was used for the reports.
 
-Compare standardized logistic regression, random forest and CPU XGBoost by lowest mean validation Brier score. Grid adds a second regularization or tree depth. Random search samples one alternative per family. Holdout mode refits the winner on training alone. The registry stores candidate validation results and the selected model's in-sample and test metrics. Only the winner receives a test evaluation. Logistic importance is absolute standardized coefficient magnitude, tree importance uses the estimator's native values.
+A logistic sigmoid is fitted on clipped logits of calibration predictions. Isotonic regression requires at least 1,000 calibration exposures and 50 of each class. Raw scores compete equally. Minimum validation Brier chooses the ML branch. The all-family search then compares that branch, physics and the validation-fitted blend. Constant training prevalence is a reference. A user-requested single family restricts selection. The winner stays fitted on the original training partition.
 
-## HTTP interface
+Thresholds maximize validation F1, F2 or F0.5 (precision-oriented), preferring higher thresholds on ties. API thresholdPolicy selects f1, f2 or precision. Validation candidate classification uses 0.5 for comparison. The test uses the selected policy. PR-AUC uses average precision. Brier skill is one minus mean squared probability error divided by the error of training prevalence on the same split. Reliability bins are equal width 0.1 and empty bins are omitted. Undefined metrics return null. Scenario uncertainty is a percentile interval for equal-scenario mean Brier from 2,000 seeded bootstrap resamples of whole test scenarios.
 
-Open http://127.0.0.1:8000/docs for request types and constraints. All routes below use /api. Errors include code, message and UTC timestamp.
+## Reproduction
 
-* GET health lists capabilities. POST data/synthetic/generate accepts {"seed":42}. GET data/quality takes datasetId as query parameter. POST data/preprocess accepts {"datasetId":"synthetic-42"}. All return DatasetQuality plus before, after and table counts.
-* POST ml/train accepts {} or TrainingConfiguration with datasetId synthetic, targetVariable propagation, modelType all or a supported family, group_holdout or group_kfold, optional scenarios, steps and augment. Empty selectedFeatures means all. POST data/augment submits the same job with training bootstrap enabled. Unsupported targets, splits and sources return 422.
-* GET ml/training/{jobId} and POST ml/training/{jobId}/cancel return TrainingJob. Progress counts finished scenario exports, candidate fits and final evaluation/save. Cancellation takes effect between work units before saving. Completed jobs add modelId.
-* GET ml/models returns ModelRegistry including features, example input, groups, counts and candidates. POST ml/models/activate and POST ml/evaluate take {"modelId":"ID"} and return registry and saved test ModelEvaluation respectively. GET ml/compare lists saved test evaluations. GET ml/feature-importance takes optional modelId and returns feature/importance pairs.
-* POST ml/predict accepts optional modelId (defaults to active) and rows, an array of exact feature dictionaries. Response includes modelId, datasetSource and probabilities in input order. Use only eligible rows with the documented units.
+Run from the repository root with the existing Python environment and Node dependencies. Each command saves a new experiment ID. Replaying the reports is replication, not a new independent test.
 
 ~~~powershell
-$api = 'http://127.0.0.1:8000/api/ml'
-$m = (Invoke-RestMethod "$api/models").models[0]
-$body = @{modelId=$m.id; rows=@($m.example)} | ConvertTo-Json -Depth 5
-Invoke-RestMethod "$api/predict" -Method Post -ContentType application/json -Body $body
+.\.venv\Scripts\python.exe -m backend.ml.train
+.\.venv\Scripts\python.exe -c "from backend.ml.train import Config,train; print(train(Config(scenarios=100,randomSeed=202643,searchStrategy='grid'))['id'])"
+.\.venv\Scripts\python.exe -c "from backend.ml.train import Config,train; print(train(Config(experiment='legacy',scenarios=15,randomSeed=42,searchStrategy='grid'))['id'])"
 ~~~
+
+The pipeline uses NumPy, pandas, scikit-learn, XGBoost, joblib and threadpoolctl. The browser and Node share TypeScript simulator code. See backend/requirements.txt, frontend/package-lock.json and DEMO_GUIDE.md.

@@ -3,3 +3,5 @@
 OpenAI Codex assisted with repository inspection, Python and Node implementation, test execution, experiment analysis and documentation. Existing frontend simulation code generated synthetic outcomes. No historical incidents or official measurements were supplied. Metrics came from local execution. Human review and independent scientific validation remain necessary.
 
 The pipeline uses Node.js, esbuild, Python, NumPy, pandas, SciPy, scikit-learn, XGBoost, joblib, FastAPI, Pydantic, Uvicorn, pytest and the Starlette/httpx test client. See backend/requirements.txt and the frontend lockfile for dependency versions.
+
+For Part 2, OpenAI Codex assisted with the audit, grouped experiments, calibration, blend estimator, FastAPI integration, React controls, browser worker, regression tests and headless Edge checks. Reported probabilities, scores and timings come from local executions. No cloud inference or external incident data were used. The physics baseline uses the existing simulator's own transition rule. Its agreement with that simulator is not independent scientific evidence about wildfires.

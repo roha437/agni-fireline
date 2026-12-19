@@ -1,4 +1,6 @@
 import json
+import re
+from functools import lru_cache
 from uuid import uuid4
 import joblib
 from ..data.schemas import ROOT
@@ -30,10 +32,12 @@ def registry():
 
 
 def lookup(key=None):
-    data = registry()
-    for model in data["models"]:
-        if model["id"] == (key or data["activeModelId"]):
-            return model
+    if key is None and (RUNS/"active").exists():
+        key = json.loads((RUNS/"active").read_text())
+    if key and re.fullmatch("[a-f0-9]{32}",key):
+        path = RUNS/f"{key}.json"
+        if path.is_file():
+            return json.loads(path.read_text())
     raise ValueError("Unknown model or no active model")
 
 
@@ -43,4 +47,9 @@ def activate(key):
 
 
 def load(key):
-    return joblib.load(RUNS / (lookup(key)["id"] + ".joblib"))
+    return cached(RUNS / (lookup(key)["id"] + ".joblib"))
+
+
+@lru_cache(maxsize=3)
+def cached(path):
+    return joblib.load(path)

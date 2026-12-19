@@ -6,7 +6,7 @@ from uuid import uuid4
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
@@ -31,7 +31,7 @@ class Params(Settings):
 
 
 class Config(Settings):
-    modelType: Literal["all","random_forest","logistic_regression","xgboost"] = "all"
+    modelType: Literal["all","random_forest","logistic_regression","xgboost","hist_gradient","agni_fusion","physics"] = "all"
     datasetId: Literal["synthetic"] = "synthetic"
     targetVariable: Literal["propagation"] = "propagation"
     selectedFeatures: list[str] = []
@@ -41,7 +41,10 @@ class Config(Settings):
     classWeights: Literal["balanced","none"] = "balanced"
     searchStrategy: Literal["none","grid","random"] = "none"
     hyperparameters: Params = Params()
-    scenarios: int = Field(15, ge=5, le=60)
+    scenarios: int = Field(50, ge=5, le=200)
+    experiment: Literal["auto","legacy","calibrated"] = "auto"
+    compareWeights: bool = True
+    thresholdPolicy: Literal["f1","f2","precision"] = "f1"
     steps: int = Field(12, ge=2, le=36)
     augment: bool = False
 
@@ -82,6 +85,10 @@ def fit(cfg, name, p, x, y):
                               class_weight=weight, max_iter=500, random_state=cfg.randomSeed))
     elif name == "random_forest":
         model = RandomForestClassifier(**tree, class_weight=weight)
+    elif name == "hist_gradient":
+        model = HistGradientBoostingClassifier(max_iter=p["nEstimators"], max_depth=p["maxDepth"],
+                  learning_rate=p["learningRate"], l2_regularization=p["regularization"],
+                  early_stopping=False, class_weight=weight, random_state=cfg.randomSeed)
     else:
         model = XGBClassifier(**tree, learning_rate=p["learningRate"], reg_lambda=p["regularization"],
                               subsample=p["subsample"], scale_pos_weight=float((y==0).sum()/y.sum()) if weight else 1)
@@ -91,6 +98,11 @@ def fit(cfg, name, p, x, y):
 
 
 def train(cfg, progress=lambda *args: None):
+    if cfg.experiment == "calibrated" or (cfg.experiment=="auto" and cfg.scenarios>=10 and cfg.validationMethod=="group_holdout"):
+        from .benchmark import benchmark
+        return benchmark(cfg,progress)
+    if cfg.modelType in ("hist_gradient","agni_fusion","physics"):
+        raise ValueError("Use calibrated group holdout with at least ten scenarios")
     groups = split(cfg)
     options = list(candidates(cfg))
     cv = cfg.validationMethod == "group_kfold"
@@ -145,5 +157,5 @@ def train(cfg, progress=lambda *args: None):
 
 
 if __name__ == "__main__":
-    result = train(Config(searchStrategy="grid"))
+    result = train(Config(searchStrategy="grid",randomSeed=202642))
     print(result["id"],result["counts"],result["testMetrics"])

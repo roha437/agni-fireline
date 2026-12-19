@@ -1,3 +1,4 @@
+import {useForecast,ForecastStatus} from '../components/simulation/ForecastLayer';
 import { WindShift } from '../components/simulation/WindShift';
 import { useMemo, useState } from 'react';
 import {
@@ -118,6 +119,8 @@ export function LiveSimulationPage() {
     };
   }, [simulation, replayStepIndex]);
 
+  const [ml,setMl]=useState(false);
+  const forecast=useForecast(replayStepIndex===null?simulation:null,ml);
   const inspectedCell = selectedCell ? displayState.cells[cellIndex(selectedCell.row, selectedCell.col)] : null;
 
   const handleSave = () => {
@@ -286,13 +289,18 @@ export function LiveSimulationPage() {
         </div>
       </section>
 
+      <section className="gb-panel rounded-xl p-3 flex flex-wrap items-center gap-3 text-xs">
+        <label><input type="checkbox" checked={ml} onChange={e=>setMl(e.target.checked)}/> ML risk / next 10 min</label>
+        {ml && (replayStepIndex!==null?'Live only - exit replay':<ForecastStatus value={forecast} index={selectedCell?cellIndex(selectedCell.row,selectedCell.col):undefined}/>)}
+      </section>
       {/* Main Split: 64×64 Canvas + Environment / Scenario Event Editor */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         <div className="xl:col-span-8 h-[540px] lg:h-[610px]">
           <FireMapCanvas
             state={displayState}
             baseLayer={mapBaseLayer}
-            overlays={mapOverlays}
+            probabilityHeatmap={forecast?.result?.heat}
+            overlays={ml?{...mapOverlays,risk:false,predicted_spread:false,arrival_time:false}:mapOverlays}
             showGrid={settings.showGridByDefault}
             selectedCell={selectedCell}
             highlightedAgentId={highlightedAgentId}
@@ -306,7 +314,13 @@ export function LiveSimulationPage() {
               }
             }}
             onBaseLayerChange={setMapBaseLayer}
-            onToggleOverlay={toggleMapOverlay}
+            onToggleOverlay={key=>{
+              if(ml && ['risk','predicted_spread','arrival_time'].includes(key)){
+                setMl(false);
+                if(mapOverlays[key]) return;
+              }
+              toggleMapOverlay(key);
+            }}
             testId="live-sim-map"
           />
         </div>
@@ -551,6 +565,7 @@ export function LiveSimulationPage() {
 
       <CellInspectorDrawer
         cell={inspectedCell}
+        propagation={ml && selectedCell ? forecast?.result?.heat[cellIndex(selectedCell.row,selectedCell.col)] ?? null : undefined}
         tempUnit={settings.tempUnit}
         windUnit={settings.windUnit}
         onClose={() => setSelectedCell(null)}

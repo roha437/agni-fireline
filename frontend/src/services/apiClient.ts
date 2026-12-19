@@ -24,7 +24,7 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const { timeoutMs = 8000, signal: externalSignal, headers, ...rest } = options;
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs);
 
   const onExternalAbort = () => controller.abort();
   if (externalSignal) {
@@ -74,7 +74,7 @@ export async function apiRequest<T>(
       timestamp: new Date().toISOString(),
     });
   } finally {
-    window.clearTimeout(timer);
+    globalThis.clearTimeout(timer);
     if (externalSignal) {
       externalSignal.removeEventListener('abort', onExternalAbort);
     }

@@ -126,3 +126,7 @@ Frontend supports HTTP polling fallback if WebSocket is unavailable.
 ## 5. Strict No-Silent-Fallback Policy
 
 When `VITE_DEMO_MODE=false` (Python Backend Mode), connection failures or HTTP errors surface explicitly in the top error banner and Settings diagnostics. The frontend never silently switches to the local synthetic demonstration engine.
+
+## Implemented local propagation extension (v0.3)
+
+Keep React in demo mode for simulation. The AI Research Lab connects independently using settings.backendUrl. GET /api/health advertises trainingAvailable, dataAvailable, simulationAvailable and initialIgnition. See [integration details](../docs/FRONTEND_BACKEND_INTEGRATION.md) for body fields, registry extensions and live worker behavior. Simulation routes above remain proposals.

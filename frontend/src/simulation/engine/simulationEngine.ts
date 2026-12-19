@@ -404,7 +404,7 @@ export function cloneSimulationState(state: SimulationState): SimulationState {
  * Computes ignition spread probability from a burning cell to a neighboring cell.
  * Uses wind alignment (FROM -> TOWARDS), slope elevation differential, vegetation moisture, and fuel load.
  */
-function spreadProbabilityBetween(
+export function spreadProbabilityBetween(
   src: GridCell,
   dst: GridCell,
   dr: number,
@@ -735,6 +735,12 @@ function applyScheduledEvent(
  * within the same step due to array iteration order.
  */
 export function advanceSimulationStep(prevState: SimulationState): SimulationState {
+  const {state,newEvents} = prepareSpread(prevState);
+  return finishStep(state, prevState, newEvents);
+}
+
+// Deterministic operations before the first spread draw. Always runs on a clone.
+export function prepareSpread(prevState: SimulationState) {
   const state = cloneSimulationState(prevState);
   state.step += 1;
   state.elapsedMin += STEP_MINUTES; // Exactly 10 virtual minutes
@@ -750,7 +756,8 @@ export function advanceSimulationStep(prevState: SimulationState): SimulationSta
   }
 
   planDispatch(state, newEvents);
-  return finishStep(state, prevState, newEvents);
+  advanceAgents(state, newEvents);
+  return {state,newEvents};
 }
 
 export function planDispatch(state: SimulationState, newEvents: SimulationEvent[]) {
@@ -786,7 +793,7 @@ export function planDispatch(state: SimulationState, newEvents: SimulationEvent[
   }
 
 }
-function finishStep(state: SimulationState, prevState: SimulationState, newEvents: SimulationEvent[]) {
+function advanceAgents(state: SimulationState, newEvents: SimulationEvent[]) {
   // 3. Advance agent cooldowns, movement, refilling, and suppression operations
   for (const ag of state.agents) {
     if (!ag.available || ag.state === 'unavailable') continue;
@@ -953,6 +960,9 @@ function finishStep(state: SimulationState, prevState: SimulationState, newEvent
     }
   }
 
+}
+
+function finishStep(state: SimulationState, prevState: SimulationState, newEvents: SimulationEvent[]) {
   // 4. Synchronous double-buffered wildfire propagation
   // Read strictly from `prevCells`, write into `nextFireState`, `nextIntensity`, `nextFuel`, `nextBurnMin`
   const prevCells = state.cells;

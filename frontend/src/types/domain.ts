@@ -505,11 +505,16 @@ export interface DatasetQuality {
 }
 
 export interface TrainingConfiguration {
-  modelType: 'logistic_regression' | 'random_forest' | 'xgboost' | 'agni_fusion';
+  modelType: 'logistic_regression' | 'random_forest' | 'xgboost' | 'agni_fusion' | 'physics' | 'all' | 'hist_gradient';
+  experiment?: 'auto' | 'legacy' | 'calibrated';
+  scenarios?: number;
+  steps?: number;
+  compareWeights?: boolean;
+  thresholdPolicy?: 'f1' | 'f2' | 'precision';
   datasetId: string;
   targetVariable: string;
   selectedFeatures: string[];
-  validationMethod: 'temporal_split' | 'group_kfold' | 'stratified_kfold';
+  validationMethod: 'group_holdout' | 'temporal_split' | 'group_kfold' | 'stratified_kfold';
   cvFolds: number;
   randomSeed: number;
   classWeights: 'none' | 'balanced';
@@ -525,6 +530,7 @@ export interface TrainingConfiguration {
 
 export interface TrainingJob {
   jobId: string;
+  modelId?: string;
   status: 'queued' | 'running' | 'completed' | 'failed' | 'cancelled';
   progressPct: number;
   elapsedSec: number;

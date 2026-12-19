@@ -5,6 +5,7 @@ import { formatTemperature, formatWindSpeed } from '../../utils/wind';
 
 interface CellInspectorDrawerProps {
   cell: GridCell | null;
+  propagation?: number | null;
   tempUnit: 'C' | 'F';
   windUnit: 'km/h' | 'm/s';
   onClose: () => void;
@@ -23,7 +24,7 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function CellInspectorDrawer({ cell, tempUnit, windUnit, onClose, onIgnite }: CellInspectorDrawerProps) {
+export function CellInspectorDrawer({ cell, propagation, tempUnit, windUnit, onClose, onIgnite }: CellInspectorDrawerProps) {
   if (!cell) return null;
 
   const vegLabel = VEGETATION_META[cell.vegetationType].label;
@@ -58,7 +59,8 @@ export function CellInspectorDrawer({ cell, tempUnit, windUnit, onClose, onIgnit
           <Row label="Fire state" value={cell.fireState.replace('_', ' ')} />
           <Row label="Fire intensity" value={`${(cell.fireIntensity * 100).toFixed(0)}%`} />
           <Row label="Burn duration" value={`${cell.burnDurationMin} min`} />
-          <Row label="Ignition risk" value={`${(cell.ignitionRisk * 100).toFixed(1)}%`} />
+          {propagation!==undefined && <Row label="Model spread (+10 min)" value={propagation===null?'Unavailable':propagation<0?'Ineligible':(100*propagation).toFixed(2)+'%'} />}
+          <Row label="Heuristic ignition risk" value={`${(cell.ignitionRisk * 100).toFixed(1)}%`} />
           <Row
             label="Predicted arrival"
             value={cell.predictedArrivalMin !== null ? `T+${cell.predictedArrivalMin} min` : 'Unavailable'}
