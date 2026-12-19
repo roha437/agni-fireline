@@ -1,3 +1,4 @@
+import {DispatchPanel} from '../components/simulation/DispatchPanel';
 import { useEffect, useMemo, useState } from 'react';
 import {
   Bar,
@@ -35,6 +36,9 @@ export function StrategyComparisonPage() {
   const [ablationResults, setAblationResults] = useState<AblationResult[] | null>(null);
   const [ablationLoading, setAblationLoading] = useState(false);
 
+  const includeMl=layoutMode==='two'&&[pairA,pairB].includes('agni_predictive');
+  const error=useAgniStore(s=>s.lastError);
+  useEffect(()=>{if(includeMl && arena.states.agni_predictive.step!==arena.step)resetArena()},[includeMl,arena,resetArena]);
   // Clean isolated timer for synchronised arena playback
   useEffect(() => {
     if (!arenaRunning) return;
@@ -43,14 +47,14 @@ export function StrategyComparisonPage() {
         useAgniStore.getState().setArenaRunning(false);
         return;
       }
-      useAgniStore.getState().stepArena();
+      useAgniStore.getState().stepArena(includeMl);
     }, 650);
     return () => window.clearInterval(id);
-  }, [arenaRunning]);
+  }, [arenaRunning,includeMl]);
 
   const comparison = useMemo(
-    () => buildStrategyComparison(arena, 'baseline_nearest', 'predictive_optimised'),
-    [arena],
+    () => buildStrategyComparison(arena, layoutMode==='two'?pairA:'baseline_nearest', layoutMode==='two'?pairB:'predictive_optimised'),
+    [arena,layoutMode,pairA,pairB],
   );
 
   const visibleStrategies: StrategyId[] =
@@ -58,37 +62,11 @@ export function StrategyComparisonPage() {
       ? ['no_intervention', 'baseline_nearest', 'predictive_optimised']
       : [pairA, pairB];
 
-  // Merged time-series for side-by-side charts
-  const chartSeries = useMemo(() => {
-    const len = arena.states.no_intervention.history.length;
-    return Array.from({ length: len }, (_, i) => ({
-      time: `T+${arena.states.no_intervention.history[i].elapsedMin}`,
-      noneBurned: arena.states.no_intervention.history[i]?.metrics.burnedAreaHa ?? 0,
-      baseBurned: arena.states.baseline_nearest.history[i]?.metrics.burnedAreaHa ?? 0,
-      optBurned: arena.states.predictive_optimised.history[i]?.metrics.burnedAreaHa ?? 0,
-      noneActive: arena.states.no_intervention.history[i]?.metrics.activeFireCells ?? 0,
-      baseActive: arena.states.baseline_nearest.history[i]?.metrics.activeFireCells ?? 0,
-      optActive: arena.states.predictive_optimised.history[i]?.metrics.activeFireCells ?? 0,
-    }));
-  }, [arena]);
-
-  const resourceBar = [
-    {
-      strategy: 'A · None',
-      resources: arena.states.no_intervention.metrics.resourcesConsumed,
-      distanceKm: arena.states.no_intervention.metrics.totalTravelDistanceKm,
-    },
-    {
-      strategy: 'B · Nearest',
-      resources: arena.states.baseline_nearest.metrics.resourcesConsumed,
-      distanceKm: arena.states.baseline_nearest.metrics.totalTravelDistanceKm,
-    },
-    {
-      strategy: 'C · Optimised',
-      resources: arena.states.predictive_optimised.metrics.resourcesConsumed,
-      distanceKm: arena.states.predictive_optimised.metrics.totalTravelDistanceKm,
-    },
-  ];
+  const chartSeries=arena.states.no_intervention.history.map((h,i)=>({
+    time:'T+'+h.elapsedMin,...Object.fromEntries(visibleStrategies.map(k=>[k,arena.states[k].history[i]?.metrics.burnedAreaHa]))
+  }));
+  const resourceBar=visibleStrategies.map(k=>({strategy:STRATEGY_META[k].shortLabel,
+    resources:arena.states[k].metrics.resourcesConsumed,distanceKm:arena.states[k].metrics.totalTravelDistanceKm}));
 
   const handleExportJson = () => {
     downloadTextFile(
@@ -101,8 +79,8 @@ export function StrategyComparisonPage() {
   const handleExportCsv = () => {
     const headers = ['strategy', 'burnedAreaHa', 'affectedAreaHa', 'activeFireCells', 'resourcesConsumed', 'travelDistanceKm', 'containmentOutcome', 'constraintViolations'];
     const lines = [headers.join(',')];
-    for (const s of ['no_intervention', 'baseline_nearest', 'predictive_optimised'] as StrategyId[]) {
-      const m = comparison.runs[s].finalMetrics;
+    for (const s of visibleStrategies) {
+      const m = comparison.runs[s]!.finalMetrics;
       lines.push([s, m.burnedAreaHa, m.affectedAreaHa, m.activeFireCells, m.resourcesConsumed, m.totalTravelDistanceKm, m.containmentOutcome, m.constraintViolations].join(','));
     }
     downloadTextFile(lines.join('\n'), `agni-comparison-seed-${comparison.experimentSeed}.csv`, 'text/csv');
@@ -135,7 +113,7 @@ export function StrategyComparisonPage() {
           </button>
           <button
             type="button"
-            onClick={() => stepArena()}
+            onClick={() => stepArena(includeMl)}
             disabled={arenaRunning}
             className="gb-btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
           >
@@ -177,7 +155,7 @@ export function StrategyComparisonPage() {
               <select
                 aria-label="Compare strategy A"
                 value={pairA}
-                onChange={(e) => setPairA(e.target.value as StrategyId)}
+                onChange={(e) => {if(e.target.value===pairB)setPairB(pairA);setPairA(e.target.value as StrategyId)}}
                 className="px-2 py-1 rounded bg-[#071734] border border-[#5BAFF9]/30 text-xs text-[#EAF6FF]"
               >
                 {Object.entries(STRATEGY_META).map(([k, v]) => <option key={k} value={k}>{v.shortLabel}</option>)}
@@ -185,7 +163,7 @@ export function StrategyComparisonPage() {
               <select
                 aria-label="Compare strategy B"
                 value={pairB}
-                onChange={(e) => setPairB(e.target.value as StrategyId)}
+                onChange={(e) => {if(e.target.value===pairA)setPairA(pairB);setPairB(e.target.value as StrategyId)}}
                 className="px-2 py-1 rounded bg-[#071734] border border-[#5BAFF9]/30 text-xs text-[#EAF6FF]"
               >
                 {Object.entries(STRATEGY_META).map(([k, v]) => <option key={k} value={k}>{v.shortLabel}</option>)}
@@ -228,6 +206,8 @@ export function StrategyComparisonPage() {
                 </span>
               </div>
 
+              <DispatchPanel state={st}/>
+              {strat==='agni_predictive'&&error&&<div role="alert">{error}</div>}
               <div className="h-[260px] lg:h-[290px]">
                 <FireMapCanvas
                   state={st}
@@ -267,10 +247,10 @@ export function StrategyComparisonPage() {
       <section className="gb-panel rounded-xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 className="text-[13px] font-semibold text-[#EAF6FF]">
-            Measured delta: Optimised (C) vs Baseline Nearest (B)
+            {STRATEGY_META[comparison.baselineStrategy].shortLabel} minus {STRATEGY_META[comparison.optimisedStrategy].shortLabel}
           </h3>
           <span className="text-[11px] font-mono text-[#B9DEFF]/70">
-            Formula: (Baseline − Optimised) / Baseline × 100 · negative values shown honestly
+            Relative to the first strategy
           </span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
@@ -303,9 +283,7 @@ export function StrategyComparisonPage() {
                 <YAxis tick={{ fontSize: 10, fill: '#B9DEFF' }} width={36} />
                 <Tooltip contentStyle={{ background: '#0A1F44', border: '1px solid rgba(91,175,249,0.35)', fontSize: 11 }} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="noneBurned" name="A · None" stroke="#FF503D" strokeWidth={2} dot={false} isAnimationActive={false} />
-                <Line type="monotone" dataKey="baseBurned" name="B · Nearest" stroke="#F5C451" strokeWidth={2} dot={false} isAnimationActive={false} />
-                <Line type="monotone" dataKey="optBurned" name="C · Optimised" stroke="#46D9DE" strokeWidth={2} dot={false} isAnimationActive={false} />
+                {visibleStrategies.map((k,i)=><Line key={k} dataKey={k} name={STRATEGY_META[k].shortLabel} stroke={['#FF503D','#F5C451','#46D9DE'][i]} strokeWidth={2} dot={false} isAnimationActive={false}/>)}
               </LineChart>
             </ResponsiveContainer>
           </div>

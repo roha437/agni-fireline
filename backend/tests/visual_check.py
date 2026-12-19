@@ -17,7 +17,7 @@ from backend.data.schemas import ROOT
 from .browser_smoke import SCRIPT
 
 dist = ROOT/"frontend/dist"
-folder = ROOT/"reports/screenshots"
+folder = ROOT/"reports/dispatch-v1/screenshots"
 
 
 def check(browser):
@@ -50,6 +50,10 @@ def check(browser):
     def click(text):
         js("click("+json.dumps(text)+")")
 
+    for _ in range(120):
+        if js("typeof until==='function'"):
+            break
+        time.sleep(.1)
     size(1536,864)
     js("until(()=>document.querySelector('canvas')!==null,'Mission')")
     shot("mission-control")
@@ -89,6 +93,29 @@ def check(browser):
     click("Save current report")
     js("until(()=>document.querySelectorAll('.chart-box svg').length>=5,'Charts')")
     shot("reports")
+    click("Live Simulation")
+    click("Reset")
+    js("""(()=>{const s=document.querySelector('select[aria-label="Intervention strategy"]');
+      s.value='agni_predictive';s.dispatchEvent(new Event('change',{bubbles:true}))})()""")
+    click("Next step")
+    js("until(()=>document.querySelector('.dispatch-details')?.innerText.includes('ML used'),'Dispatch')")
+    js("document.querySelector('.dispatch-details summary').click()")
+    assert js("document.querySelector('.dispatch-details').innerText.includes('Peak neighbour')")
+    shot("predictive")
+    js("document.querySelector('.dispatch-details summary').click()")
+    click("Trigger Wind Shift")
+    js("until(()=>document.querySelector('.paired .dispatch-details')?.innerText.includes('ML used'),'ML pair')")
+    click("Step both")
+    js("until(()=>document.querySelector('.paired header').innerText.includes('+10 min'),'ML step')")
+    shot("predictive-pair")
+    click("Keep predictive run")
+    click("Strategy Comparison")
+    click("2-way")
+    js("""(()=>{const s=document.querySelector('select[aria-label="Compare strategy B"]');
+      s.value='agni_predictive';s.dispatchEvent(new Event('change',{bubbles:true}))})()""")
+    click("Step +10 min")
+    js("until(()=>document.querySelector('.dispatch-details')?.innerText.includes('ML used'),'ML arena')")
+    shot("predictive-arena")
 
 
 def run():

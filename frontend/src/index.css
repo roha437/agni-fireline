@@ -354,3 +354,7 @@ header:has(~ main[data-page="live-simulation"]) [aria-label="Reset scenario"] {d
   .paired .branch-title b,.paired .branch-kpi b,.paired .unit-strip span,.paired .verdict b {color:#0a1f44}
   .paired .branch-map canvas {object-fit:contain}
 }
+
+.paired .dispatch-details>div {position:fixed;right:1rem;bottom:8rem;max-width:min(24rem,92vw)}
+.shift-trigger details input,.shift-trigger details select {background:#0a1f44;color:#eaf6ff;padding:4px;border:1px solid #5baff966;border-radius:5px}
+.shift-trigger details label {display:flex;justify-content:space-between;align-items:center;gap:1rem}

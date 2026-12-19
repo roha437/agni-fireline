@@ -555,9 +555,14 @@ export function renderSimulationMap(
 
   // 9. Subtle directional wind field arrows
   if(state.shift){
-    const {row,col}=state.shift.spot;
+    const failed=state.agents.find(a=>a.id===state.shift?.failed);
+    if(failed){
+      ctx.strokeStyle='#ffc24b';ctx.lineWidth=2.5/opts.zoom;
+      ctx.beginPath();ctx.arc((failed.position.col+.5)*cellPx,(failed.position.row+.5)*cellPx,1.65*cellPx,0,7);ctx.stroke();
+    }
+    for(const {row,col} of state.shift.spots??[state.shift.spot]){
     ctx.strokeStyle='#fff';ctx.lineWidth=1.3/opts.zoom;
-    ctx.beginPath();ctx.arc((col+.5)*cellPx,(row+.5)*cellPx,1.35*cellPx,0,7);ctx.stroke();
+    ctx.beginPath();ctx.arc((col+.5)*cellPx,(row+.5)*cellPx,1.45*cellPx,0,7);ctx.stroke();}
   }
   if(opts.wind!==false && state.weather.windSpeedKmh>0){
   if(!opts.reducedMotion){

@@ -78,7 +78,8 @@ export type AgentState =
 export type StrategyId =
   | 'no_intervention'
   | 'baseline_nearest'
-  | 'predictive_optimised';
+  | 'predictive_optimised'
+  | 'agni_predictive';
 
 export type AblationVariant =
   | 'baseline_allocation'
@@ -231,6 +232,7 @@ export interface AgentDecision {
   constraints: string[];
   reason: string;
   alternativeConsidered: string | null;
+  allocation?: {front:number;score:number;expectedHa:number;probability:number|null;cost:number;mlUsed:boolean;model:string|null};
 }
 
 export type ScenarioEventType =
@@ -346,7 +348,8 @@ export interface SimulationConfig {
 }
 
 export interface SimulationState {
-  shift?: { failed: string; adaptive: boolean; origins: Coordinates[]; spot: Coordinates };
+  dispatch?: {model:string|null;modelId?:string;mlUsed:boolean;batchMs:number|null;inferenceMs:number|null;allocationMs:number;totalMs:number;fronts:number;covered:number;decisions:AgentDecision[]};
+  shift?: { failed: string; adaptive: boolean; origins: Coordinates[]; spots?: Coordinates[]; spot: Coordinates };
   simulationId: string;
   scenarioId: string;
   config: SimulationConfig;
@@ -436,7 +439,7 @@ export interface StrategyComparison {
   horizonMin: number;
   baselineStrategy: StrategyId;
   optimisedStrategy: StrategyId;
-  runs: Record<StrategyId, StrategyRunSummary>;
+  runs: Record<Exclude<StrategyId,'agni_predictive'>, StrategyRunSummary> & {agni_predictive?:StrategyRunSummary};
   improvements: {
     burnedAreaPct: number | null;
     affectedAreaPct: number | null;

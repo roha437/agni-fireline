@@ -52,3 +52,54 @@ Stored time series are limited by the existing 96-snapshot history. Replay resto
 - [Reports and model diagnostics](../reports/screenshots/reports.png)
 
 The screenshots use reduced motion and an isolated browser profile. The visual check uses saved model activation from the local registry. The separate browser smoke test trains in a temporary registry and does not replace that saved model.
+
+## Part 4A matched dispatch study v1
+
+From the repository root with the existing active Fusion model and dependencies, run the following with a fresh output directory name. The launcher refuses an existing directory. Historical reports remain the regression input.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m backend.dispatch_benchmark dispatch-repeat
+~~~
+
+Evidence lives in reports/dispatch-v1. design.json records the inputs, model and exclusion list. runs.csv and runs.json contain individual results. summary.json includes overall and category means, medians, population SD, totals and paired comparisons. traces.json records the two failure cases. A continues the original optimised policy, B is adaptive and C uses AGNI Predictive Allocation. See ML_ASSISTED_DISPATCH.md and RESOURCE_OPTIMIZATION.md.
+
+All 24 historical and 42 independent scenarios were eligible. They had active fire, working resources and feasible separate ignition sites. Historical A and B incremental burned, affected, resource, travel, containment and violation outcomes matched the archive. Independent seeds 410001 through 410042 fall outside the version 2 training generator range. Seven cases per category vary the failed unit across AG-01 through AG-06, disruption time across 10, 20, 30, 50 or 60 min, gust across 5, 8, 12, 15, 20 or 25 km/h and new fires between one and two. Variable winds turn again 30 and 70 minutes after disruption. The suite was fixed before measuring results. No subsequent policy tuning used these cases.
+
+A common pre-shift simulation advances to disruption. Each branch receives identical terrain, agents, active cells, reversal, gust, failure and new fires before its own planning. Spread draws use the same key of scenario seed, absolute step, destination coordinates and source index plus 17. Skipping an edge cannot shift another edge's draw. The benchmark follows every branch for 120 more minutes. Additional area includes the new spots in affected area. Resource and travel differences subtract the pre-shift totals. Eight independent scenarios had both prior burn and spend. At minute 50 on 410006, 5 ha and 11.9 units were already lost. Checks cover monotonic burned cells and capacity, initial positions, movement budget and failed status.
+
+| Suite | Policy | Burned total / extra ha | Affected total / extra ha | Extra units | Extra km | Contained | Mean min if contained | Mean coverage |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Regression | A | 97 / 97 | 420 / 318 | 377.2 | 294.32 | 19/24 | 76.3 | 76.8% |
+| Regression | B | 53 / 53 | 318 / 216 | 363.2 | 221.27 | 21/24 | 61.9 | 85.0% |
+| Regression | C | 121 / 121 | 473 / 371 | 659.6 | 213.52 | 18/24 | 88.3 | 89.6% |
+| Independent | A | 481 / 433 | 1329 / 861 | 786 | 535.31 | 21/42 | 80.5 | 67.6% |
+| Independent | B | 520 / 472 | 1367 / 899 | 767 | 497.04 | 23/42 | 78.3 | 69.7% |
+| Independent | C | 564 / 516 | 1477 / 1009 | 1115.3 | 397.71 | 21/42 | 80.5 | 78.0% |
+
+Every branch recorded zero additional violations. Failed capacity is the disabled inventory, separate from spending. Coverage averages the fraction of active components with a ready unit targeting a still-burning member, sampled at disruption and after active steps. It measures assignments, not effective suppression. Uncontained runs count as failures and have null time. Timing deltas only use jointly contained pairs, so they are subject to selection bias.
+
+| Additional burn by category (ha) | A | B | C |
+|---|---:|---:|---:|
+| Historical normal | 5 | 3 | 13 |
+| Historical dry and windy | 9 | 10 | 50 |
+| Historical multi-ignition | 67 | 39 | 39 |
+| Historical variable wind | 16 | 1 | 19 |
+| Independent normal | 22 | 22 | 30 |
+| Independent extreme dry | 45 | 77 | 101 |
+| Independent strong wind | 34 | 37 | 47 |
+| Independent variable wind | 18 | 7 | 20 |
+| Independent multiple | 164 | 162 | 158 |
+| Independent delayed | 150 | 167 | 160 |
+
+C versus B on extra burned area had 2 wins, 4 ties and 18 losses on regression, averaging +2.83 ha (95% interval +1.54 to +4.38). Independent C versus B had 12/7/23 and +1.05 ha (-0.76 to +2.86). Independent C versus A had 15/5/22 and +1.98 ha (+0.09 to +4.57). B versus A had 14/11/17 and +0.93 ha (-0.38 to +2.52). Intervals use 2,000 percentile resamples of paired scenario differences with RNG seed 41. Positive deltas mean a larger raw value for the first named policy. Wins prefer higher containment and coverage, otherwise smaller values. Inventory, prior conditions and ML usage counts are diagnostics only. No multiplicity adjustment or field generalization is implied.
+
+Average independent replans took 5.01 / 5.19 / 19.80 ms for A/B/C. C included 3.64 ms server inference and 0.66 ms matching on average. Regression replans took 5.62 / 5.47 / 25.13 ms. C includes feature creation, local HTTP and processing. Server timing includes frame construction and prediction. A and B measure the whole local planner including arrival estimates. All exclude cloning, agent execution, propagation and rendering. Means weight runs equally, averaging initial and active decisions within a run. Inference excludes skipped calls. Fixed execution order and machine load affect latency.
+
+### Investigation of adaptive losses
+
+Trace keys combine seed and policy. Cell index equals 64 times row plus column. The first frame is pre-shift and the second is the immediate replan. A positive spent field indicates a suppression attempt. Compare successive front lists, targets, ETA, positions, cumulative travel and capacity.
+
+- 202603. At minute 10 A assigned AG-06 to 2329 and B redirected it to spot 1450. At minute 40 both spent 3.5 units. A suppressed at R36 C25 while B worked at R22 C42. B lost original cells 2329, 2392 and 2457 that tick. A eventually lost the spot alone. Reserving a unit for the isolated region appears to have delayed action at the original cluster. C lost four cells.
+- 202611. A and B shared early targets and both lost 2521 by minute 50. At minute 60 A spent 3.5 through AG-06 at R35 C25. B used AG-06 at R38 C23 and AG-05 at R37 C22, leaving northern cells 2265 and 2266 burning. Both subsequently burned out under B. C lost seven cells. The later spatial tradeoff is consistent with different reinforcement priorities.
+
+Neither trace establishes a constraint violation. No seed-specific exception was added. The regression tests check assignment stability, duplicate targeting, capacity, failed-unit lockout and independent replay. Higher coverage and less travel did not yield better overall damage or resource outcomes for C.

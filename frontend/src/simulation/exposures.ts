@@ -2,7 +2,7 @@ import type { SimulationState } from '../types/domain';
 import { prepareSpread, spreadProbabilityBetween } from './engine/simulationEngine';
 import { windAlignment, windTowardsVector } from '../utils/wind';
 
-function neighbors(i:number) {
+export function neighbors(i:number) {
   const indices:number[] = [];
   const r=Math.floor(i/64), c=i%64;
   for(let y=Math.max(0,r-1); y<=Math.min(63,r+1); y++)
@@ -12,9 +12,9 @@ function neighbors(i:number) {
 }
 
 // Used by both the Node exporter and the browser. No spread draws or outcome fields.
-export function exposures(current:SimulationState) {
+export function exposures(current:SimulationState, preAction=current.config.strategy==='agni_predictive') {
   if(current.weather.missingMeasurements) throw Error('Weather measurements unavailable');
-  if(current.config.scenarioEvents.some(e=>e.enabled && !e.triggered &&
+  if(!preAction && current.config.scenarioEvents.some(e=>e.enabled && !e.triggered &&
       e.triggerAtMin<=current.elapsedMin+10 && ['secondary_ignition','multiple_ignitions','missing_measurements'].includes(e.type)))
     throw Error('Forecast paused until the scheduled disruption is applied');
   const destinations=new Set<number>();
@@ -26,7 +26,7 @@ export function exposures(current:SimulationState) {
     }
   });
   if(!destinations.size) return [];
-  const {state:{cells,weather:w}}=prepareSpread(current);
+  const {cells,weather:w}=preAction?current:prepareSpread(current).state;
   const wind=windTowardsVector(w.windFromDeg);
   return Array.from(destinations,index=>{
     const a=cells[index], local=neighbors(index).map(i=>cells[i]);

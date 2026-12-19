@@ -1,3 +1,5 @@
+import {stepPolicy} from '../services/dispatch';
+const pending=new WeakSet<object>();
 import { create } from 'zustand';
 import type {
   BackendStatus,
@@ -24,7 +26,7 @@ import {
   SIMULATION_LIMITATIONS,
 } from '../simulation/constants';
 import {
-  advanceSimulationStep,
+
   cloneSimulationState,
   computeMetrics,
   createDefaultConfig,
@@ -164,7 +166,7 @@ interface AgniStore {
   arena: StrategyArenaState;
   arenaRunning: boolean;
   setArenaRunning: (running: boolean) => void;
-  stepArena: () => void;
+  stepArena: (ml?:boolean) => void;
   resetArena: () => void;
 
   // Predictive Intelligence
@@ -311,10 +313,20 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
       return;
     }
 
-    const next = advanceSimulationStep(simulation);
+    if(pending.has(simulation))return;
+    pending.add(simulation);
+    const current=()=>get().simulation===simulation && get().settings.backendUrl===settings.backendUrl;
+    let next:SimulationState;
+    try{
+      next=await stepPolicy(simulation,{url:settings.backendUrl,current});
+      if(!current())return;
+    }catch(e){
+      if(current())set({simulation:{...simulation,isRunning:false},lastError:'Dispatch unavailable. '+String(e)});
+      return;
+    }finally{pending.delete(simulation)}
     next.isRunning = simulation.isRunning;
     next.playbackSpeed = simulation.playbackSpeed;
-    set({ simulation: next, replayStepIndex: null });
+    set({ simulation: next, replayStepIndex: null,lastError:null });
   },
 
   resetSimulation: async (configOverride) => {
@@ -470,6 +482,8 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
     set((s) => {
       const next = cloneSimulationState(s.simulation);
       next.config.strategy = strategy;
+      delete next.dispatch;
+      if(next.shift)next.shift.adaptive=false;
       next.events = prependEvent(next.events, {
         id: `ev-strat-${Date.now()}`,
         step: next.step,
@@ -478,7 +492,7 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
         severity: 'info',
         message: `Intervention strategy changed to ${strategy.replace(/_/g, ' ')}.`,
       });
-      return { simulation: next };
+      return { simulation: next,lastError:null };
     }),
 
   setAgentAvailability: (agentId, available) =>
@@ -575,7 +589,8 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
       return { simulation: next };
     }),
 
-  triggerScenarioEventNow: (eventId) =>
+  triggerScenarioEventNow: (eventId) => {
+    if(!get().simulation.config.scenarioEvents.some(e=>e.id===eventId))return;
     set((s) => {
       const next = cloneSimulationState(s.simulation);
       const evt = next.config.scenarioEvents.find((e) => e.id === eventId);
@@ -584,9 +599,10 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
       evt.triggered = false;
       evt.triggerAtMin = next.elapsedMin;
       // Execute on next step immediately by marking due & advancing
-      const stepped = advanceSimulationStep(next);
-      return { simulation: stepped };
-    }),
+      return {simulation:next};
+    });
+    void get().stepSimulation();
+  },
 
   removeScenarioEvent: (eventId) =>
     set((s) => {
@@ -598,7 +614,18 @@ export const useAgniStore = create<AgniStore>((set, get) => ({
   arena: createStrategyArena(INITIAL_SIM.config),
   arenaRunning: false,
   setArenaRunning: (arenaRunning) => set({ arenaRunning }),
-  stepArena: () => set((s) => ({ arena: stepStrategyArena(s.arena) })),
+  stepArena: async (ml=false) => {
+    const {arena,settings}=get();
+    if(pending.has(arena))return;
+    pending.add(arena);
+    const current=()=>arena===get().arena;
+    try{
+      const next=ml?await stepPolicy(arena.states.agni_predictive,{url:settings.backendUrl,current}):undefined;
+      if(current())set({arena:stepStrategyArena(arena,next),lastError:null});
+    }catch(e){
+      if(current())set({arenaRunning:false,lastError:'Dispatch unavailable. Choose a local strategy or reconnect. '+String(e)});
+    }finally{pending.delete(arena)}
+  },
   resetArena: () =>
     set((s) => ({
       arenaRunning: false,

@@ -12,9 +12,11 @@ import type {
   TrainingJob,
   WeatherState,
 } from '../types/domain';
+import {DEFAULT_BACKEND_URL} from '../simulation/constants';
+import {stepPolicy} from './dispatch';
 import type { ISimulationService } from './simulationService';
 import {
-  advanceSimulationStep,
+
   cloneSimulationState,
   createSimulationState,
   igniteCellInPlace,
@@ -37,7 +39,7 @@ export class MockSimulationService implements ISimulationService {
   }
 
   async stepSimulation(state: SimulationState): Promise<SimulationState> {
-    return advanceSimulationStep(state);
+    return stepPolicy(state,{url:DEFAULT_BACKEND_URL});
   }
 
   async resetSimulation(config: SimulationConfig): Promise<SimulationState> {

@@ -1,0 +1,4422 @@
+{
+  "options": {
+    "modelId": "d901a3711c7f45f89729a06efea89a7e"
+  },
+  "horizon": 120,
+  "scenarios": [
+    {
+      "seed": 202601,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 50.32249999999999,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 4024,
+        "unaffectedBurnableAreaHa": 4024,
+        "totalBurnableCells": 4028,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.56,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.79,
+        "highRiskCells": 3915,
+        "adjacentExposure": 14,
+        "backgroundHigh": 3912,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202602,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 27.033300000000054,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 3,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 3,
+        "affectedAreaHa": 3,
+        "unburnedBurnableCells": 3930,
+        "unaffectedBurnableAreaHa": 3930,
+        "totalBurnableCells": 3933,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.72,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 3850,
+        "adjacentExposure": 15,
+        "backgroundHigh": 3850,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202603,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 22,
+        "col": 42
+      },
+      "firstReplanMs": 24.331199999999853,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 3,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 3,
+        "affectedAreaHa": 3,
+        "unburnedBurnableCells": 3956,
+        "unaffectedBurnableAreaHa": 3956,
+        "totalBurnableCells": 3959,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.64,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 3822,
+        "adjacentExposure": 15,
+        "backgroundHigh": 3821,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 22,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202604,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 24.418300000000045,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 3,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 3,
+        "affectedAreaHa": 3,
+        "unburnedBurnableCells": 3646,
+        "unaffectedBurnableAreaHa": 3646,
+        "totalBurnableCells": 3649,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.43,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 3392,
+        "adjacentExposure": 15,
+        "backgroundHigh": 3376,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202605,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 27.031999999999698,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 3909,
+        "unaffectedBurnableAreaHa": 3909,
+        "totalBurnableCells": 3913,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.51,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.79,
+        "highRiskCells": 3656,
+        "adjacentExposure": 17,
+        "backgroundHigh": 3628,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202606,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 24.376999999999953,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 3860,
+        "unaffectedBurnableAreaHa": 3860,
+        "totalBurnableCells": 3864,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.47,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.79,
+        "highRiskCells": 3519,
+        "adjacentExposure": 14,
+        "backgroundHigh": 3505,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202607,
+      "condition": "dry_windy",
+      "weather": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 35,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 47,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 26.171800000000076,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 5,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 5,
+        "affectedAreaHa": 5,
+        "unburnedBurnableCells": 3896,
+        "unaffectedBurnableAreaHa": 3896,
+        "totalBurnableCells": 3901,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.51,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.73,
+        "highRiskCells": 3896,
+        "adjacentExposure": 17,
+        "backgroundHigh": 3896,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202608,
+      "condition": "dry_windy",
+      "weather": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 35,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 47,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 27.544600000000173,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 5,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 5,
+        "affectedAreaHa": 5,
+        "unburnedBurnableCells": 3815,
+        "unaffectedBurnableAreaHa": 3815,
+        "totalBurnableCells": 3820,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.56,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.73,
+        "highRiskCells": 3815,
+        "adjacentExposure": 16,
+        "backgroundHigh": 3815,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202609,
+      "condition": "dry_windy",
+      "weather": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 35,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 47,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 24.728300000000218,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 5,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 5,
+        "affectedAreaHa": 5,
+        "unburnedBurnableCells": 3866,
+        "unaffectedBurnableAreaHa": 3866,
+        "totalBurnableCells": 3871,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.68,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.72,
+        "highRiskCells": 3866,
+        "adjacentExposure": 15,
+        "backgroundHigh": 3866,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202610,
+      "condition": "dry_windy",
+      "weather": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 35,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 47,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 26.691299999999956,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 5,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 5,
+        "affectedAreaHa": 5,
+        "unburnedBurnableCells": 3903,
+        "unaffectedBurnableAreaHa": 3903,
+        "totalBurnableCells": 3908,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.51,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.73,
+        "highRiskCells": 3903,
+        "adjacentExposure": 17,
+        "backgroundHigh": 3903,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202611,
+      "condition": "dry_windy",
+      "weather": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 35,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 47,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 29.167099999999664,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 6,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 6,
+        "affectedAreaHa": 6,
+        "unburnedBurnableCells": 4035,
+        "unaffectedBurnableAreaHa": 4035,
+        "totalBurnableCells": 4041,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.39,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.68,
+        "highRiskCells": 4035,
+        "adjacentExposure": 19,
+        "backgroundHigh": 4035,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202612,
+      "condition": "dry_windy",
+      "weather": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 35,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 40,
+        "humidityPct": 12,
+        "windSpeedKmh": 47,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.09,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 24.248099999999795,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 3807,
+        "unaffectedBurnableAreaHa": 3807,
+        "totalBurnableCells": 3811,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.51,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.8,
+        "highRiskCells": 3807,
+        "adjacentExposure": 17,
+        "backgroundHigh": 3807,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202613,
+      "condition": "multi_ignition",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 18,
+          "col": 18
+        },
+        {
+          "row": 44,
+          "col": 44
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 27.362600000000384,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 4,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 3946,
+        "unaffectedBurnableAreaHa": 3946,
+        "totalBurnableCells": 3950,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 5,
+        "suppressingUnits": 1,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.95,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 3613,
+        "adjacentExposure": 23,
+        "backgroundHigh": 3579,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202614,
+      "condition": "multi_ignition",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 18,
+          "col": 18
+        },
+        {
+          "row": 44,
+          "col": 44
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 30.241399999999885,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 4,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 3949,
+        "unaffectedBurnableAreaHa": 3949,
+        "totalBurnableCells": 3953,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 5,
+        "suppressingUnits": 1,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.75,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 3489,
+        "adjacentExposure": 23,
+        "backgroundHigh": 3474,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202615,
+      "condition": "multi_ignition",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 18,
+          "col": 18
+        },
+        {
+          "row": 44,
+          "col": 44
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 59.76180000000022,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 6,
+        "criticalFireCells": 5,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 6,
+        "affectedAreaHa": 6,
+        "unburnedBurnableCells": 4036,
+        "unaffectedBurnableAreaHa": 4036,
+        "totalBurnableCells": 4042,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 5,
+        "suppressingUnits": 1,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.58,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.84,
+        "highRiskCells": 3796,
+        "adjacentExposure": 33,
+        "backgroundHigh": 3763,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202616,
+      "condition": "multi_ignition",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 18,
+          "col": 18
+        },
+        {
+          "row": 44,
+          "col": 44
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 39.41640000000007,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 4,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 3989,
+        "unaffectedBurnableAreaHa": 3989,
+        "totalBurnableCells": 3993,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.6,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 3838,
+        "adjacentExposure": 23,
+        "backgroundHigh": 3821,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202617,
+      "condition": "multi_ignition",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 18,
+          "col": 18
+        },
+        {
+          "row": 44,
+          "col": 44
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 26.338599999999133,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 6,
+        "criticalFireCells": 5,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 6,
+        "affectedAreaHa": 6,
+        "unburnedBurnableCells": 3838,
+        "unaffectedBurnableAreaHa": 3838,
+        "totalBurnableCells": 3844,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 5,
+        "suppressingUnits": 1,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.79,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.84,
+        "highRiskCells": 3418,
+        "adjacentExposure": 32,
+        "backgroundHigh": 3385,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202618,
+      "condition": "multi_ignition",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 36,
+        "windFromDeg": 45,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 18,
+          "col": 18
+        },
+        {
+          "row": 44,
+          "col": 44
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 23.722600000000966,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 6,
+        "criticalFireCells": 5,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 6,
+        "affectedAreaHa": 6,
+        "unburnedBurnableCells": 4017,
+        "unaffectedBurnableAreaHa": 4017,
+        "totalBurnableCells": 4023,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 5,
+        "suppressingUnits": 1,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.83,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.84,
+        "highRiskCells": 3766,
+        "adjacentExposure": 33,
+        "backgroundHigh": 3751,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202619,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 20,
+        "windSpeedKmh": 10,
+        "windFromDeg": 0,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 20,
+        "windSpeedKmh": 22,
+        "windFromDeg": 180,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 23.8137999999999,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 4,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 4,
+        "affectedAreaHa": 4,
+        "unburnedBurnableCells": 3951,
+        "unaffectedBurnableAreaHa": 3951,
+        "totalBurnableCells": 3955,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.72,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.74,
+        "highRiskCells": 3949,
+        "adjacentExposure": 19,
+        "backgroundHigh": 3949,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202620,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 24,
+        "windSpeedKmh": 15,
+        "windFromDeg": 60,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 24,
+        "windSpeedKmh": 27,
+        "windFromDeg": 240,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 23.098500000000058,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 3,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 3,
+        "affectedAreaHa": 3,
+        "unburnedBurnableCells": 3961,
+        "unaffectedBurnableAreaHa": 3961,
+        "totalBurnableCells": 3964,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.56,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.89,
+        "highRiskCells": 3917,
+        "adjacentExposure": 15,
+        "backgroundHigh": 3904,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202621,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 20,
+        "windFromDeg": 120,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 32,
+        "windFromDeg": 300,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 24.460399999999936,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 3,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 3,
+        "affectedAreaHa": 3,
+        "unburnedBurnableCells": 3980,
+        "unaffectedBurnableAreaHa": 3980,
+        "totalBurnableCells": 3983,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.56,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 3821,
+        "adjacentExposure": 15,
+        "backgroundHigh": 3760,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202622,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 32,
+        "windSpeedKmh": 25,
+        "windFromDeg": 180,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 32,
+        "windSpeedKmh": 37,
+        "windFromDeg": 0,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 22.882700000000114,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 5,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 5,
+        "affectedAreaHa": 5,
+        "unburnedBurnableCells": 4014,
+        "unaffectedBurnableAreaHa": 4014,
+        "totalBurnableCells": 4019,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.51,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.72,
+        "highRiskCells": 3200,
+        "adjacentExposure": 16,
+        "backgroundHigh": 3183,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202623,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 36,
+        "windSpeedKmh": 30,
+        "windFromDeg": 240,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 36,
+        "windSpeedKmh": 42,
+        "windFromDeg": 60,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 24.259400000000824,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 3,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 3,
+        "affectedAreaHa": 3,
+        "unburnedBurnableCells": 4029,
+        "unaffectedBurnableAreaHa": 4029,
+        "totalBurnableCells": 4032,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.14,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 2261,
+        "adjacentExposure": 15,
+        "backgroundHigh": 2209,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "seed": 202624,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 40,
+        "windSpeedKmh": 35,
+        "windFromDeg": 300,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "windAfter": {
+        "temperatureC": 31,
+        "humidityPct": 40,
+        "windSpeedKmh": 47,
+        "windFromDeg": 120,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 10
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "failed": "AG-01",
+      "spot": {
+        "row": 24,
+        "col": 42
+      },
+      "firstReplanMs": 11.341899999999441,
+      "before": {
+        "step": 1,
+        "elapsedMin": 10,
+        "activeFireCells": 3,
+        "criticalFireCells": 3,
+        "burnedCells": 0,
+        "burnedAreaHa": 0,
+        "suppressedCells": 0,
+        "affectedCells": 3,
+        "affectedAreaHa": 3,
+        "unburnedBurnableCells": 3893,
+        "unaffectedBurnableAreaHa": 3893,
+        "totalBurnableCells": 3896,
+        "availableUnits": 0,
+        "assignedUnits": 0,
+        "movingUnits": 6,
+        "suppressingUnits": 0,
+        "cooldownUnits": 0,
+        "unavailableUnits": 0,
+        "totalCapacityRemaining": 144,
+        "totalMaxCapacity": 144,
+        "resourcesConsumed": 0,
+        "totalTravelDistanceKm": 3.43,
+        "agentUtilisationPct": 100,
+        "meanFireIntensity": 0.92,
+        "highRiskCells": 1728,
+        "adjacentExposure": 15,
+        "backgroundHigh": 1537,
+        "failedCapacity": 0,
+        "cooldownCapacity": 0,
+        "deployableCapacity": 144,
+        "containmentTimeMin": null,
+        "containmentOutcome": "ongoing",
+        "constraintViolations": 0
+      },
+      "suite": "regression",
+      "minute": 10,
+      "increase": 12,
+      "count": 1,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410001,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-01",
+      "count": 1,
+      "increase": 5,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410002,
+      "condition": "extreme_dry",
+      "weather": {
+        "temperatureC": 43,
+        "humidityPct": 8,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.06,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-02",
+      "count": 1,
+      "increase": 8,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410003,
+      "condition": "strong_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 46,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-03",
+      "count": 1,
+      "increase": 12,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410004,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "30",
+          "label": "Turn",
+          "triggerAtMin": 40,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 120,
+            "newWindSpeedKmh": 15
+          }
+        },
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "70",
+          "label": "Turn",
+          "triggerAtMin": 80,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 280,
+            "newWindSpeedKmh": 35
+          }
+        }
+      ],
+      "minute": 10,
+      "failed": "AG-04",
+      "count": 1,
+      "increase": 15,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410005,
+      "condition": "multiple",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-05",
+      "count": 1,
+      "increase": 20,
+      "spots": [
+        {
+          "row": 26,
+          "col": 46
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410006,
+      "condition": "delayed",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 50,
+      "failed": "AG-06",
+      "count": 1,
+      "increase": 25,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410007,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-02",
+      "count": 2,
+      "increase": 15,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410008,
+      "condition": "extreme_dry",
+      "weather": {
+        "temperatureC": 43,
+        "humidityPct": 8,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.06,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-03",
+      "count": 2,
+      "increase": 20,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410009,
+      "condition": "strong_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 46,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-04",
+      "count": 2,
+      "increase": 25,
+      "spots": [
+        {
+          "row": 23,
+          "col": 42
+        },
+        {
+          "row": 39,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410010,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "30",
+          "label": "Turn",
+          "triggerAtMin": 50,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 170,
+            "newWindSpeedKmh": 15
+          }
+        },
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "70",
+          "label": "Turn",
+          "triggerAtMin": 90,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 330,
+            "newWindSpeedKmh": 35
+          }
+        }
+      ],
+      "minute": 20,
+      "failed": "AG-05",
+      "count": 2,
+      "increase": 5,
+      "spots": [
+        {
+          "row": 23,
+          "col": 43
+        },
+        {
+          "row": 39,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410011,
+      "condition": "multiple",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-06",
+      "count": 2,
+      "increase": 8,
+      "spots": [
+        {
+          "row": 26,
+          "col": 46
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410012,
+      "condition": "delayed",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 60,
+      "failed": "AG-01",
+      "count": 2,
+      "increase": 12,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410013,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-03",
+      "count": 1,
+      "increase": 5,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410014,
+      "condition": "extreme_dry",
+      "weather": {
+        "temperatureC": 43,
+        "humidityPct": 8,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.06,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-04",
+      "count": 1,
+      "increase": 8,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410015,
+      "condition": "strong_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 46,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-05",
+      "count": 1,
+      "increase": 12,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410016,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "30",
+          "label": "Turn",
+          "triggerAtMin": 60,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 220,
+            "newWindSpeedKmh": 15
+          }
+        },
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "70",
+          "label": "Turn",
+          "triggerAtMin": 100,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 20,
+            "newWindSpeedKmh": 35
+          }
+        }
+      ],
+      "minute": 30,
+      "failed": "AG-06",
+      "count": 1,
+      "increase": 15,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410017,
+      "condition": "multiple",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-01",
+      "count": 1,
+      "increase": 20,
+      "spots": [
+        {
+          "row": 26,
+          "col": 46
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410018,
+      "condition": "delayed",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 50,
+      "failed": "AG-02",
+      "count": 1,
+      "increase": 25,
+      "spots": [
+        {
+          "row": 27,
+          "col": 46
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410019,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-04",
+      "count": 2,
+      "increase": 15,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410020,
+      "condition": "extreme_dry",
+      "weather": {
+        "temperatureC": 43,
+        "humidityPct": 8,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.06,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-05",
+      "count": 2,
+      "increase": 20,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410021,
+      "condition": "strong_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 46,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-06",
+      "count": 2,
+      "increase": 25,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410022,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "30",
+          "label": "Turn",
+          "triggerAtMin": 40,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 270,
+            "newWindSpeedKmh": 15
+          }
+        },
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "70",
+          "label": "Turn",
+          "triggerAtMin": 80,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 70,
+            "newWindSpeedKmh": 35
+          }
+        }
+      ],
+      "minute": 10,
+      "failed": "AG-01",
+      "count": 2,
+      "increase": 5,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410023,
+      "condition": "multiple",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-02",
+      "count": 2,
+      "increase": 8,
+      "spots": [
+        {
+          "row": 26,
+          "col": 46
+        },
+        {
+          "row": 10,
+          "col": 44
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410024,
+      "condition": "delayed",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 60,
+      "failed": "AG-03",
+      "count": 2,
+      "increase": 12,
+      "spots": [
+        {
+          "row": 26,
+          "col": 45
+        },
+        {
+          "row": 10,
+          "col": 45
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410025,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-05",
+      "count": 1,
+      "increase": 5,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410026,
+      "condition": "extreme_dry",
+      "weather": {
+        "temperatureC": 43,
+        "humidityPct": 8,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.06,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-06",
+      "count": 1,
+      "increase": 8,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410027,
+      "condition": "strong_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 46,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-01",
+      "count": 1,
+      "increase": 12,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410028,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "30",
+          "label": "Turn",
+          "triggerAtMin": 50,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 320,
+            "newWindSpeedKmh": 15
+          }
+        },
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "70",
+          "label": "Turn",
+          "triggerAtMin": 90,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 120,
+            "newWindSpeedKmh": 35
+          }
+        }
+      ],
+      "minute": 20,
+      "failed": "AG-02",
+      "count": 1,
+      "increase": 15,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410029,
+      "condition": "multiple",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 20,
+      "failed": "AG-03",
+      "count": 1,
+      "increase": 20,
+      "spots": [
+        {
+          "row": 26,
+          "col": 46
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410030,
+      "condition": "delayed",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 50,
+      "failed": "AG-04",
+      "count": 1,
+      "increase": 25,
+      "spots": [
+        {
+          "row": 24,
+          "col": 46
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410031,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-06",
+      "count": 2,
+      "increase": 15,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410032,
+      "condition": "extreme_dry",
+      "weather": {
+        "temperatureC": 43,
+        "humidityPct": 8,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.06,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-01",
+      "count": 2,
+      "increase": 20,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410033,
+      "condition": "strong_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 46,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-02",
+      "count": 2,
+      "increase": 25,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410034,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "30",
+          "label": "Turn",
+          "triggerAtMin": 60,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 10,
+            "newWindSpeedKmh": 15
+          }
+        },
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "70",
+          "label": "Turn",
+          "triggerAtMin": 100,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 170,
+            "newWindSpeedKmh": 35
+          }
+        }
+      ],
+      "minute": 30,
+      "failed": "AG-03",
+      "count": 2,
+      "increase": 5,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410035,
+      "condition": "multiple",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 30,
+      "failed": "AG-04",
+      "count": 2,
+      "increase": 8,
+      "spots": [
+        {
+          "row": 24,
+          "col": 47
+        },
+        {
+          "row": 8,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410036,
+      "condition": "delayed",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 60,
+      "failed": "AG-05",
+      "count": 2,
+      "increase": 12,
+      "spots": [
+        {
+          "row": 25,
+          "col": 45
+        },
+        {
+          "row": 9,
+          "col": 43
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410037,
+      "condition": "normal",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-01",
+      "count": 1,
+      "increase": 5,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410038,
+      "condition": "extreme_dry",
+      "weather": {
+        "temperatureC": 43,
+        "humidityPct": 8,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.06,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-02",
+      "count": 1,
+      "increase": 8,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410039,
+      "condition": "strong_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 46,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-03",
+      "count": 1,
+      "increase": 12,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410040,
+      "condition": "variable_wind",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        }
+      ],
+      "events": [
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "30",
+          "label": "Turn",
+          "triggerAtMin": 40,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 60,
+            "newWindSpeedKmh": 15
+          }
+        },
+        {
+          "enabled": true,
+          "type": "wind_reversal",
+          "id": "70",
+          "label": "Turn",
+          "triggerAtMin": 80,
+          "triggered": false,
+          "params": {
+            "newWindFromDeg": 220,
+            "newWindSpeedKmh": 35
+          }
+        }
+      ],
+      "minute": 10,
+      "failed": "AG-04",
+      "count": 1,
+      "increase": 15,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410041,
+      "condition": "multiple",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 10,
+      "failed": "AG-05",
+      "count": 1,
+      "increase": 20,
+      "spots": [
+        {
+          "row": 26,
+          "col": 46
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "seed": 410042,
+      "condition": "delayed",
+      "weather": {
+        "temperatureC": 31,
+        "humidityPct": 28,
+        "windSpeedKmh": 24,
+        "windFromDeg": 225,
+        "fuelMoisture": 0.22,
+        "missingMeasurements": false,
+        "lastUpdatedMin": 0
+      },
+      "ignitions": [
+        {
+          "row": 37,
+          "col": 24
+        },
+        {
+          "row": 38,
+          "col": 25
+        },
+        {
+          "row": 36,
+          "col": 25
+        },
+        {
+          "row": 7,
+          "col": 8
+        },
+        {
+          "row": 51,
+          "col": 49
+        },
+        {
+          "row": 20,
+          "col": 31
+        },
+        {
+          "row": 60,
+          "col": 4
+        },
+        {
+          "row": 60,
+          "col": 59
+        },
+        {
+          "row": 4,
+          "col": 59
+        },
+        {
+          "row": 42,
+          "col": 10
+        }
+      ],
+      "events": [],
+      "minute": 50,
+      "failed": "AG-06",
+      "count": 1,
+      "increase": 25,
+      "spots": [
+        {
+          "row": 24,
+          "col": 42
+        }
+      ]
+    }
+  ],
+  "excluded": []
+}

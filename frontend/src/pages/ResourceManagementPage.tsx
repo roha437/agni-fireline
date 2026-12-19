@@ -207,7 +207,7 @@ export function ResourceManagementPage() {
                       {d.agentName} <span className="text-[#5BAFF9] font-mono">→ R{d.targetCell.row} C{d.targetCell.col}</span>
                     </span>
                     <span className="font-mono text-[10.5px] text-[#B9DEFF]/75 tabular-nums">
-                      {formatSimClock(d.timestampMin)} · Risk {Math.round(d.predictedRisk * 100)}% · ETA {d.estimatedTravelMin}m
+                      {formatSimClock(d.timestampMin)} · Risk {d.allocation?.probability===null?'n/a':Math.round(d.predictedRisk * 100)+'%'} · ETA {d.estimatedTravelMin}m
                     </span>
                   </div>
                   <p className="text-[#B9DEFF]/88 leading-snug">{d.reason}</p>

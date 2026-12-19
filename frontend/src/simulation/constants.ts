@@ -113,6 +113,10 @@ export const STRATEGY_META: Record<StrategyId, { label: string; shortLabel: stri
     shortLabel: 'B · Nearest',
     description: 'Dispatches the nearest eligible available unit to the nearest burning cell.',
   },
+  agni_predictive: {
+    label:'AGNI Predictive Allocation', shortLabel:'D / AGNI ML',
+    description:'Trained next-step threat scores, reachable fire fronts and dispatch costs. Requires Python ML.',
+  },
   predictive_optimised: {
     label: 'Predictive Optimised',
     shortLabel: 'C · Optimised',

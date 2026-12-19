@@ -45,3 +45,11 @@ To regenerate the screenshots after building, activate an existing version 2 mod
 ~~~powershell
 .\.venv\Scripts\python.exe -m backend.tests.visual_check
 ~~~
+
+## Part 4A dispatch demo
+
+Use the startup commands above. Skip training. Keep synthetic mode and verify the active model is agni_fusion 2-d901a371. In Live Simulation select AGNI Predictive Allocation and Next step. Expand its summary to see actual targets, next-step peak neighbour probabilities, ETA, costs and selection reasons. Toggle the advisory layer separately. Stop Python to see dispatch pause on a required batch. Select Use local optimised to proceed offline.
+
+For the original challenge use Predictive Optimised, step once and trigger Wind Shift with defaults. For a matched predictive comparison open Stress, choose adaptive or original versus AGNI Predictive, select a failure, gust and one to four new fires. Zero means current time. A future minute simulates intermediate steps. Leave the first site blank or enter zero-based row,col at least 16 cells from burning cells. Close Stress and trigger. White rings mark spots and amber marks the failed unit. Run or step both, export and keep the right branch. Strategy Comparison also supports AGNI in 2-way mode.
+
+For repeatable delayed losses inspect seed 410006 in reports/dispatch-v1/runs.csv and reproduce with the benchmark command in WIND_SHIFT_RESULTS.md. The default live ignition pattern can be contained before a delayed shift.

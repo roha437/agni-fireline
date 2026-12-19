@@ -19,12 +19,12 @@ export interface StrategyArenaState {
 }
 
 /**
- * Creates three strictly isolated simulation states sharing identical terrain,
+ * Creates four strictly isolated simulation states sharing identical terrain,
  * ignitions, initial weather, agent spawns, scenario events, and seed.
  * Mutating one strategy never affects another.
  */
 export function createStrategyArena(baseConfig: SimulationConfig): StrategyArenaState {
-  const strategies: StrategyId[] = ['no_intervention', 'baseline_nearest', 'predictive_optimised'];
+  const strategies: StrategyId[] = ['no_intervention', 'baseline_nearest', 'predictive_optimised','agni_predictive'];
   const states = {} as Record<StrategyId, SimulationState>;
 
   for (const s of strategies) {
@@ -49,8 +49,9 @@ export function createStrategyArena(baseConfig: SimulationConfig): StrategyArena
   };
 }
 
-export function stepStrategyArena(arena: StrategyArenaState): StrategyArenaState {
+export function stepStrategyArena(arena: StrategyArenaState,ml?:SimulationState): StrategyArenaState {
   const nextStates: Record<StrategyId, SimulationState> = {
+    agni_predictive:ml??arena.states.agni_predictive,
     no_intervention: advanceSimulationStep(arena.states.no_intervention),
     baseline_nearest: advanceSimulationStep(arena.states.baseline_nearest),
     predictive_optimised: advanceSimulationStep(arena.states.predictive_optimised),
@@ -86,14 +87,15 @@ export function buildStrategyComparison(
     };
   };
 
-  const runs: Record<StrategyId, StrategyRunSummary> = {
+  const runs:StrategyComparison['runs'] = {
+    ...([baselineStrategy,optimisedStrategy].includes('agni_predictive')?{agni_predictive:summarize('agni_predictive')}:{}),
     no_intervention: summarize('no_intervention'),
     baseline_nearest: summarize('baseline_nearest'),
     predictive_optimised: summarize('predictive_optimised'),
   };
 
-  const base = runs[baselineStrategy].finalMetrics;
-  const opt = runs[optimisedStrategy].finalMetrics;
+  const base = runs[baselineStrategy]!.finalMetrics;
+  const opt = runs[optimisedStrategy]!.finalMetrics;
 
   return {
     experimentSeed: arena.seed,

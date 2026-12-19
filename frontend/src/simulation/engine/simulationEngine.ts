@@ -761,7 +761,7 @@ export function advanceSimulationStep(prevState: SimulationState): SimulationSta
 }
 
 // Deterministic operations before the first spread draw. Always runs on a clone.
-export function prepareSpread(prevState: SimulationState) {
+export function beginStep(prevState: SimulationState) {
   const state = cloneSimulationState(prevState);
   state.step += 1;
   state.elapsedMin += STEP_MINUTES; // Exactly 10 virtual minutes
@@ -776,12 +776,24 @@ export function prepareSpread(prevState: SimulationState) {
     }
   }
 
+  return {state,newEvents};
+}
+
+export function completePlannedStep(state:SimulationState,prev:SimulationState,events:SimulationEvent[]){
+  advanceAgents(state,events);
+  return finishStep(state,prev,events);
+}
+
+export function prepareSpread(prevState: SimulationState) {
+  const {state,newEvents}=beginStep(prevState);
   planDispatch(state, newEvents);
   advanceAgents(state, newEvents);
   return {state,newEvents};
 }
 
 export function planDispatch(state: SimulationState, newEvents: SimulationEvent[]) {
+  if(state.config.strategy==='agni_predictive') throw Error('AGNI Predictive Allocation requires a live model batch');
+  delete state.dispatch;
   const shift = state.shift;
   if (shift) updatePredictedArrivalTimes(state.cells, state.weather);
   const sector = shift?.adaptive ? (p: {row:number;col:number}) => {
@@ -819,6 +831,7 @@ function advanceAgents(state: SimulationState, newEvents: SimulationEvent[]) {
   for (const ag of state.agents) {
     if (!ag.available || ag.state === 'unavailable') continue;
 
+    if(state.config.strategy==='agni_predictive' && ag.remainingCooldownSteps>0 && ['available','assigned','moving','suppressing'].includes(ag.state))ag.state='cooldown';
     if (ag.state === 'cooldown') {
       ag.remainingCooldownSteps = Math.max(0, ag.remainingCooldownSteps - 1);
       if (ag.remainingCooldownSteps === 0) {
@@ -875,12 +888,12 @@ function advanceAgents(state: SimulationState, newEvents: SimulationEvent[]) {
       while (stepsTaken < moveBudget && ag.route.length > 0) {
         const hop = ag.route[0];
         const distance = Math.hypot(hop.row-ag.position.row,hop.col-ag.position.col);
-        if (state.shift && (stepsTaken + distance > moveBudget || distance > 1.415)) break;
+        if ((state.shift || state.config.strategy==='agni_predictive') && (stepsTaken + distance > moveBudget || distance > 1.415)) break;
         const nextPt = ag.route.shift()!;
         const stepDist = Math.hypot(nextPt.row - ag.position.row, nextPt.col - ag.position.col) * CELL_SIZE_M;
         ag.travelDistanceM += stepDist;
         ag.position = nextPt;
-        stepsTaken += state.shift ? distance : 1;
+        stepsTaken += state.shift || state.config.strategy==='agni_predictive' ? distance : 1;
       }
       ag.estimatedArrivalMin = Math.ceil(ag.route.length / moveBudget) * STEP_MINUTES;
 

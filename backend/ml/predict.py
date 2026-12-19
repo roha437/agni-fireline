@@ -1,3 +1,4 @@
+from time import perf_counter
 import pandas as pd
 from . import model_registry as registry
 
@@ -14,5 +15,6 @@ def predict(key, rows, exposure=False):
     if any(set(row) != set(features) for row in rows):
         raise ValueError("Expected exactly these features: " + ", ".join(features))
     model = registry.load(meta["id"])
+    start = perf_counter()
     p = model.predict_proba(pd.DataFrame(rows, columns=features))[:, 1]
-    return dict(modelId=meta["id"],name=meta["name"],version=meta["version"],horizonMin=10, probabilities=p.tolist(), datasetSource=meta["datasetSource"])
+    return dict(inferenceMs=(perf_counter()-start)*1000,modelId=meta["id"],name=meta["name"],version=meta["version"],horizonMin=10, probabilities=p.tolist(), datasetSource=meta["datasetSource"])

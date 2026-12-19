@@ -85,6 +85,7 @@ export function allocateAgents(
   sector?: (p: Coordinates) => number,
 ): AllocationOutput {
   const decisions: AgentDecision[] = [];
+  if(strategy==='agni_predictive') throw Error('Model batch required');
   if (strategy === 'no_intervention') {
     return { decisions };
   }

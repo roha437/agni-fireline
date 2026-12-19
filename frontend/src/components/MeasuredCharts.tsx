@@ -55,7 +55,7 @@ export function ExperimentCharts(){
   return <section className="chart-grid text-xs">
     {pair&&<article className="chart-box">
       <h3>Last Wind Shift / seed {pair.seed} / +{pair.elapsedAfterShift} min</h3>
-      <p>Original (blue) vs adaptive (teal) / synthetic</p>
+      <p>{pair.results[0].policy} (blue) vs {pair.results[1].policy} (teal) / synthetic</p>
       {Object.entries(measures).map(([key,label])=>{
         const values=pair.results.map(r=>r[key as keyof typeof measures]);
         const scale=Math.max(.001,...values.map(v=>v??0));

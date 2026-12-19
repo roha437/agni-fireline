@@ -1,5 +1,6 @@
 import {useForecast,ForecastStatus,LayerPicker,type Layer} from '../components/simulation/ForecastLayer';
 import {updatePredictedArrivalTimes} from '../simulation/engine/simulationEngine';
+import {DispatchPanel} from '../components/simulation/DispatchPanel';
 import { WindShift } from '../components/simulation/WindShift';
 import { useMemo, useState,useEffect } from 'react';
 import {
@@ -267,6 +268,8 @@ export function LiveSimulationPage() {
           </div>
         </div>
 
+        <DispatchPanel state={simulation} live/>
+        {simulation.shift?.adaptive&&<span>Adaptive / two regions</span>}
         <WindShift onCompare={setComparing}/>
         <button onClick={()=>setInspect(!inspect)} aria-pressed={inspect}>Inspector</button>
         <button onClick={presentMode} className="ml-auto">{present?'Exit presentation':'Present'}</button>

@@ -15,7 +15,7 @@ export function shiftReport(pair:Pair){
   const {before:b,original:o,adaptive:a}=pair;
   const results=[o,a].map(s=>{
     const m=s.metrics;
-    return {policy:s===o?'Original / '+o.config.strategy:'Adaptive / two-region allocation',
+    return {dispatch:s.dispatch,policy:pair.labels?.[s===o?0:1]??(s===o?'Original / '+o.config.strategy:'Adaptive / two-region allocation'),
       strategy:s.config.strategy,extraBurnedHa:m.burnedAreaHa-b.burnedAreaHa,
       additionalAffectedHa:m.affectedAreaHa-b.affectedAreaHa,
       used:+(m.resourcesConsumed-b.resourcesConsumed).toFixed(2),
@@ -27,7 +27,7 @@ export function shiftReport(pair:Pair){
   });
   return {synthetic:true,seed:pair.seed,startMinute:pair.start,elapsedAfterShift:a.elapsedMin-pair.start,
     windBefore:pair.wind,windAfter:a.weather,disruptionWeather:pair.afterWind,shift:a.shift,before:b,
-    firstReplanMs:pair.latency,results,limitations:'Synthetic simulation only. No refills. Advisory layers do not drive dispatch.'};
+    firstReplanMs:pair.latency,results,limitations:'Synthetic simulation only. No refills. Layer selection is independent of dispatch. Only AGNI Predictive Allocation uses model scores.'};
 }
 
 export function comparisonCsv(report:ReturnType<typeof shiftReport>){
