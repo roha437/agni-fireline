@@ -1,0 +1,46 @@
+import json
+from uuid import uuid4
+import joblib
+from ..data.schemas import ROOT
+
+RUNS = ROOT / "models/runs"
+
+
+def write(path, value):
+    tmp = path.with_suffix("." + uuid4().hex)
+    tmp.write_text(json.dumps(value, indent=2, allow_nan=False))
+    tmp.replace(path)
+
+
+def save(model, metadata):
+    RUNS.mkdir(parents=True, exist_ok=True)
+    key = metadata["id"]
+    joblib.dump(model, RUNS / f"{key}.joblib")
+    write(RUNS / f"{key}.json", metadata)
+
+
+def registry():
+    active = RUNS / "active"
+    key = json.loads(active.read_text()) if active.exists() else None
+    models = [json.loads(p.read_text()) for p in RUNS.glob("*.json")]
+    for model in models:
+        model["status"] = "active" if model["id"] == key else "trained"
+    return dict(activeModelId=key, models=models,
+                evaluations={m["id"]: m["testMetrics"] for m in models})
+
+
+def lookup(key=None):
+    data = registry()
+    for model in data["models"]:
+        if model["id"] == (key or data["activeModelId"]):
+            return model
+    raise ValueError("Unknown model or no active model")
+
+
+def activate(key):
+    write(RUNS / "active", lookup(key)["id"])
+    return registry()
+
+
+def load(key):
+    return joblib.load(RUNS / (lookup(key)["id"] + ".joblib"))
