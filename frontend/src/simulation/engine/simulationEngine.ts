@@ -996,7 +996,7 @@ function advanceAgents(state: SimulationState, newEvents: SimulationEvent[]) {
 
 }
 
-function finishStep(state: SimulationState, prevState: SimulationState, newEvents: SimulationEvent[]) {
+export function finishStep(state: SimulationState, prevState: SimulationState, newEvents: SimulationEvent[]) {
   // 4. Synchronous double-buffered wildfire propagation
   // Read strictly from `prevCells`, write into `nextFireState`, `nextIntensity`, `nextFuel`, `nextBurnMin`
   const prevCells = state.cells;

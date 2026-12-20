@@ -260,7 +260,7 @@ header:has(~ main[data-page="live-simulation"]) {height:44px}
   background:var(--ops-bg);border:var(--ops-line);border-radius:var(--ops-radius);box-shadow:var(--ops-shadow);padding:7px
 }
 .live-controls>div>div {gap:4px}
-.live-controls [aria-label="Intervention strategy"] {width:144px}
+.live-controls [aria-label="Intervention strategy"] {width:213px}
 .live-controls .border-l button {padding:4px;border:none;background:transparent}
 .live-controls .border-l button.bg-\[\#1579E6\] {background:#1579E6}
 .shift-trigger [role=alert] {position:absolute;top:95px;right:20px;z-index:35;background:#692b2a}
@@ -358,3 +358,26 @@ header:has(~ main[data-page="live-simulation"]) [aria-label="Reset scenario"] {d
 .paired .dispatch-details>div {position:fixed;right:1rem;bottom:8rem;max-width:min(24rem,92vw)}
 .shift-trigger details input,.shift-trigger details select {background:#0a1f44;color:#eaf6ff;padding:4px;border:1px solid #5baff966;border-radius:5px}
 .shift-trigger details label {display:flex;justify-content:space-between;align-items:center;gap:1rem}
+
+.forecast-room{color:#B9DEFF;font-size:13px;line-height:1.65;display:grid;gap:12px}
+.forecast-full{position:fixed;inset:0;z-index:1000;overflow:auto;padding:16px;background:#0A1F44;align-content:start}
+.fc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.forecast-room :is(h2,h3,strong){font-weight:700;color:#EAF6FF;font-size:16px}
+.forecast-room :is(select,input,button){background:#0A1F44;color:#EAF6FF;padding:5px 9px;border:1px solid #5BAFF966;border-radius:7px}
+.forecast-room button:is([aria-pressed=true],.gb-btn-primary){background:#1579E6}
+.forecast-room button:disabled{opacity:.5}
+.forecast-room input{width:92px}
+.fc-columns{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(300px,30%)}
+.fc-columns aside{display:grid;align-content:start;gap:10px}
+.fc-map{height:clamp(390px,60vh,820px);margin:8px 0}
+.fc-bars{display:flex;height:48px;align-items:end;gap:1px;border-bottom:1px solid #5BAFF9;margin:6px 0}
+.fc-bars i{flex:1;background:#5BAFF9}
+@media(max-width:1000px){.fc-columns{display:block}}
+
+.live-room .dispatch-details>div{position:fixed;right:1rem;bottom:3rem;max-width:min(24rem,92vw)}
+.presenting .tools :is(button,select),.presenting .operation,.presenting .telemetry{font-size:14px}
+.forecast-room select{max-width:100%}
+.forecast-room .fc-columns>section{min-width:0}
+.fc-zone{border-top:1px solid #5BAFF944;padding-block:5px}
+.fc-zone summary{color:#EAF6FF}
+.forecast-room progress{accent-color:#5BAFF9}

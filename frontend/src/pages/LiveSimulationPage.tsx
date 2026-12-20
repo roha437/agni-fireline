@@ -290,7 +290,7 @@ export function LiveSimulationPage() {
           <div className="operation">
             <h3>Spread advisory</h3>
             <LayerPicker layer={layer} change={setLayer}/>
-            {ml?(replayStepIndex!==null?'Exit replay for live forecasts':<ForecastStatus value={forecast}/>):<p>{layer==='heuristic'?'Heuristic score / gold 0.42+, orange 0.6+, red 0.78+':'Predictions disabled'}</p>}
+            {ml?(replayStepIndex!==null?'Exit replay for live forecasts':<ForecastStatus value={forecast}/>):<p>{layer==='heuristic'?'Heuristic score / gold 0.42+, orange 0.6+, red 0.78+':'Map overlay disabled'}</p>}
             <p>Eligible neighbours <b>{m.adjacentExposure}</b></p>
             <p title="Unburned cells above the threshold before proximity boost">Background &ge;0.65 <b>{m.backgroundHigh}</b></p>
             <p>Heuristic &ge;0.65 <b>{m.highRiskCells}</b></p>

@@ -53,3 +53,12 @@ Use the startup commands above. Skip training. Keep synthetic mode and verify th
 For the original challenge use Predictive Optimised, step once and trigger Wind Shift with defaults. For a matched predictive comparison open Stress, choose adaptive or original versus AGNI Predictive, select a failure, gust and one to four new fires. Zero means current time. A future minute simulates intermediate steps. Leave the first site blank or enter zero-based row,col at least 16 cells from burning cells. Close Stress and trigger. White rings mark spots and amber marks the failed unit. Run or step both, export and keep the right branch. Strategy Comparison also supports AGNI in 2-way mode.
 
 For repeatable delayed losses inspect seed 410006 in reports/dispatch-v1/runs.csv and reproduce with the benchmark command in WIND_SHIFT_RESULTS.md. The default live ignition pattern can be contained before a delayed shift.
+
+## Final judging route
+
+Start with a fresh browser profile, the local synthetic engine, seed 202601, Predictive Optimised and T+0. Skip training. Confirm the active model in the lab.
+
+1. Open Predictive Intelligence, Full screen, physics without future suppression, seed 417 and 30 futures. Run once. Compare +10, +30 and +60. At +60 use Inspect peak cell, then switch to Arrival time and Uncertainty. Show the separate environmental index and the ML next-step layer.
+2. Return to Live Simulation. Click Next step once, Focus fire and ML probability. Keep the default +12 km/h and local comparison. Trigger Wind Shift. Select ML probability in the dialog and Compare shift risk. The verified 10-pair synthetic outlook moved from 12.2 to 16.3 expected affected hectares at +60, with 20 new cells crossing the 20% threshold. It used both snapshots at minute 10. This is a combined event under frozen future intervention.
+3. Run both, inspect containment and resource differences, export, then Keep adapted run. On historical 202601 both local policies contained in 50 additional minutes with zero extra burnout. Use the independent totals to discuss differences across many incidents.
+4. Open Strategy Comparison, 2-way, select D / AGNI ML and Step +10 min. Inspect a decision. Show Reports and the independent benchmark. For an offline backup choose the local planner and 10-member physics forecast. See the [timed script](JUDGE_PRESENTATION.md) and [rendered fallback](../reports/final-demo/).

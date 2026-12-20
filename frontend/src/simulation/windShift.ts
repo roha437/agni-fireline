@@ -62,7 +62,7 @@ export function startShift(live:SimulationState, increase=12, stress:Stress={}) 
     branch.history=[...branch.history.slice(0,-1),buildSnapshot(branch)];
   }
   disrupted.events=[s.events[0],...disrupted.events].slice(0,120);
-  return {original:s,adaptive,disrupted,before:live.metrics,wind:live.weather,latency,originalLatency,adaptiveDispatchMs,afterWind:{...w},start:s.elapsedMin,seed:s.config.seed};
+  return {original:s,adaptive,disrupted,preShift:live,before:live.metrics,wind:live.weather,latency,originalLatency,adaptiveDispatchMs,afterWind:{...w},start:s.elapsedMin,seed:s.config.seed};
 }
 export type Pair=ReturnType<typeof startShift>&{labels?:string[]};
 export function advancePair(p:Pair):Pair {

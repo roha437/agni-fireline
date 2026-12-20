@@ -1,0 +1,152 @@
+[
+  {
+    "settings": {
+      "seed": 417,
+      "size": 10,
+      "mode": "physics"
+    },
+    "ms": 517.3662,
+    "generated": "2026-12-19T23:36:38.457Z",
+    "minute": 0,
+    "scenario": 202601,
+    "weather": {
+      "temperatureC": 31,
+      "humidityPct": 28,
+      "windSpeedKmh": 24,
+      "windFromDeg": 225,
+      "fuelMoisture": 0.22,
+      "missingMeasurements": false,
+      "lastUpdatedMin": 0
+    },
+    "strategy": "no_intervention",
+    "beforeRSS": 67842048,
+    "afterRSS": 138866688,
+    "peakKiB": 138428,
+    "frames": [
+      {
+        "minutes": 10,
+        "expectedAffected": 4.2,
+        "expectedBurned": 0,
+        "p10": 0,
+        "median": 0,
+        "p90": 0
+      },
+      {
+        "minutes": 30,
+        "expectedAffected": 7.2,
+        "expectedBurned": 0,
+        "p10": 0,
+        "median": 0,
+        "p90": 0
+      },
+      {
+        "minutes": 60,
+        "expectedAffected": 11.9,
+        "expectedBurned": 5,
+        "p10": 3.9,
+        "median": 5,
+        "p90": 6.199999999999999
+      }
+    ]
+  },
+  {
+    "settings": {
+      "seed": 417,
+      "size": 30,
+      "mode": "physics"
+    },
+    "ms": 1657.8486,
+    "generated": "2026-12-19T23:36:40.118Z",
+    "minute": 0,
+    "scenario": 202601,
+    "weather": {
+      "temperatureC": 31,
+      "humidityPct": 28,
+      "windSpeedKmh": 24,
+      "windFromDeg": 225,
+      "fuelMoisture": 0.22,
+      "missingMeasurements": false,
+      "lastUpdatedMin": 0
+    },
+    "strategy": "no_intervention",
+    "beforeRSS": 138887168,
+    "afterRSS": 206848000,
+    "peakKiB": 202648,
+    "frames": [
+      {
+        "minutes": 10,
+        "expectedAffected": 4.333333333333333,
+        "expectedBurned": 0,
+        "p10": 0,
+        "median": 0,
+        "p90": 0
+      },
+      {
+        "minutes": 30,
+        "expectedAffected": 7.2,
+        "expectedBurned": 0,
+        "p10": 0,
+        "median": 0,
+        "p90": 0
+      },
+      {
+        "minutes": 60,
+        "expectedAffected": 11.133333333333333,
+        "expectedBurned": 5.133333333333334,
+        "p10": 3,
+        "median": 5,
+        "p90": 7
+      }
+    ]
+  },
+  {
+    "settings": {
+      "seed": 417,
+      "size": 100,
+      "mode": "physics"
+    },
+    "ms": 3676.6241999999997,
+    "generated": "2026-12-19T23:36:43.796Z",
+    "minute": 0,
+    "scenario": 202601,
+    "weather": {
+      "temperatureC": 31,
+      "humidityPct": 28,
+      "windSpeedKmh": 24,
+      "windFromDeg": 225,
+      "fuelMoisture": 0.22,
+      "missingMeasurements": false,
+      "lastUpdatedMin": 0
+    },
+    "strategy": "no_intervention",
+    "beforeRSS": 206942208,
+    "afterRSS": 208035840,
+    "peakKiB": 208640,
+    "frames": [
+      {
+        "minutes": 10,
+        "expectedAffected": 4.12,
+        "expectedBurned": 0,
+        "p10": 0,
+        "median": 0,
+        "p90": 0
+      },
+      {
+        "minutes": 30,
+        "expectedAffected": 6.89,
+        "expectedBurned": 0,
+        "p10": 0,
+        "median": 0,
+        "p90": 0
+      },
+      {
+        "minutes": 60,
+        "expectedAffected": 10.92,
+        "expectedBurned": 4.91,
+        "p10": 3,
+        "median": 5,
+        "p90": 7
+      }
+    ]
+  }
+]

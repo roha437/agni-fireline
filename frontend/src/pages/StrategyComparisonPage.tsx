@@ -208,7 +208,7 @@ export function StrategyComparisonPage() {
 
               <DispatchPanel state={st}/>
               {strat==='agni_predictive'&&error&&<div role="alert">{error}</div>}
-              <div className="h-[260px] lg:h-[290px]">
+              <div className="h-[320px] lg:h-[380px]">
                 <FireMapCanvas
                   state={st}
                   compact

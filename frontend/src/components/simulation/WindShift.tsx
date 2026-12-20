@@ -1,3 +1,4 @@
+import {ShiftOutlook} from './ShiftOutlook';
 import {DispatchPanel} from './DispatchPanel';
 import {stepPolicy,predictiveBranch} from '../../services/dispatch';
 import { useState, useEffect, useRef } from 'react';
@@ -143,7 +144,7 @@ export function WindShift({onCompare}:{onCompare?:(open:boolean)=>void}){
         {layer==='heuristic' && <div>Heuristic &ge;0.65: {m.highRiskCells} / background only: {m.backgroundHigh}</div>}
       </section>
     })}</div>
-    <footer>{error&&<div role="alert">{error}</div>}
+    <footer><ShiftOutlook before={pair.preShift} after={pair.disrupted}/>{error&&<div role="alert">{error}</div>}
       <div>Active fire <b className="text-orange-400">orange</b> / critical <b className="text-red-400">red</b> / suppressed <b className="text-cyan-300">cyan</b> / burned charcoal / white spots / amber failure / risk layers advisory / no refills / simulation-only</div>
       {done&&<div className="verdict"><b>Final differences<br/>Left minus right</b>
         {(Object.keys(measures) as (keyof typeof measures)[]).slice(0,5).map(k=>{

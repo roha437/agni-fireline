@@ -3,11 +3,11 @@ import {useAgniStore} from '../../store/useAgniStore';
 import type {SimulationState} from '../../types/domain';
 import type {Forecast} from '../../services/propagation';
 
-export function useForecast(state:SimulationState|null,enabled:boolean) {
+export function useForecast(state:SimulationState|null,enabled:boolean,version='') {
   const url=useAgniStore(s=>s.settings.backendUrl);
   const worker=useRef<Worker|null>(null);
   const seq=useRef(0);
-  const [response,setResponse]=useState<{state:SimulationState;url:string;result?:Forecast;error?:string}>();
+  const [response,setResponse]=useState<{state:SimulationState;url:string;version:string;result?:Forecast;error?:string}>();
   useEffect(()=>{
     if(!enabled) return;
     const instance=new Worker(new URL('../../services/forecast.worker.ts',import.meta.url),{type:'module'});
@@ -20,13 +20,13 @@ export function useForecast(state:SimulationState|null,enabled:boolean) {
     if(!instance||!state||!enabled) return;
     const id=++seq.current;
     instance.onmessage=({data})=>{
-      if(data.id===id) setResponse({state,url,result:data.result,error:data.error});
+      if(data.id===id) setResponse({state,url,version,result:data.result,error:data.error});
     };
-    instance.onerror=()=>setResponse({state,url,error:'Forecast worker unavailable'});
+    instance.onerror=()=>setResponse({state,url,version,error:'Forecast worker unavailable'});
     instance.postMessage({id,url,state:{...state,history:[],events:[],decisions:[]}});
     return ()=>{instance.onmessage=null;instance.postMessage({id,state:null})};
-  },[state,url,enabled]);
-  return enabled && response?.state===state && response?.url===url ? response : undefined;
+  },[state,url,enabled,version]);
+  return enabled && response?.state===state && response?.url===url && response?.version===version ? response : undefined;
 }
 
 export const MlStatus=createContext('Checking');

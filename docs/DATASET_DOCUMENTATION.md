@@ -29,3 +29,19 @@ For the calibrated protocol, backend/export.cjs uses the existing simulator. One
 The 50-run configuration included 8 steady, 19 reversal, 12 gust and 11 failure scenarios. The 100-run configuration included 18 steady, 31 reversal, 25 gust and 26 failure scenarios. These are assigned conditions. An early extinction may prevent a scheduled change. Configuration, ignition indices, seeds and partition membership are saved with each report.
 
 Use 10-200 scenarios and 2-36 steps. Node exports one world at a time. Compact JSON records contain only exposure features, label and group, plus scenario configuration. Data are cached under data/synthetic/experiments by source fingerprint, seed and step count. Only exposure tables accumulate in Python. The two reports used a fingerprint including renderer and test sources. Those unrelated files are now excluded. All 150 exports were replayed and matched byte for byte under the revised key.
+
+## Historical cell observations for future ignition studies
+
+The optional read-only checker accepts one UTF-8 CSV with headers or JSON array of records per grid and source. It operates independently of the five-table scenario importer. No official observations have been supplied.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m backend.data.observations observations.csv --source "Provider and release" --mapping columns.json
+~~~
+
+Omit --mapping for canonical headers. A mapping file such as {"wind_direction_deg":"bearing","initial_ignition":"new_start"} maps canonical names to source columns. The CLI prints provenance, file digest, field mapping and counts. The Python function observations returns the normalized rows and that report. Preserve original files, licensing, survey coverage, projection, grid registration, timestamp conventions and the report together.
+
+- Provide cell_id, row and column (integers 0 through 63 for coordinates), timestamp (ISO 8601 with timezone), elevation_m, slope_degrees, vegetation_type, vegetation_density and fuel_moisture (both fractions).
+- Provide temperature_c, humidity_pct, wind_speed_kmh, wind_direction_deg (FROM in [0,360)) and fire_state at observation time. Use unburned, burning, burned, suppressed or non_burnable.
+- Optional initial_ignition must be present throughout a labelled file. Use 1 for a documented independent start on a currently unburned cell within the following ten minutes. Use 0 for confirmed absence in a fully observed interval. Omit the field for unlabelled data. Never convert missing reports, simulated ignition coordinates or fire spread into independent occurrence labels.
+
+The checker rejects duplicate cell times and inconsistent coordinates. It cannot establish observational completeness or ignition cause. Before any future training, restrict to eligible unburned cells, verify labels independently, exclude post-event information and hold out independent spatial and temporal groups. No classifier is fit or activated by this command.

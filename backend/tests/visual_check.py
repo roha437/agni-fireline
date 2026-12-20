@@ -17,7 +17,7 @@ from backend.data.schemas import ROOT
 from .browser_smoke import SCRIPT
 
 dist = ROOT/"frontend/dist"
-folder = ROOT/"reports/dispatch-v1/screenshots"
+folder = ROOT/"reports/final-demo"
 
 
 def check(browser):
@@ -57,6 +57,35 @@ def check(browser):
     size(1536,864)
     js("until(()=>document.querySelector('canvas')!==null,'Mission')")
     shot("mission-control")
+    click("Predictive Intelligence")
+    click("Full screen")
+    shot("dashboard")
+    click("Run forecast")
+    click("Cancel forecast")
+    assert js("document.body.innerText.includes('Forecast cancelled')")
+    click("Run forecast")
+    js("until(()=>document.querySelector('[data-forecast]')!==null,'Ensemble')")
+    for minutes in [10,30,60]:
+        click(f"+{minutes} min")
+        assert js("document.querySelector('[data-forecast]').dataset.forecast")==str(minutes)
+        shot(f"forecast-{minutes}")
+    def layer(value):
+        js("""(()=>{const s=document.querySelector('select[aria-label="Forecast layer"]');
+        s.value="""+json.dumps(value)+""";s.dispatchEvent(new Event('change',{bubbles:true}))})()""")
+    js("document.querySelector('.fc-zone summary').click()")
+    click("Inspect peak cell")
+    shot("region")
+    layer("Arrival time")
+    shot("arrival")
+    layer("Uncertainty")
+    shot("uncertainty")
+    layer("Environmental ignition susceptibility \u2014 heuristic")
+    assert js("document.body.innerText.includes('Index diamonds')")
+    shot("susceptibility")
+    layer("ML next step")
+    js("until(()=>!!document.querySelector('.fc-zone'),'Immediate model regions')")
+    shot("model-layer")
+    click("Exit full screen")
     click("Live Simulation")
     for w,h in [(1920,1080),(1536,864),(1366,768)]:
         size(w,h)
@@ -81,6 +110,9 @@ def check(browser):
     click("Trigger Wind Shift")
     js("document.querySelector('[role=dialog] .layer-picker button:last-child').click()")
     js("until(()=>document.querySelectorAll('.paired .prediction').length===2,'Comparison')")
+    click("Compare shift risk")
+    js("until(()=>document.querySelector('[data-shift-outlook]').innerText.includes('Combined shift'),'Matched shift outlook')")
+    print(js("document.querySelector('[data-shift-outlook]').innerText"))
     shot("wind-shift")
     click("Run both")
     js("until(()=>!!document.querySelector('.verdict'),'Outcome')")
@@ -116,6 +148,13 @@ def check(browser):
     click("Step +10 min")
     js("until(()=>document.querySelector('.dispatch-details')?.innerText.includes('ML used'),'ML arena')")
     shot("predictive-arena")
+    click("Resource Management")
+    shot("resources")
+    click("AI Research Lab")
+    shot("lab")
+    click("4. Evaluation")
+    js("until(()=>!!document.querySelector('select[aria-label^=Saved]'),'Registry')")
+    shot("model-results")
 
 
 def run():

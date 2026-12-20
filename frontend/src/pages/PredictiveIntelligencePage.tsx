@@ -20,7 +20,13 @@ import {
 
 const HORIZONS: Array<0 | 10 | 30 | 60 | 120> = [0, 10, 30, 60, 120];
 
-export function PredictiveIntelligencePage() {
+import {ForecastDashboard} from '../components/ForecastDashboard';
+export function PredictiveIntelligencePage(){
+  const [classic,toggle]=useState(false);
+  return <><button className="text-xs text-sky-200 mb-2" onClick={()=>toggle(!classic)}>{classic?'Back to fire outlook':'Classic simulation tools'}</button>
+    {classic?<ClassicForecast/>:<ForecastDashboard/>}</>;
+}
+function ClassicForecast() {
   const simulation = useAgniStore((s) => s.simulation);
   const settings = useAgniStore((s) => s.settings);
   const monteCarloResult = useAgniStore((s) => s.monteCarloResult);
