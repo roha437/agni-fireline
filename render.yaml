@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: agni-haro-fireline
+    runtime: docker
+    plan: free
+    branch: deploy/agni-render
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: AGNI_MODEL_B64
+        sync: false
