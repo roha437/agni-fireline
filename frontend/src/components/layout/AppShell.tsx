@@ -108,8 +108,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [backendStatusText,setHealth]=useState('Checking');
   React.useEffect(()=>{
     const controller=new AbortController();
-    const check=()=>apiRequest<{trainingAvailable:boolean}>(url,'/api/health',{signal:controller.signal,timeoutMs:3500})
-      .then(h=>{if(!controller.signal.aborted)setHealth(h.trainingAvailable?'Connected':'Unavailable')})
+    const check=()=>apiRequest<{trainingAvailable:boolean;activeModelId?:string|null}>(url,'/api/health',{signal:controller.signal,timeoutMs:3500})
+      .then(h=>{if(!controller.signal.aborted)setHealth((h.activeModelId || h.trainingAvailable) ? 'Connected' : 'Unavailable')})
       .catch(()=>{if(!controller.signal.aborted)setHealth('Disconnected')});
     check();
     const interval=setInterval(check,15000);
